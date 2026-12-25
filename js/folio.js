@@ -679,8 +679,19 @@
 
   function initTimelines() {
     document.querySelectorAll('.cn-timeline-wrap').forEach(function (wrap) {
+      var listEl = wrap.querySelector('.cn-timeline');
       var events = Array.prototype.slice.call(wrap.querySelectorAll('.cn-event'));
       if (!events.length) return;
+
+      // Sort auto + manual timeline events together strictly by date descending
+      if (listEl) {
+        events.sort(function (a, b) {
+          var da = a.getAttribute('data-date') || '';
+          var db = b.getAttribute('data-date') || '';
+          return db.localeCompare(da);
+        });
+        events.forEach(function (ev) { listEl.appendChild(ev); });
+      }
 
       var yearsBox = wrap.querySelector('.cn-timeline-years');
       var searchInput = wrap.querySelector('.cn-timeline-input');

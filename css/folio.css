@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chestnut Theme — Warm Editorial Research Notebook
+   Folio Theme — Warm Editorial Research Notebook
    Light & Dark mode, 3-column docs/blog layout, responsive drawer,
    command-palette search, sticky TOC, timeline, lightbox, and prose styles.
    ========================================================================== */
@@ -2009,6 +2009,24 @@ html.cn-sidebar-collapsed-init .cn-topbar-brand {
 
 .cn-event-title a:hover {
   color: var(--cn-accent);
+}
+
+.cn-event-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cn-event-sec {
+  font-size: 0.72rem;
+  font-weight: 550;
+  color: var(--cn-muted);
+  background: var(--cn-surface-alt);
+  border: 1px solid var(--cn-border);
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .cn-event-pill {
