@@ -1,5409 +1,1423 @@
 <!DOCTYPE html>
-<html lang="zh-cn" class="js csstransforms3d">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.145.0">
-    <meta name="description" content="记录一些学习和生活日常">
+<html lang="zh-cn" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Hugo 0.163.3">
+<meta name="description" content="Web web Web安全研究相关
+PHP Filter RCE 分析JAVA反序列化研究mitmproxy 自签名证书流量解密">
 <meta name="author" content="darkmoon">
+<link rel="canonical" href="https://www.ch35tnut.com/zh-cn/research/web/"><meta property="og:title" content="Web - chestnut&#39;s blog">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.ch35tnut.com/zh-cn/research/web/">
+<meta property="og:description" content="Web web Web安全研究相关
+PHP Filter RCE 分析JAVA反序列化研究mitmproxy 自签名证书流量解密">
+<meta property="og:site_name" content="chestnut&#39;s blog">
+<meta property="og:locale" content="zh-cn">
+<link rel="alternate" type="application/rss&#43;xml" href="https://www.ch35tnut.com/zh-cn/research/web/index.xml" title="chestnut&#39;s blog"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=1798221875">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 
-    <link rel="icon" href="/images/favicon.png" type="image/png">
+<title>Web - chestnut&#39;s blog</title><script>
+(function(){
+  try {
+    var saved = localStorage.getItem('cn-theme');
+    var theme = (saved === 'light' || saved === 'dark')
+      ? saved
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    if (localStorage.getItem('cn-sidebar-collapsed') === '1') {
+      document.documentElement.classList.add('cn-sidebar-collapsed-init');
+    }
+  } catch (e) {}
+})();
+</script>
 
-    <title>Web - chestnut&#39;s blog</title>
+<link rel="stylesheet" href="/css/chestnut.css?v=1798221875">
+<link rel="stylesheet" href="/css/chroma.css?v=1798221875">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F5TRJPEVXY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F5TRJPEVXY');
+</script>
 
-    
-    <link href="/css/nucleus.css?1766078940" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1766078940" rel="stylesheet">
-    <link href="/css/hybrid.css?1766078940" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1766078940" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1766078940" rel="stylesheet">
-    <link href="/css/auto-complete.css?1766078940" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1766078940" rel="stylesheet">
-    <link href="/css/theme.css?1766078940" rel="stylesheet">
-    <link href="/css/tabs.css?1766078940" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1766078940" rel="stylesheet">
-    
-    <link href="/css/theme-blue.css?1766078940" rel="stylesheet">
-    
-    
-    <script src="/js/dayjs.min.js?1766078940"></script>
+</head>
+<body class="cn-body is-chapter" data-page-url="/zh-cn/research/web/" data-show-visited="1" data-msg-copied="已复制" data-msg-copy="复制" data-msg-link-copied="已复制小节链接" data-msg-history-cleared="已清除浏览记录">
+  <div id="cn-reading-progress" class="cn-progress" aria-hidden="true"></div>
 
-    <script src="/js/jquery-3.3.1.min.js?1766078940"></script>
-    
-    
-      
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-F5TRJPEVXY"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+  <div class="cn-shell">
+    <aside id="cn-sidebar" class="cn-sidebar cn-show-visited" aria-label="Site navigation">
+  <div class="cn-sidebar-head">
+    <a class="cn-brand" href="/zh-cn/" aria-label="chestnut&#39;s blog">
+  <span class="cn-brand-mark" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+      <rect width="64" height="64" rx="16" fill="var(--cn-accent-soft)"/>
+      <path d="M32 10C30 14 22 18 16 25C10.5 31.5 11 43 17 49.5C21.5 54.2 26.8 55 32 55C37.2 55 42.5 54.2 47 49.5C53 43 53.5 31.5 48 25C42 18 34 14 32 10Z" fill="var(--cn-accent)"/>
+      <path d="M18 46.5C22.2 52 27 54 32 54C37 54 41.8 52 46 46.5C41.8 49 37 50 32 50C27 50 22.2 49 18 46.5Z" fill="#f5e6d3" fill-opacity="0.9"/>
+      <path d="M23.5 28.5C21.5 32.5 21 37 22.5 41" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+  </span>
+  <span class="cn-brand-text">
+    <span class="cn-brand-name">chestnut&#39;s blog</span>
+    <span class="cn-brand-host">ch35tnut.com</span>
+  </span>
+</a>
 
-        gtag('config', 'G-F5TRJPEVXY');
-      </script>
-    <style>
-      :root #header + #content > #left > #rlblock_left{
-          display:none !important;
-      }
-      
-    </style>
-    
-  </head>
-  <body class="" data-url="/zh-cn/research/web/">
-    <nav id="sidebar" class="showVisitedLinks">
+    <button type="button" class="cn-icon-btn cn-drawer-close" data-drawer-close aria-label="关闭导航菜单">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cn-sidebar-search">
+    <button type="button" class="cn-search-bar-btn" data-search-open>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>搜索...</span>
+      <kbd class="cn-kbd">⌘K</kbd>
+    </button>
+  </div>
 
+  <div class="cn-sidebar-scroll">
+      <a class="cn-sidebar-home" href="/zh-cn/">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>首页</span>
+      </a>
 
+    <nav class="cn-tree-nav" aria-label="Sections">
+      <ul class="cn-tree">
+            <li class="cn-tree-item is-section" data-nav-url="/zh-cn/web3/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Web3">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/web3/" title="Web3">
+        <span class="cn-tree-text"><b>X. </b>Web3</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/web3/btc/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Btc">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/web3/btc/" title="Btc">
+        <span class="cn-tree-text"><b>X. </b>Btc</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/web3/btc/utxo/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/web3/btc/utxo/" title="Utxo">
+        <span class="cn-tree-text">Utxo</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/web3/solidity/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/web3/solidity/" title="Solidity">
+        <span class="cn-tree-text">Solidity</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+            <li class="cn-tree-item is-section is-open is-ancestor" data-nav-url="/zh-cn/research/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="true" aria-label="安全研究">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/" title="安全研究">
+        <span class="cn-tree-text"><b>X. </b>安全研究</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/mcp/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Mcp">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/mcp/" title="Mcp">
+        <span class="cn-tree-text"><b>X. </b>Mcp</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/mcp/mcp-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/mcp/mcp-rce/" title="Mcp &#43; LLM = RCE?">
+        <span class="cn-tree-text">Mcp &#43; LLM = RCE?</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/apt/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Apt">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/apt/" title="Apt">
+        <span class="cn-tree-text"><b>X. </b>Apt</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/apt/ocean_lotus/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Ocean_lotus">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/apt/ocean_lotus/" title="Ocean_lotus">
+        <span class="cn-tree-text"><b>X. </b>Ocean_lotus</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/apt/ocean_lotus/suo/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/apt/ocean_lotus/suo/" title="Suo 投毒">
+        <span class="cn-tree-text">Suo 投毒</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/iot/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/iot/" title="Iot">
+        <span class="cn-tree-text"><b>X. </b>Iot</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/linux/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Linux">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/linux/" title="Linux">
+        <span class="cn-tree-text"><b>X. </b>Linux</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/linux/malware/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/linux/malware/" title="Malware">
+        <span class="cn-tree-text"><b>X. </b>Malware</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/linux/suid/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/linux/suid/" title="Suid">
+        <span class="cn-tree-text">Suid</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/windows/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Windows">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/windows/" title="Windows">
+        <span class="cn-tree-text"><b>X. </b>Windows</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/windows/dll-inject/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/windows/dll-inject/" title="Dll注入">
+        <span class="cn-tree-text"><b>X. </b>Dll注入</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/windows/pe/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/windows/pe/" title="Pe">
+        <span class="cn-tree-text"><b>X. </b>Pe</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/protocol/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="协议">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/protocol/" title="协议">
+        <span class="cn-tree-text"><b>X. </b>协议</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/protocol/mcp/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Mcp">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/protocol/mcp/" title="Mcp">
+        <span class="cn-tree-text"><b>X. </b>Mcp</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/protocol/mcp/mcp/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/protocol/mcp/mcp/" title="透视MCP交互">
+        <span class="cn-tree-text">透视MCP交互</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/protocol/ntlm/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/protocol/ntlm/" title="NTLM 协议">
+        <span class="cn-tree-text"><b>X. </b>NTLM 协议</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/protocol/kerberos/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Kerberos 协议">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/protocol/kerberos/" title="Kerberos 协议">
+        <span class="cn-tree-text"><b>X. </b>Kerberos 协议</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/protocol/kerberos/kerberos-in-windows/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/protocol/kerberos/kerberos-in-windows/" title="Windows中的kerberos协议">
+        <span class="cn-tree-text"><b>X. </b>Windows中的kerberos协议</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/" title="认证原理">
+        <span class="cn-tree-text">认证原理</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/protocol/netlogon/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/protocol/netlogon/" title="Netlogon">
+        <span class="cn-tree-text">Netlogon</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section is-open is-active" data-nav-url="/zh-cn/research/web/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="true" aria-label="Web">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link is-active" href="/zh-cn/research/web/" title="Web" aria-current="page">
+        <span class="cn-tree-text"><b>X. </b>Web</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/web/java/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Java">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/web/java/" title="Java">
+        <span class="cn-tree-text"><b>X. </b>Java</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/web/java/java-deserialization/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Java Deserialization">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/web/java/java-deserialization/" title="Java Deserialization">
+        <span class="cn-tree-text"><b>X. </b>Java Deserialization</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/" title="CommonsBeanutils1 Chain">
+        <span class="cn-tree-text">CommonsBeanutils1 Chain</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/web/java/java-deserialization/urldns/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/web/java/java-deserialization/urldns/" title="JAVA URL DNS 研究">
+        <span class="cn-tree-text">JAVA URL DNS 研究</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/web/dotnet/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Dotnet">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/web/dotnet/" title="Dotnet">
+        <span class="cn-tree-text"><b>X. </b>Dotnet</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/web/dotnet/deserialization/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/web/dotnet/deserialization/" title="dotNet反序列化">
+        <span class="cn-tree-text">dotNet反序列化</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/web/mitmproxy-with-self-signed-certificate/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/web/mitmproxy-with-self-signed-certificate/" title="Mitmproxy解密自签名证书加密流量">
+        <span class="cn-tree-text">Mitmproxy解密自签名证书加密流量</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/web/php-filter-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/web/php-filter-rce/" title="PHP Filter RCE 分析">
+        <span class="cn-tree-text">PHP Filter RCE 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/code-audit/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="代码审计">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/research/code-audit/" title="代码审计">
+        <span class="cn-tree-text"><b>X. </b>代码审计</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/research/code-audit/codeql/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/code-audit/codeql/" title="Codeql">
+        <span class="cn-tree-text"><b>X. </b>Codeql</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/code-audit/wireshark-185/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/code-audit/wireshark-185/" title="Wireshark 1.8.5代码审计">
+        <span class="cn-tree-text">Wireshark 1.8.5代码审计</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/code-audit/news-server/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/code-audit/news-server/" title="News Server审计">
+        <span class="cn-tree-text">News Server审计</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/research/cj/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/research/cj/" title="Cj">
+        <span class="cn-tree-text">Cj</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+            <li class="cn-tree-item is-section" data-nav-url="/zh-cn/vulnerability/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="漏洞分析">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/" title="漏洞分析">
+        <span class="cn-tree-text"><b>X. </b>漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="CVE-2024-3094 从xz后门中我们能学到什么">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/" title="CVE-2024-3094 从xz后门中我们能学到什么">
+        <span class="cn-tree-text"><b>X. </b>CVE-2024-3094 从xz后门中我们能学到什么</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-2-backdoor/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-2-backdoor/" title="Part 2 Backdoor">
+        <span class="cn-tree-text">Part 2 Backdoor</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script/" title="Part 1 Script">
+        <span class="cn-tree-text">Part 1 Script</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/vulnerability/windows-clfs-eop/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Windows CLFS EoP">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/windows-clfs-eop/" title="Windows CLFS EoP">
+        <span class="cn-tree-text"><b>X. </b>Windows CLFS EoP</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/windows-clfs-eop/cve-2023-28252/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/windows-clfs-eop/cve-2023-28252/" title="CVE-2023-28252">
+        <span class="cn-tree-text">CVE-2023-28252</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/windows-clfs-eop/cve-2022-37969/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/windows-clfs-eop/cve-2022-37969/" title="CVE-2022-37969">
+        <span class="cn-tree-text">CVE-2022-37969</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2025-29927-nextjs-auth-bypass/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2025-29927-nextjs-auth-bypass/" title="CVE 2025 29927 Nextjs Auth Bypass">
+        <span class="cn-tree-text">CVE 2025 29927 Nextjs Auth Bypass</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2024-6387-openssh-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2024-6387-openssh-rce/" title="CVE-2024-6387 OpenSSH RCE">
+        <span class="cn-tree-text">CVE-2024-6387 OpenSSH RCE</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/ghsl-2024-053-github-actions-expr-injection/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/ghsl-2024-053-github-actions-expr-injection/" title="GHSL-2024-053 GitHub Actions 表达式注入漏洞">
+        <span class="cn-tree-text">GHSL-2024-053 GitHub Actions 表达式注入漏洞</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-46805_cve-2024-21887-ivanti-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-46805_cve-2024-21887-ivanti-rce/" title="CVE-2023-46805&amp;CVE-2024-21887 Ivanti Rce">
+        <span class="cn-tree-text">CVE-2023-46805&amp;CVE-2024-21887 Ivanti Rce</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-7028-gitlab-account-takeover/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-7028-gitlab-account-takeover/" title="CVE-2023-7028 GitLab Account Takeover">
+        <span class="cn-tree-text">CVE-2023-7028 GitLab Account Takeover</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2016-4437-shiro-550-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2016-4437-shiro-550-rce/" title="CVE-2016-4437 Shiro 550 RCE 分析">
+        <span class="cn-tree-text">CVE-2016-4437 Shiro 550 RCE 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-6553-wordpress-backup-migration-plugin-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-6553-wordpress-backup-migration-plugin-rce/" title="CVE-2023-6553 Wordpress Backup Migration Plugin RCE">
+        <span class="cn-tree-text">CVE-2023-6553 Wordpress Backup Migration Plugin RCE</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-50164-apache-struts-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-50164-apache-struts-rce/" title="CVE-2023-50164 Apache Struts RCE分析">
+        <span class="cn-tree-text">CVE-2023-50164 Apache Struts RCE分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-21746-windows-ntlm-privilege-escalation/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-21746-windows-ntlm-privilege-escalation/" title="CVE-2023-21746 Windows NTLM Privilege Escalation">
+        <span class="cn-tree-text">CVE-2023-21746 Windows NTLM Privilege Escalation</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2020-17530-apache-struts-ognl-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2020-17530-apache-struts-ognl-rce/" title="CVE-2020-17530 Apache Struts OGNL RCE分析">
+        <span class="cn-tree-text">CVE-2020-17530 Apache Struts OGNL RCE分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2021-4034-polkit-eop/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2021-4034-polkit-eop/" title="CVE-2021-4034 Polkit 权限提升漏洞分析">
+        <span class="cn-tree-text">CVE-2021-4034 Polkit 权限提升漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-36036-windows-cloud-files-mini-filter-driver-eop/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-36036-windows-cloud-files-mini-filter-driver-eop/" title="CVE-2023-36036 Windows Cloud Files Mini Filter Driver 权限提升漏洞分析">
+        <span class="cn-tree-text">CVE-2023-36036 Windows Cloud Files Mini Filter Driver 权限提升漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2022-23121-afp-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2022-23121-afp-rce/" title="CVE-2022-23121 AFP RCE 分析">
+        <span class="cn-tree-text">CVE-2022-23121 AFP RCE 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-36563-wordpad-info-disclosure/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-36563-wordpad-info-disclosure/" title="CVE-2023-36563 Wordpad Info Disclosure 分析">
+        <span class="cn-tree-text">CVE-2023-36563 Wordpad Info Disclosure 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/squid-dos/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/squid-dos/" title="Squid 拒绝服务漏洞分析">
+        <span class="cn-tree-text">Squid 拒绝服务漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-4966-citrix-gateway-info-disclosure/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-4966-citrix-gateway-info-disclosure/" title="CVE-2023-4966 Citrix Gateway 信息泄露漏洞分析">
+        <span class="cn-tree-text">CVE-2023-4966 Citrix Gateway 信息泄露漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-44487-http2-rapid-reset-ddos-attack/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-44487-http2-rapid-reset-ddos-attack/" title="CVE-2023-44487 Http2 Rapid Reset DDOS Attack 分析">
+        <span class="cn-tree-text">CVE-2023-44487 Http2 Rapid Reset DDOS Attack 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-38545-curl-heap-overflow/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-38545-curl-heap-overflow/" title="CVE-2023-38545 Curl 堆溢出漏洞分析">
+        <span class="cn-tree-text">CVE-2023-38545 Curl 堆溢出漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-4863-libwebp-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-4863-libwebp-rce/" title="CVE-2023-4863 Libwebp Rce 分析">
+        <span class="cn-tree-text">CVE-2023-4863 Libwebp Rce 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-42820-jumpserver-pwd-reset-vuln/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-42820-jumpserver-pwd-reset-vuln/" title="CVE-2023-42820 Jumpserver 任意用户密码重置漏洞分析">
+        <span class="cn-tree-text">CVE-2023-42820 Jumpserver 任意用户密码重置漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/%E7%91%9E%E5%8F%8B%E5%A4%A9%E7%BF%BC-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/%E7%91%9E%E5%8F%8B%E5%A4%A9%E7%BF%BC-rce/" title="瑞友天翼 Rce分析">
+        <span class="cn-tree-text">瑞友天翼 Rce分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-36874-windows-error-reporting-service-eop/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-36874-windows-error-reporting-service-eop/" title="CVE-2023-36874 Windows Error Reporting Service 权限提升漏洞分析">
+        <span class="cn-tree-text">CVE-2023-36874 Windows Error Reporting Service 权限提升漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-38148-windows-ics-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-38148-windows-ics-rce/" title="CVE-2023-38148 Windows Ics Rce分析">
+        <span class="cn-tree-text">CVE-2023-38148 Windows Ics Rce分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-3519-cirtix-gateway-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-3519-cirtix-gateway-rce/" title="CVE-2023-3519 Cirtix Gateway RCE分析">
+        <span class="cn-tree-text">CVE-2023-3519 Cirtix Gateway RCE分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-32315-openfire-auth-bypass/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-32315-openfire-auth-bypass/" title="CVE-2023-32315 Openfire 身份认证绕过漏洞分析">
+        <span class="cn-tree-text">CVE-2023-32315 Openfire 身份认证绕过漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/smartbi-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/smartbi-rce/" title="Smartbi RCE 分析">
+        <span class="cn-tree-text">Smartbi RCE 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-2825-gitlab-path-traversal/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-2825-gitlab-path-traversal/" title="CVE-2023-2825 Gitlab 路径穿越漏洞分析">
+        <span class="cn-tree-text">CVE-2023-2825 Gitlab 路径穿越漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/zero-logon/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/zero-logon/" title="Zero Logon 分析">
+        <span class="cn-tree-text">Zero Logon 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2022-4223-pgadmin-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2022-4223-pgadmin-rce/" title="CVE-2022-4223 PgAdmin RCE 分析">
+        <span class="cn-tree-text">CVE-2022-4223 PgAdmin RCE 分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/strapi-rce/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/strapi-rce/" title="Strapi RCE 漏洞链分析">
+        <span class="cn-tree-text">Strapi RCE 漏洞链分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-23410-windows-http-sys-eop/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-23410-windows-http-sys-eop/" title="CVE-2023-23410 Windows HTTP.sys 权限提升漏洞分析">
+        <span class="cn-tree-text">CVE-2023-23410 Windows HTTP.sys 权限提升漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2021-3156-sudo-eop/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2021-3156-sudo-eop/" title="CVE-2021-3156 Sudo 权限提升漏洞分析">
+        <span class="cn-tree-text">CVE-2021-3156 Sudo 权限提升漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-28432-minio-information-disclosure/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-28432-minio-information-disclosure/" title="CVE-2023-28432 MinIO 信息泄露漏洞分析">
+        <span class="cn-tree-text">CVE-2023-28432 MinIO 信息泄露漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2023-23397-outlook-eop/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2023-23397-outlook-eop/" title="CVE-2023-23397 Outlook 权限提升漏洞分析">
+        <span class="cn-tree-text">CVE-2023-23397 Outlook 权限提升漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/proxy-not-shell/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/proxy-not-shell/" title="Proxy Not Shell 利用链分析">
+        <span class="cn-tree-text">Proxy Not Shell 利用链分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/vulnerability/cve-2021-40449-win32k-eop/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/vulnerability/cve-2021-40449-win32k-eop/" title="CVE-2021-40449 Win32k 权限提升漏洞分析">
+        <span class="cn-tree-text">CVE-2021-40449 Win32k 权限提升漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+            <li class="cn-tree-item is-section" data-nav-url="/zh-cn/life/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="生活随笔">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/life/" title="生活随笔">
+        <span class="cn-tree-text"><b>X. </b>生活随笔</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/life/travel/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Travel">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/life/travel/" title="Travel">
+        <span class="cn-tree-text"><b>X. </b>Travel</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/travel/hk/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/travel/hk/" title="香港澳门自由行">
+        <span class="cn-tree-text">香港澳门自由行</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/travel/jp/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/travel/jp/" title="日本自由行">
+        <span class="cn-tree-text">日本自由行</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/life/movies/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Movies">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/life/movies/" title="Movies">
+        <span class="cn-tree-text"><b>X. </b>Movies</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/movies/douban-top250/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/movies/douban-top250/" title="Douban Top250">
+        <span class="cn-tree-text">Douban Top250</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/" title="2024 潜行">
+        <span class="cn-tree-text">2024 潜行</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/first-arch/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/first-arch/" title="First Arch">
+        <span class="cn-tree-text">First Arch</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/why-lzc/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/why-lzc/" title="为什么我选择懒猫微服">
+        <span class="cn-tree-text">为什么我选择懒猫微服</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/arcane-season-2/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/arcane-season-2/" title="双城之战二三事">
+        <span class="cn-tree-text">双城之战二三事</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/%E5%90%90%E6%A7%BD/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/%E5%90%90%E6%A7%BD/" title="吐槽">
+        <span class="cn-tree-text">吐槽</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/life/2023-review-and-2024-outlook/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/life/2023-review-and-2024-outlook/" title="2023年总结和2024年展望">
+        <span class="cn-tree-text">2023年总结和2024年展望</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+            <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="杂项">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/misc/" title="杂项">
+        <span class="cn-tree-text"><b>X. </b>杂项</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/malware/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/misc/malware/" title="Malware">
+        <span class="cn-tree-text"><b>X. </b>Malware</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/tools/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Tools">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/misc/tools/" title="Tools">
+        <span class="cn-tree-text"><b>X. </b>Tools</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/misc/tools/citrix-update-monitor/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/misc/tools/citrix-update-monitor/" title="【工具】Citrix NetScaler 更新监控">
+        <span class="cn-tree-text">【工具】Citrix NetScaler 更新监控</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/encoding/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="Encoding">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/misc/encoding/" title="Encoding">
+        <span class="cn-tree-text"><b>X. </b>Encoding</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/misc/encoding/utf-7/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/misc/encoding/utf-7/" title="Utf 7">
+        <span class="cn-tree-text">Utf 7</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/misc/encoding/unicode/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/misc/encoding/unicode/" title="Unicode">
+        <span class="cn-tree-text">Unicode</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/tunnel/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="隧道">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/misc/tunnel/" title="隧道">
+        <span class="cn-tree-text"><b>X. </b>隧道</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/tunnel/application-layer/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="应用层隧道">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/misc/tunnel/application-layer/" title="应用层隧道">
+        <span class="cn-tree-text"><b>X. </b>应用层隧道</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/misc/tunnel/application-layer/ssh-tunnel/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/misc/tunnel/application-layer/ssh-tunnel/" title="SSH隧道">
+        <span class="cn-tree-text">SSH隧道</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/tunnel/transport-layer/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="传输层隧道">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/misc/tunnel/transport-layer/" title="传输层隧道">
+        <span class="cn-tree-text"><b>X. </b>传输层隧道</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/tunnel/transport-layer/socks/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/misc/tunnel/transport-layer/socks/" title="Socks隧道">
+        <span class="cn-tree-text"><b>X. </b>Socks隧道</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-section" data-nav-url="/zh-cn/misc/tunnel/network-layer/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/misc/tunnel/network-layer/" title="网络层隧道">
+        <span class="cn-tree-text"><b>X. </b>网络层隧道</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/misc/debug-uefi/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/misc/debug-uefi/" title="Debug Uefi">
+        <span class="cn-tree-text">Debug Uefi</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+            <li class="cn-tree-item is-section" data-nav-url="/zh-cn/others/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="其他">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/zh-cn/others/" title="其他">
+        <span class="cn-tree-text"><b>X. </b>其他</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/jiageqishi/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/jiageqishi/" title="烟火里的价格歧视">
+        <span class="cn-tree-text">烟火里的价格歧视</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/overflow/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/overflow/" title="奇怪的溢出">
+        <span class="cn-tree-text">奇怪的溢出</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/recover-weibo-deleted-img/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/recover-weibo-deleted-img/" title="Recover Weibo Deleted Img">
+        <span class="cn-tree-text">Recover Weibo Deleted Img</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/gohome/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/gohome/" title="Gohome">
+        <span class="cn-tree-text">Gohome</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/hundun/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/hundun/" title="Hundun">
+        <span class="cn-tree-text">Hundun</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/shuffle/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/shuffle/" title="时代的痕迹">
+        <span class="cn-tree-text">时代的痕迹</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/rambling-about-ulnerabilities/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/rambling-about-ulnerabilities/" title="漏洞漫谈">
+        <span class="cn-tree-text">漏洞漫谈</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/add-timeline-shortcode/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/add-timeline-shortcode/" title="给hugo-theme-learn增加timeline功能">
+        <span class="cn-tree-text">给hugo-theme-learn增加timeline功能</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/how-to-reset-password-administrator-on-windows-server-2019/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/how-to-reset-password-administrator-on-windows-server-2019/" title="在Windows server 2019上重置密码">
+        <span class="cn-tree-text">在Windows server 2019上重置密码</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/zh-cn/others/vmware-based-implementation-of-small-domain-network-construction/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/zh-cn/others/vmware-based-implementation-of-small-domain-network-construction/" title="基于Vmware的小型域网络搭建">
+        <span class="cn-tree-text">基于Vmware的小型域网络搭建</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+      </ul>
+    </nav>
+    <div class="cn-sidebar-shortcuts">
+      <h2 class="cn-sidebar-label">快捷导航</h2>
+      <ul><li>
+            <a class="cn-shortcut-link" href="/zh-cn/about">
+              <span class="cn-shortcut-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>
+              <span>关于</span>
+            </a>
+          </li><li>
+            <a class="cn-shortcut-link" href="https://github.com/Chestnut4/" target="_blank" rel="noopener noreferrer">
+              <span class="cn-shortcut-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.22.7-3.9-1.55-3.9-1.55-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.59.23 2.76.11 3.06.75.81 1.2 1.84 1.2 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+              <span>Github 链接</span>
+              <svg class="cn-ext-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </li><li>
+            <a class="cn-shortcut-link" href="/zh-cn/tags">
+              <span class="cn-shortcut-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+              <span>标签</span>
+            </a>
+          </li><li>
+            <a class="cn-shortcut-link" href="/zh-cn/index.xml">
+              <span class="cn-shortcut-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></span>
+              <span>RSS</span>
+            </a>
+          </li>
+      </ul>
+    </div>
+  </div>
+  <div class="cn-sidebar-foot">
+    <button type="button" class="cn-clear-history" data-clear-history>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+      <span>清除浏览记录</span>
+    </button>
+  </div>
+</aside>
 
-  <div id="header-wrapper">
-    <div id="header">
-      <a id="logo" href='/'>
+    <div id="cn-backdrop" class="cn-backdrop" data-drawer-close aria-hidden="true"></div>
 
-<svg id="grav-logo" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-	width="100%" height="100%"  viewBox="0 0 285.1 69.9" xml:space="preserve">
-<g>
-	<path d="M35,0c9.6,0,17.9,3.4,24.7,10.3c6.8,6.8,10.3,15,10.3,24.7c0,9.7-3.4,17.9-10.3,24.7c-6.8,6.8-15,10.3-24.7,10.3
-		c-9.7,0-17.9-3.4-24.7-10.3C3.4,52.8,0,44.6,0,34.9c0-9.6,3.4-17.9,10.3-24.7C17.1,3.4,25.3,0,35,0z M22.3,63.7
-		c0.3-7.4,0.3-14.7,0-22.1c-2.1-0.4-4-0.4-5.9,0c-0.2,0.8-0.2,2.5-0.1,4.9c0.1,2.3,0,3.9-0.3,4.8c-1.7-0.6-2.7-2.1-3.1-4.6
-		c-0.1-0.7-0.1-3.3-0.1-8c0-14.5-0.1-23-0.3-25.6c-3.6,4.1-5.6,7-5.9,8.5v10.9c0,4.5,0.1,8.1,0.2,10.9c0,0.4,0,1.3-0.1,2.8
-		c-0.1,1.2,0,2.1,0.1,2.6c0.1,0.6,1.1,2.1,2.8,4.7C13.2,58.7,17.5,62.2,22.3,63.7z M44.6,65.4c0.3-5,0.2-12.9-0.1-23.6
-		c-2.1-0.3-4.1-0.3-5.9,0c-0.2,2-0.2,5.1-0.1,9.5c0.1,4.3,0,7.5-0.1,9.5c-2.9,0.4-5,0.3-6.2-0.1c-0.2-5.6-0.2-15.2-0.1-28.7
-		c0.1-12.4,0-21.8-0.3-28.3c-2.4,0.1-4.3,0.6-5.7,1.3c-0.1,7.7-0.2,17.7-0.1,30.1c0,16.5,0,26.6,0,30.3c2.3,1.1,5.4,1.7,9.4,1.7
-		C38.9,66.9,42.1,66.4,44.6,65.4z M48.1,64.1c9.7-4.6,15.7-12,18-22.2c-1.8-0.2-3.8-0.3-6.1-0.3c-1.6,3.9-2.6,6.3-3.2,7.2
-		c-1.1,1.7-2,2.5-2.7,2.5C54,46,54,39.1,54,30.5c0-11.5,0-18.4,0-20.9c-1.4-1.4-3.3-2.5-5.7-3.4C48.1,6.3,48,6.4,48,6.7
-		c0,3.5,0,13.1,0,28.8C47.9,47.2,48,56.8,48.1,64.1z"/>
-</g>
-<g>
-	<path d="M116.6,51.3h-29c-0.5,0-0.9-0.1-1.3-0.2c-0.4-0.2-0.7-0.4-1-0.7c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.2-0.8-0.2-1.3V16.3h6.3
-		V45h25.8V51.3z"/>
-	<path d="M154.8,51.3h-22.9c-0.9,0-1.8-0.2-2.9-0.5c-1-0.3-2-0.8-2.9-1.5c-0.9-0.7-1.6-1.6-2.2-2.8c-0.6-1.1-0.9-2.5-0.9-4.2V19.5
-		c0-0.4,0.1-0.9,0.2-1.2c0.2-0.4,0.4-0.7,0.7-1c0.3-0.3,0.6-0.5,1-0.7c0.4-0.2,0.8-0.2,1.3-0.2h28.6v6.3h-25.4v19.8
-		c0,0.8,0.2,1.5,0.7,1.9s1.1,0.7,1.9,0.7h22.9V51.3z M151.9,37h-20v-6.4h20V37z"/>
-	<path d="M197.3,51.3H191v-8.6h-22.3v8.6h-6.3V33.8c0-2.6,0.4-4.9,1.3-7.1s2.1-4,3.7-5.5c1.6-1.5,3.4-2.8,5.5-3.6
-		c2.1-0.9,4.5-1.3,7-1.3h14.3c0.4,0,0.9,0.1,1.2,0.2c0.4,0.2,0.7,0.4,1,0.7s0.5,0.6,0.7,1c0.2,0.4,0.2,0.8,0.2,1.2V51.3z
-		 M168.7,36.4H191V22.6h-11.2c-0.2,0-0.6,0-1.2,0.1c-0.6,0.1-1.4,0.2-2.2,0.4c-0.8,0.2-1.7,0.6-2.6,1c-0.9,0.5-1.8,1.1-2.5,2
-		c-0.8,0.8-1.4,1.9-1.9,3.1c-0.5,1.2-0.7,2.8-0.7,4.5V36.4z"/>
-	<path d="M241.7,28.1c0,1.4-0.2,2.7-0.5,3.9c-0.4,1.1-0.8,2.1-1.5,3c-0.6,0.9-1.3,1.6-2.1,2.2c-0.8,0.6-1.6,1.1-2.5,1.5
-		c-0.9,0.4-1.8,0.7-2.6,0.9c-0.9,0.2-1.7,0.3-2.5,0.3l13.3,11.5h-9.8l-13.2-11.5h-4.6v-6.3H230c0.8-0.1,1.5-0.2,2.2-0.5
-		c0.7-0.3,1.2-0.6,1.7-1.1c0.5-0.5,0.9-1,1.1-1.6c0.3-0.6,0.4-1.4,0.4-2.2v-4c0-0.4,0-0.6-0.1-0.8c-0.1-0.2-0.2-0.3-0.3-0.4
-		c-0.1-0.1-0.3-0.1-0.4-0.2c-0.2,0-0.3,0-0.4,0h-20.9v28.7h-6.3V19.5c0-0.4,0.1-0.9,0.2-1.2c0.2-0.4,0.4-0.7,0.7-1
-		c0.3-0.3,0.6-0.5,1-0.7c0.4-0.2,0.8-0.2,1.3-0.2H234c1.4,0,2.6,0.3,3.6,0.8s1.8,1.2,2.4,1.9c0.6,0.8,1,1.6,1.3,2.5
-		c0.3,0.9,0.4,1.7,0.4,2.5V28.1z"/>
-	<path d="M285.1,48.6c0,0.5-0.1,0.9-0.3,1.3c-0.2,0.4-0.4,0.7-0.7,1c-0.3,0.3-0.6,0.5-1,0.7c-0.4,0.2-0.8,0.2-1.2,0.2
-		c-0.4,0-0.8-0.1-1.2-0.2c-0.4-0.1-0.8-0.4-1.1-0.7l-23.2-24.2v24.7h-6.3V19c0-0.7,0.2-1.2,0.5-1.8c0.4-0.5,0.8-0.9,1.4-1.2
-		c0.6-0.2,1.2-0.3,1.9-0.2s1.2,0.4,1.6,0.9l23.2,24.2V16.3h6.3V48.6z"/>
-</g>
-</svg>
-
+    <div class="cn-workspace">
+      <header class="cn-topbar">
+  <div class="cn-topbar-left">
+    <button type="button" class="cn-icon-btn cn-mobile-menu-btn" data-drawer-open aria-controls="cn-sidebar" aria-expanded="false" aria-label="打开导航菜单">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <button type="button" class="cn-icon-btn cn-desktop-sidebar-btn" data-sidebar-collapse aria-controls="cn-sidebar" aria-expanded="true" aria-label="折叠或展开侧边栏" title="折叠或展开侧边栏">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+    </button>
+    <div class="cn-topbar-brand">
+      <a class="cn-brand" href="/zh-cn/" aria-label="chestnut&#39;s blog">
+  <span class="cn-brand-mark" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+      <rect width="64" height="64" rx="16" fill="var(--cn-accent-soft)"/>
+      <path d="M32 10C30 14 22 18 16 25C10.5 31.5 11 43 17 49.5C21.5 54.2 26.8 55 32 55C37.2 55 42.5 54.2 47 49.5C53 43 53.5 31.5 48 25C42 18 34 14 32 10Z" fill="var(--cn-accent)"/>
+      <path d="M18 46.5C22.2 52 27 54 32 54C37 54 41.8 52 46 46.5C41.8 49 37 50 32 50C27 50 22.2 49 18 46.5Z" fill="#f5e6d3" fill-opacity="0.9"/>
+      <path d="M23.5 28.5C21.5 32.5 21 37 22.5 41" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+  </span>
+  <span class="cn-brand-text">
+    <span class="cn-brand-name">chestnut&#39;s blog</span>
+    <span class="cn-brand-host">ch35tnut.com</span>
+  </span>
 </a>
 
     </div>
-    
-        <div class="searchbox">
-    <label for="search-by"><i class="fas fa-search"></i></label>
-    <input data-search-input id="search-by" type="search" placeholder="搜索...">
-    <span data-search-clear=""><i class="fas fa-times"></i></span>
-</div>
-
-<script type="text/javascript" src="/js/lunr.min.js?1766078940"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1766078940"></script>
-<script type="text/javascript">
-    
-        var baseurl = "https:\/\/www.ch35tnut.com\/\/zh-cn";
-    
-</script>
-<script type="text/javascript" src="/js/search.js?1766078940"></script>
-
-    
-  </div>
-  
-    <section id="homelinks">
-      <ul>
-        <li>
-            <a class="padding" href='/'><i class='fas fa-home'></i> Home</a>
-        </li>
-      </ul>
-    </section>
-  
-
-    <div class="highlightable">
-    <ul class="topics">
-
-        
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/web3/" title="Web3" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/web3/">
-          <b>X. </b>Web3
-          
-            <i class="fas fa-check read-icon"></i>
-          
+      <nav class="cn-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li>
+      <a href="/zh-cn/" aria-label="首页">
+        <svg class="cn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
       </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/web3/btc/" title="Btc" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/web3/btc/">
-          <b>X. </b>Btc
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/web3/btc/utxo/" title="Utxo" class="dd-item ">
-        <a href="/zh-cn/web3/btc/utxo/">
-        Utxo
-        <i class="fas fa-check read-icon"></i>
-        </a>
     </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/web3/solidity/" title="Solidity" class="dd-item ">
-        <a href="/zh-cn/web3/solidity/">
-        Solidity
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/" title="安全研究" class="dd-item
-        parent
-        
-        
-        ">
-      <a href="/zh-cn/research/">
-          <b>X. </b>安全研究
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/mcp/" title="Mcp" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/mcp/">
-          <b>X. </b>Mcp
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/mcp/mcp-rce/" title="Mcp &#43; LLM = RCE?" class="dd-item ">
-        <a href="/zh-cn/research/mcp/mcp-rce/">
-        Mcp &#43; LLM = RCE?
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/apt/" title="Apt" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/apt/">
-          <b>X. </b>Apt
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/apt/ocean_lotus/" title="Ocean_lotus" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/apt/ocean_lotus/">
-          <b>X. </b>Ocean_lotus
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/apt/ocean_lotus/suo/" title="Suo 投毒" class="dd-item ">
-        <a href="/zh-cn/research/apt/ocean_lotus/suo/">
-        Suo 投毒
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/iot/" title="Iot" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/iot/">
-          <b>X. </b>Iot
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/linux/" title="Linux" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/linux/">
-          <b>X. </b>Linux
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/linux/malware/" title="Malware" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/linux/malware/">
-          <b>X. </b>Malware
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/linux/suid/" title="Suid" class="dd-item ">
-        <a href="/zh-cn/research/linux/suid/">
-        Suid
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/windows/" title="Windows" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/windows/">
-          <b>X. </b>Windows
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/windows/dll-inject/" title="Dll注入" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/windows/dll-inject/">
-          <b>X. </b>Dll注入
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/windows/pe/" title="Pe" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/windows/pe/">
-          <b>X. </b>Pe
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/protocol/" title="协议" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/protocol/">
-          <b>X. </b>协议
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/protocol/mcp/" title="Mcp" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/protocol/mcp/">
-          <b>X. </b>Mcp
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/protocol/mcp/mcp/" title="透视MCP交互" class="dd-item ">
-        <a href="/zh-cn/research/protocol/mcp/mcp/">
-        透视MCP交互
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/protocol/ntlm/" title="NTLM 协议" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/protocol/ntlm/">
-          <b>X. </b>NTLM 协议
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/protocol/kerberos/" title="Kerberos 协议" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/protocol/kerberos/">
-          <b>X. </b>Kerberos 协议
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/protocol/kerberos/kerberos-in-windows/" title="Windows中的kerberos协议" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/protocol/kerberos/kerberos-in-windows/">
-          <b>X. </b>Windows中的kerberos协议
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/" title="认证原理" class="dd-item ">
-        <a href="/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/">
-        认证原理
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/protocol/netlogon/" title="Netlogon" class="dd-item ">
-        <a href="/zh-cn/research/protocol/netlogon/">
-        Netlogon
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/web/" title="Web" class="dd-item
-        
-        active
-        
-        ">
-      <a href="/zh-cn/research/web/">
-          <b>X. </b>Web
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/web/java/" title="Java" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/web/java/">
-          <b>X. </b>Java
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/web/java/java-deserialization/" title="Java Deserialization" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/web/java/java-deserialization/">
-          <b>X. </b>Java Deserialization
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/" title="CommonsBeanutils1 Chain" class="dd-item ">
-        <a href="/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/">
-        CommonsBeanutils1 Chain
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/web/java/java-deserialization/urldns/" title="JAVA URL DNS 研究" class="dd-item ">
-        <a href="/zh-cn/research/web/java/java-deserialization/urldns/">
-        JAVA URL DNS 研究
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/web/dotnet/" title="Dotnet" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/web/dotnet/">
-          <b>X. </b>Dotnet
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/web/dotnet/deserialization/" title="dotNet反序列化" class="dd-item ">
-        <a href="/zh-cn/research/web/dotnet/deserialization/">
-        dotNet反序列化
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/web/mitmproxy-with-self-signed-certificate/" title="Mitmproxy解密自签名证书加密流量" class="dd-item ">
-        <a href="/zh-cn/research/web/mitmproxy-with-self-signed-certificate/">
-        Mitmproxy解密自签名证书加密流量
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/web/php-filter-rce/" title="PHP Filter RCE 分析" class="dd-item ">
-        <a href="/zh-cn/research/web/php-filter-rce/">
-        PHP Filter RCE 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/code-audit/" title="代码审计" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/code-audit/">
-          <b>X. </b>代码审计
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/research/code-audit/codeql/" title="Codeql" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/research/code-audit/codeql/">
-          <b>X. </b>Codeql
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/code-audit/wireshark-185/" title="Wireshark 1.8.5代码审计" class="dd-item ">
-        <a href="/zh-cn/research/code-audit/wireshark-185/">
-        Wireshark 1.8.5代码审计
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/code-audit/news-server/" title="News Server审计" class="dd-item ">
-        <a href="/zh-cn/research/code-audit/news-server/">
-        News Server审计
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/research/cj/" title="Cj" class="dd-item ">
-        <a href="/zh-cn/research/cj/">
-        Cj
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/vulnerability/" title="漏洞分析" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/vulnerability/">
-          <b>X. </b>漏洞分析
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/" title="CVE-2024-3094 从xz后门中我们能学到什么" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/">
-          <b>X. </b>CVE-2024-3094 从xz后门中我们能学到什么
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-2-backdoor/" title="Part 2 Backdoor" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-2-backdoor/">
-        Part 2 Backdoor
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script/" title="Part 1 Script" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script/">
-        Part 1 Script
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/vulnerability/windows-clfs-eop/" title="Windows CLFS EoP" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/vulnerability/windows-clfs-eop/">
-          <b>X. </b>Windows CLFS EoP
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/windows-clfs-eop/cve-2023-28252/" title="CVE-2023-28252" class="dd-item ">
-        <a href="/zh-cn/vulnerability/windows-clfs-eop/cve-2023-28252/">
-        CVE-2023-28252
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/windows-clfs-eop/cve-2022-37969/" title="CVE-2022-37969" class="dd-item ">
-        <a href="/zh-cn/vulnerability/windows-clfs-eop/cve-2022-37969/">
-        CVE-2022-37969
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2025-29927-nextjs-auth-bypass/" title="CVE 2025 29927 Nextjs Auth Bypass" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2025-29927-nextjs-auth-bypass/">
-        CVE 2025 29927 Nextjs Auth Bypass
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2024-6387-openssh-rce/" title="CVE-2024-6387 OpenSSH RCE" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2024-6387-openssh-rce/">
-        CVE-2024-6387 OpenSSH RCE
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/ghsl-2024-053-github-actions-expr-injection/" title="GHSL-2024-053 GitHub Actions 表达式注入漏洞" class="dd-item ">
-        <a href="/zh-cn/vulnerability/ghsl-2024-053-github-actions-expr-injection/">
-        GHSL-2024-053 GitHub Actions 表达式注入漏洞
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-46805_cve-2024-21887-ivanti-rce/" title="CVE-2023-46805&amp;CVE-2024-21887 Ivanti Rce" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-46805_cve-2024-21887-ivanti-rce/">
-        CVE-2023-46805&amp;CVE-2024-21887 Ivanti Rce
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-7028-gitlab-account-takeover/" title="CVE-2023-7028 GitLab Account Takeover" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-7028-gitlab-account-takeover/">
-        CVE-2023-7028 GitLab Account Takeover
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2016-4437-shiro-550-rce/" title="CVE-2016-4437 Shiro 550 RCE 分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2016-4437-shiro-550-rce/">
-        CVE-2016-4437 Shiro 550 RCE 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-6553-wordpress-backup-migration-plugin-rce/" title="CVE-2023-6553 Wordpress Backup Migration Plugin RCE" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-6553-wordpress-backup-migration-plugin-rce/">
-        CVE-2023-6553 Wordpress Backup Migration Plugin RCE
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-50164-apache-struts-rce/" title="CVE-2023-50164 Apache Struts RCE分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-50164-apache-struts-rce/">
-        CVE-2023-50164 Apache Struts RCE分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-21746-windows-ntlm-privilege-escalation/" title="CVE-2023-21746 Windows NTLM Privilege Escalation" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-21746-windows-ntlm-privilege-escalation/">
-        CVE-2023-21746 Windows NTLM Privilege Escalation
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2020-17530-apache-struts-ognl-rce/" title="CVE-2020-17530 Apache Struts OGNL RCE分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2020-17530-apache-struts-ognl-rce/">
-        CVE-2020-17530 Apache Struts OGNL RCE分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2021-4034-polkit-eop/" title="CVE-2021-4034 Polkit 权限提升漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2021-4034-polkit-eop/">
-        CVE-2021-4034 Polkit 权限提升漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-36036-windows-cloud-files-mini-filter-driver-eop/" title="CVE-2023-36036 Windows Cloud Files Mini Filter Driver 权限提升漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-36036-windows-cloud-files-mini-filter-driver-eop/">
-        CVE-2023-36036 Windows Cloud Files Mini Filter Driver 权限提升漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2022-23121-afp-rce/" title="CVE-2022-23121 AFP RCE 分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2022-23121-afp-rce/">
-        CVE-2022-23121 AFP RCE 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-36563-wordpad-info-disclosure/" title="CVE-2023-36563 Wordpad Info Disclosure 分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-36563-wordpad-info-disclosure/">
-        CVE-2023-36563 Wordpad Info Disclosure 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/squid-dos/" title="Squid 拒绝服务漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/squid-dos/">
-        Squid 拒绝服务漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-4966-citrix-gateway-info-disclosure/" title="CVE-2023-4966 Citrix Gateway 信息泄露漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-4966-citrix-gateway-info-disclosure/">
-        CVE-2023-4966 Citrix Gateway 信息泄露漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-44487-http2-rapid-reset-ddos-attack/" title="CVE-2023-44487 Http2 Rapid Reset DDOS Attack 分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-44487-http2-rapid-reset-ddos-attack/">
-        CVE-2023-44487 Http2 Rapid Reset DDOS Attack 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-38545-curl-heap-overflow/" title="CVE-2023-38545 Curl 堆溢出漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-38545-curl-heap-overflow/">
-        CVE-2023-38545 Curl 堆溢出漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-4863-libwebp-rce/" title="CVE-2023-4863 Libwebp Rce 分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-4863-libwebp-rce/">
-        CVE-2023-4863 Libwebp Rce 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-42820-jumpserver-pwd-reset-vuln/" title="CVE-2023-42820 Jumpserver 任意用户密码重置漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-42820-jumpserver-pwd-reset-vuln/">
-        CVE-2023-42820 Jumpserver 任意用户密码重置漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/%E7%91%9E%E5%8F%8B%E5%A4%A9%E7%BF%BC-rce/" title="瑞友天翼 Rce分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/%E7%91%9E%E5%8F%8B%E5%A4%A9%E7%BF%BC-rce/">
-        瑞友天翼 Rce分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-36874-windows-error-reporting-service-eop/" title="CVE-2023-36874 Windows Error Reporting Service 权限提升漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-36874-windows-error-reporting-service-eop/">
-        CVE-2023-36874 Windows Error Reporting Service 权限提升漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-38148-windows-ics-rce/" title="CVE-2023-38148 Windows Ics Rce分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-38148-windows-ics-rce/">
-        CVE-2023-38148 Windows Ics Rce分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-3519-cirtix-gateway-rce/" title="CVE-2023-3519 Cirtix Gateway RCE分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-3519-cirtix-gateway-rce/">
-        CVE-2023-3519 Cirtix Gateway RCE分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-32315-openfire-auth-bypass/" title="CVE-2023-32315 Openfire 身份认证绕过漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-32315-openfire-auth-bypass/">
-        CVE-2023-32315 Openfire 身份认证绕过漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/smartbi-rce/" title="Smartbi RCE 分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/smartbi-rce/">
-        Smartbi RCE 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-2825-gitlab-path-traversal/" title="CVE-2023-2825 Gitlab 路径穿越漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-2825-gitlab-path-traversal/">
-        CVE-2023-2825 Gitlab 路径穿越漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/zero-logon/" title="Zero Logon 分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/zero-logon/">
-        Zero Logon 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2022-4223-pgadmin-rce/" title="CVE-2022-4223 PgAdmin RCE 分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2022-4223-pgadmin-rce/">
-        CVE-2022-4223 PgAdmin RCE 分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/strapi-rce/" title="Strapi RCE 漏洞链分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/strapi-rce/">
-        Strapi RCE 漏洞链分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-23410-windows-http-sys-eop/" title="CVE-2023-23410 Windows HTTP.sys 权限提升漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-23410-windows-http-sys-eop/">
-        CVE-2023-23410 Windows HTTP.sys 权限提升漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2021-3156-sudo-eop/" title="CVE-2021-3156 Sudo 权限提升漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2021-3156-sudo-eop/">
-        CVE-2021-3156 Sudo 权限提升漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-28432-minio-information-disclosure/" title="CVE-2023-28432 MinIO 信息泄露漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-28432-minio-information-disclosure/">
-        CVE-2023-28432 MinIO 信息泄露漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2023-23397-outlook-eop/" title="CVE-2023-23397 Outlook 权限提升漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2023-23397-outlook-eop/">
-        CVE-2023-23397 Outlook 权限提升漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/proxy-not-shell/" title="Proxy Not Shell 利用链分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/proxy-not-shell/">
-        Proxy Not Shell 利用链分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/vulnerability/cve-2021-40449-win32k-eop/" title="CVE-2021-40449 Win32k 权限提升漏洞分析" class="dd-item ">
-        <a href="/zh-cn/vulnerability/cve-2021-40449-win32k-eop/">
-        CVE-2021-40449 Win32k 权限提升漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/life/" title="生活随笔" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/life/">
-          <b>X. </b>生活随笔
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/life/travel/" title="Travel" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/life/travel/">
-          <b>X. </b>Travel
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/travel/hk/" title="香港澳门自由行" class="dd-item ">
-        <a href="/zh-cn/life/travel/hk/">
-        香港澳门自由行
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/travel/jp/" title="日本自由行" class="dd-item ">
-        <a href="/zh-cn/life/travel/jp/">
-        日本自由行
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/life/movies/" title="Movies" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/life/movies/">
-          <b>X. </b>Movies
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/movies/douban-top250/" title="Douban Top250" class="dd-item ">
-        <a href="/zh-cn/life/movies/douban-top250/">
-        Douban Top250
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/" title="2024 潜行" class="dd-item ">
-        <a href="/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/">
-        2024 潜行
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/first-arch/" title="First Arch" class="dd-item ">
-        <a href="/zh-cn/life/first-arch/">
-        First Arch
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/why-lzc/" title="为什么我选择懒猫微服" class="dd-item ">
-        <a href="/zh-cn/life/why-lzc/">
-        为什么我选择懒猫微服
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/arcane-season-2/" title="双城之战二三事" class="dd-item ">
-        <a href="/zh-cn/life/arcane-season-2/">
-        双城之战二三事
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/%E5%90%90%E6%A7%BD/" title="吐槽" class="dd-item ">
-        <a href="/zh-cn/life/%E5%90%90%E6%A7%BD/">
-        吐槽
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/life/2023-review-and-2024-outlook/" title="2023年总结和2024年展望" class="dd-item ">
-        <a href="/zh-cn/life/2023-review-and-2024-outlook/">
-        2023年总结和2024年展望
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/" title="杂项" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/">
-          <b>X. </b>杂项
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/malware/" title="Malware" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/malware/">
-          <b>X. </b>Malware
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/tools/" title="Tools" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/tools/">
-          <b>X. </b>Tools
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/misc/tools/citrix-update-monitor/" title="【工具】Citrix NetScaler 更新监控" class="dd-item ">
-        <a href="/zh-cn/misc/tools/citrix-update-monitor/">
-        【工具】Citrix NetScaler 更新监控
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/encoding/" title="Encoding" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/encoding/">
-          <b>X. </b>Encoding
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/misc/encoding/utf-7/" title="Utf 7" class="dd-item ">
-        <a href="/zh-cn/misc/encoding/utf-7/">
-        Utf 7
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/misc/encoding/unicode/" title="Unicode" class="dd-item ">
-        <a href="/zh-cn/misc/encoding/unicode/">
-        Unicode
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/tunnel/" title="隧道" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/tunnel/">
-          <b>X. </b>隧道
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/tunnel/application-layer/" title="应用层隧道" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/tunnel/application-layer/">
-          <b>X. </b>应用层隧道
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/misc/tunnel/application-layer/ssh-tunnel/" title="SSH隧道" class="dd-item ">
-        <a href="/zh-cn/misc/tunnel/application-layer/ssh-tunnel/">
-        SSH隧道
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/tunnel/transport-layer/" title="传输层隧道" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/tunnel/transport-layer/">
-          <b>X. </b>传输层隧道
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/tunnel/transport-layer/socks/" title="Socks隧道" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/tunnel/transport-layer/socks/">
-          <b>X. </b>Socks隧道
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/misc/tunnel/network-layer/" title="网络层隧道" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/misc/tunnel/network-layer/">
-          <b>X. </b>网络层隧道
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/misc/debug-uefi/" title="Debug Uefi" class="dd-item ">
-        <a href="/zh-cn/misc/debug-uefi/">
-        Debug Uefi
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/zh-cn/others/" title="其他" class="dd-item
-        
-        
-        
-        ">
-      <a href="/zh-cn/others/">
-          <b>X. </b>其他
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/jiageqishi/" title="烟火里的价格歧视" class="dd-item ">
-        <a href="/zh-cn/others/jiageqishi/">
-        烟火里的价格歧视
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/overflow/" title="奇怪的溢出" class="dd-item ">
-        <a href="/zh-cn/others/overflow/">
-        奇怪的溢出
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/recover-weibo-deleted-img/" title="Recover Weibo Deleted Img" class="dd-item ">
-        <a href="/zh-cn/others/recover-weibo-deleted-img/">
-        Recover Weibo Deleted Img
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/gohome/" title="Gohome" class="dd-item ">
-        <a href="/zh-cn/others/gohome/">
-        Gohome
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/hundun/" title="Hundun" class="dd-item ">
-        <a href="/zh-cn/others/hundun/">
-        Hundun
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/shuffle/" title="时代的痕迹" class="dd-item ">
-        <a href="/zh-cn/others/shuffle/">
-        时代的痕迹
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/rambling-about-ulnerabilities/" title="漏洞漫谈" class="dd-item ">
-        <a href="/zh-cn/others/rambling-about-ulnerabilities/">
-        漏洞漫谈
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/add-timeline-shortcode/" title="给hugo-theme-learn增加timeline功能" class="dd-item ">
-        <a href="/zh-cn/others/add-timeline-shortcode/">
-        给hugo-theme-learn增加timeline功能
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/how-to-reset-password-administrator-on-windows-server-2019/" title="在Windows server 2019上重置密码" class="dd-item ">
-        <a href="/zh-cn/others/how-to-reset-password-administrator-on-windows-server-2019/">
-        在Windows server 2019上重置密码
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/zh-cn/others/vmware-based-implementation-of-small-domain-network-construction/" title="基于Vmware的小型域网络搭建" class="dd-item ">
-        <a href="/zh-cn/others/vmware-based-implementation-of-small-domain-network-construction/">
-        基于Vmware的小型域网络搭建
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-          
-        
-    </ul>
-
-    
-    
-      <section id="shortcuts">
-        <h3>更多</h3>
-        <ul>
-          
-              <li>
-                  <a class="padding" href="https://www.ch35tnut.com/zh-cn/about"><i class='fas fa-person-booth'></i> 关于</a>
-              </li>
-          
-              <li>
-                  <a class="padding" href="https://github.com/Chestnut4/"><i class='fab fa-github'></i> Github 链接</a>
-              </li>
-          
-              <li>
-                  <a class="padding" href="https://www.ch35tnut.com/zh-cn/tags"><i class='fas fa-tags'></i> 标签</a>
-              </li>
-          
-              <li>
-                  <a class="padding" href="https://www.ch35tnut.com/zh-cn/index.xml"><i class='fas fa-fw fa-link'></i> RSS</a>
-              </li>
-          
-        </ul>
-      </section>
-    
-
-    
-    <section id="prefooter">
-      <hr/>
-      <ul>
-      
-        <li>
-          <a class="padding">
-            <i class="fas fa-language fa-fw"></i>
-          <div class="select-style">
-            <select id="select-language" onchange="location = this.value;">
-          
-          
-          
-              
-              
-                  
-                    
-                    
-                      <option id="zh-cn" value="https://www.ch35tnut.com/zh-cn/research/web/" selected>简体中文</option>
-                    
-                  
-              
-                  
-              
-          
-        </select>
-        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
-          <g>
-            <g id="arrow-drop-down">
-              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
-            </g>
-          </g>
-        </svg>
-        </div>
-        </a>
-        </li>
-      
-
-      
-        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> 清理历史记录</a></li>
-      
-      </ul>
-    </section>
-    
-    <section id="footer">
-      <center>
-    
-    
-
-    
-    
-
-    
-    
-
-    
-</center>
-
-<script async defer src="https://buttons.github.io/buttons.js"></script>
-
-    </section>
-  </div>
+      <li class="cn-crumb-sep" aria-hidden="true">/</li>
+      <li><a href="/zh-cn/research/">安全研究</a></li>
+    <li class="cn-crumb-sep" aria-hidden="true">/</li>
+    <li class="cn-crumb-current" aria-current="page">Web</li>
+  </ol>
 </nav>
 
+  </div>
 
+  <div class="cn-topbar-right">
+    <button type="button" class="cn-search-pill" data-search-open aria-label="搜索...">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="cn-search-pill-text">搜索...</span>
+      <kbd class="cn-kbd">⌘K</kbd>
+    </button><div class="cn-lang-switch">
+        <label for="cn-lang-select" class="cn-sr-only">切换语言</label>
+        <svg class="cn-lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <select id="cn-lang-select" aria-label="切换语言" onchange="if(this.value)location.href=this.value;">
+            <option value="/zh-cn/research/web/" selected>
+              简体中文
+            </option>
+            <option value="/en/">
+              English (home)
+            </option>
+        </select>
+      </div>
 
+    <button type="button" class="cn-icon-btn cn-theme-toggle" data-theme-toggle aria-label="切换明暗主题" title="切换明暗主题" aria-pressed="false">
+      <svg class="cn-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="cn-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
 
-        <section id="body">
-        <div id="overlay"></div>
-        <div class="padding highlightable">
-              
-              <div>
-                <div id="top-bar">
-                
-                
-                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
-                    <span id="sidebar-toggle-span">
-                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
-                          <i class="fas fa-bars"></i>
-                        </a>
-                    </span>
-                  
-                  <span class="links">
-                 
-                 
-                    
-          
-          
-            
-            
-          
-          
-            
-            
-          
-          
-            <a href='/zh-cn/'>首页</a> > <a href='/zh-cn/research/'>安全研究</a> > Web
-          
-        
-          
-        
-          
-        
-                 
-                  </span>
-                </div>
-                
-              </div>
-            </div>
-            
-        <div id="head-tags">
-        
-        </div>
-        
-          <div id="chapter">
-        
-        <div id="body-inner">
-          
-
-        
-
-
-
-	<h1 id="web">Web</h1>
+      <main id="cn-main" class="cn-main">
+        <div class="cn-page-wrap"><header class="cn-list-header">
+      <h1 class="cn-list-title">Web</h1>
+      <p class="cn-list-sub">5 篇文章</p>
+    </header>
+    <section class="cn-prose cn-section-intro">
+      <h1 id="web">Web</h1>
 <h3 id="web-1">web</h3>
 <p>Web安全研究相关</p>
 <ul>
-<li>
-<a href="/zh-cn/research/web/php-filter-rce/">PHP Filter RCE 分析</a></li>
-<li>
-<a href="./java-deserialization/_index.zh-cn.md">JAVA反序列化研究</a></li>
-<li>
-<a href="/zh-cn/research/web/mitmproxy-with-self-signed-certificate/">mitmproxy 自签名证书流量解密</a></li>
+<li><a href="/zh-cn/research/web/php-filter-rce/">PHP Filter RCE 分析</a>
+</li>
+<li><a href="./java-deserialization/_index.zh-cn.md">JAVA反序列化研究</a>
+</li>
+<li><a href="/zh-cn/research/web/mitmproxy-with-self-signed-certificate/">mitmproxy 自签名证书流量解密</a>
+</li>
 </ul>
 
-
-
-
-
-<footer class=" footline" >
-	
-</footer>
-
-        
-            </div> 
-        
-        </div>
-        
-
+    </section>
+    <section class="cn-list-block">
+      <h2 class="cn-section-heading">子目录</h2>
+      <div class="cn-card-grid"><a class="cn-section-card" href="/zh-cn/research/web/java/">
+            <div class="cn-section-card-top">
+              <span class="cn-section-card-title">Java</span>
+              <span class="cn-section-card-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+            <div class="cn-section-card-foot">
+              <span class="cn-pill-count">2 篇文章</span>
+            </div>
+          </a><a class="cn-section-card" href="/zh-cn/research/web/dotnet/">
+            <div class="cn-section-card-top">
+              <span class="cn-section-card-title">Dotnet</span>
+              <span class="cn-section-card-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+            <div class="cn-section-card-foot">
+              <span class="cn-pill-count">1 篇文章</span>
+            </div>
+          </a>
       </div>
-
-    <div id="navigation">
-        
-        
-
-        
-            
-            
-                
-                    
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                        
-                        
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                        
-                        
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                        
-                        
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-            
-        
-
-        
-
-
-	 
-	 
-		
-			<a class="nav nav-prev" href="/zh-cn/research/protocol/netlogon/" title="Netlogon"> <i class="fa fa-chevron-left"></i></a>
-		
-		
-			<a class="nav nav-next" href="/zh-cn/research/web/java/" title="Java" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
-		
-	
-    </div>
-
+    </section>
+    <section class="cn-list-block">
+      <h2 class="cn-section-heading">文章列表</h2>
+      <div class="cn-post-list">
+        <a class="cn-post-row" href="/zh-cn/research/web/mitmproxy-with-self-signed-certificate/">
+          <div class="cn-post-row-main">
+            <div class="cn-post-row-title">Mitmproxy解密自签名证书加密流量</div>
+            <p class="cn-post-row-summary">在挖掘某些基于CS架构软件漏洞时，其服务端可能开启了HTTP服务，所以其看似是CS架构，但实际上还是BS架构，客户端只是一个另类的浏览器。
+但我们可能会想要抓取client和server的通信流量，而此时会有两点问题。
+client可能不会读取HTTP_PROXY和 …</p>
+          </div>
+          <div class="cn-post-row-meta">
+            <time datetime="2024-05-06">2024-05-06</time>
+            <span class="cn-meta-muted">约 1 分钟阅读</span>
+          </div>
+        </a>
+        <a class="cn-post-row" href="/zh-cn/research/web/php-filter-rce/">
+          <div class="cn-post-row-main">
+            <div class="cn-post-row-title">PHP Filter RCE 分析</div>
+            <p class="cn-post-row-summary">PHP filter是什么 PHP filter是PHP定义的一个伪协议，用于在数据流打开时进行筛选过滤，在数据读取或者写入的时候通过过滤器对数据进行处理。PHP filter 可以使用多个过滤器进行处理。
+php://filter/过滤器|过滤器/resource=待过滤的数据 …</p>
+          </div>
+          <div class="cn-post-row-meta">
+            <time datetime="2023-12-29">2023-12-29</time>
+            <span class="cn-meta-muted">约 2 分钟阅读</span>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
-      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    <nav class="cn-prev-next" aria-label="Page navigation">
+    <a class="cn-pn-card is-prev" href="/zh-cn/research/protocol/netlogon/">
+      <span class="cn-pn-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        上一篇
+      </span>
+      <span class="cn-pn-title">Netlogon</span>
+    </a>
+    <a class="cn-pn-card is-next" href="/zh-cn/research/web/java/">
+      <span class="cn-pn-label">
+        下一篇
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+      <span class="cn-pn-title">Java</span>
+    </a>
+  </nav></div>
+
+      </main>
+      <footer class="cn-footer">
+  <div class="cn-footer-inner">
+    <p class="cn-footer-meta">
+      <span>© 2026 darkmoon</span>
+      <span aria-hidden="true">·</span>
+      <span>基于 Hugo 构建</span>
+    </p>
+    <div class="cn-footer-links">
+      <a href="/zh-cn/index.xml" aria-label="RSS">RSS</a>
+      <a href="https://github.com/Chestnut4/" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
-    <script src="/js/clipboard.min.js?1766078940"></script>
-    <script src="/js/perfect-scrollbar.min.js?1766078940"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1766078940"></script>
-    <script src="/js/jquery.sticky.js?1766078940"></script>
-    <script src="/js/featherlight.min.js?1766078940"></script>
-    <script src="/js/highlight.pack.js?1766078940"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1766078940"></script>
-    <script src="/js/learn.js?1766078940"></script>
-    <script src="/js/hugo-learn.js?1766078940"></script>
-    
-        
-            <script src="/mermaid/mermaid.js?1766078940"></script>
-        
-        <script>
-            mermaid.initialize({ startOnLoad: true });
-        </script>
-    
-    <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  </div>
+</footer>
 
-  ga('create', 'UA-105947713-1', 'auto');
-  ga('send', 'pageview');
+    </div>
+  </div>
 
-</script>
-  </body>
+  <div id="cn-search-modal" class="cn-modal" role="dialog" aria-modal="true" aria-label="搜索..." data-search-index="/zh-cn/index.json" data-msg-empty="输入关键词开始检索文章、CVE 编号或标签" data-msg-none="没有找到匹配的内容，换个关键词试试？" hidden>
+  <div class="cn-modal-backdrop" data-search-close></div>
+  <div class="cn-modal-panel">
+    <div class="cn-search-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="cn-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜索文章、标签、CVE..." aria-controls="cn-search-results">
+      <button type="button" class="cn-search-clear-btn" data-search-clear aria-label="清空搜索" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <button type="button" class="cn-search-esc-btn" data-search-close>ESC</button>
+    </div>
+
+    <div id="cn-search-quick-tags" class="cn-search-tags">
+      <span class="cn-search-tags-label">热门标签</span>
+      <div class="cn-search-tags-list">
+        <button type="button" class="cn-chip" data-search-tag="漏洞分析">#漏洞分析</button>
+        <button type="button" class="cn-chip" data-search-tag="安全研究">#安全研究</button>
+        <button type="button" class="cn-chip" data-search-tag="2024 年度计划">#2024 年度计划</button>
+        <button type="button" class="cn-chip" data-search-tag="反序列化">#反序列化</button>
+        <button type="button" class="cn-chip" data-search-tag="旅游">#旅游</button>
+        <button type="button" class="cn-chip" data-search-tag="Linux">#Linux</button>
+        <button type="button" class="cn-chip" data-search-tag="Nextjs">#Nextjs</button>
+        <button type="button" class="cn-chip" data-search-tag="PHP">#PHP</button>
+        <button type="button" class="cn-chip" data-search-tag="Web">#Web</button>
+        <button type="button" class="cn-chip" data-search-tag="工具">#工具</button>
+      </div>
+    </div>
+
+    <div id="cn-search-results" class="cn-search-results" role="listbox"></div>
+
+    <div class="cn-search-footer">
+      <span>↑↓ 选择 · ↵ 打开 · ESC 关闭</span>
+    </div>
+  </div>
+</div>
+
+  <div id="cn-lightbox" class="cn-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button type="button" class="cn-lightbox-close" data-lightbox-close aria-label="关闭">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <figure class="cn-lightbox-figure">
+      <img id="cn-lightbox-img" alt="">
+      <figcaption id="cn-lightbox-caption" hidden></figcaption>
+    </figure>
+  </div>
+
+  <button type="button" id="cn-back-to-top" class="cn-back-to-top" aria-label="回到顶部" title="回到顶部" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <div id="cn-toast" class="cn-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/chestnut.js?v=1798221875" defer></script>
+</body>
 </html>

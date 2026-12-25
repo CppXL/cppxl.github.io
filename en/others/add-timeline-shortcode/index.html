@@ -1,538 +1,296 @@
 <!DOCTYPE html>
-<html lang="en" class="js csstransforms3d">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Hugo 0.145.0">
-    <meta name="description" content="记录一些学习和生活日常">
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Hugo 0.163.3">
+<meta name="description" content="前言 现在使用hugo-theme-learn主题，但这个主题没有提供时间线功能，为了给首页增加时间线功能，花了两天研究了一下怎么添加时间线功能。
+为了方便增加时间线的事件，采用自定义shortcode的方式增加时间线，代码大部分参考引用链接里面的，魔改了一下以适应自己的主题，增加了过去多少天的显示。
+代码实现 在 …">
 <meta name="author" content="darkmoon">
+<link rel="canonical" href="https://www.ch35tnut.com/en/others/add-timeline-shortcode/"><meta property="og:title" content="给hugo-theme-learn增加timeline功能 - chestnut&#39;s blog">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.ch35tnut.com/en/others/add-timeline-shortcode/">
+<meta property="og:description" content="前言 现在使用hugo-theme-learn主题，但这个主题没有提供时间线功能，为了给首页增加时间线功能，花了两天研究了一下怎么添加时间线功能。
+为了方便增加时间线的事件，采用自定义shortcode的方式增加时间线，代码大部分参考引用链接里面的，魔改了一下以适应自己的主题，增加了过去多少天的显示。
+代码实现 在 …">
+<meta property="og:site_name" content="chestnut&#39;s blog">
+<meta property="og:locale" content="en"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=1798221877">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 
-    <link rel="icon" href="/images/favicon.png" type="image/png">
+<title>给hugo-theme-learn增加timeline功能 - chestnut&#39;s blog</title><script>
+(function(){
+  try {
+    var saved = localStorage.getItem('cn-theme');
+    var theme = (saved === 'light' || saved === 'dark')
+      ? saved
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    if (localStorage.getItem('cn-sidebar-collapsed') === '1') {
+      document.documentElement.classList.add('cn-sidebar-collapsed-init');
+    }
+  } catch (e) {}
+})();
+</script>
 
-    <title>给hugo-theme-learn增加timeline功能 - chestnut&#39;s blog</title>
+<link rel="stylesheet" href="/css/chestnut.css?v=1798221877">
+<link rel="stylesheet" href="/css/chroma.css?v=1798221877">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F5TRJPEVXY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F5TRJPEVXY');
+</script>
 
-    
-    <link href="/css/nucleus.css?1766078943" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1766078943" rel="stylesheet">
-    <link href="/css/hybrid.css?1766078943" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1766078943" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1766078943" rel="stylesheet">
-    <link href="/css/auto-complete.css?1766078943" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1766078943" rel="stylesheet">
-    <link href="/css/theme.css?1766078943" rel="stylesheet">
-    <link href="/css/tabs.css?1766078943" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1766078943" rel="stylesheet">
-    
-    <link href="/css/theme-blue.css?1766078943" rel="stylesheet">
-    
-    
-    <script src="/js/dayjs.min.js?1766078943"></script>
+</head>
+<body class="cn-body" data-page-url="/en/others/add-timeline-shortcode/" data-show-visited="1" data-msg-copied="Copied" data-msg-copy="Copy" data-msg-link-copied="Section link copied" data-msg-history-cleared="Reading history cleared">
+  <div id="cn-reading-progress" class="cn-progress" aria-hidden="true"></div>
 
-    <script src="/js/jquery-3.3.1.min.js?1766078943"></script>
-    
-    
-      
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-F5TRJPEVXY"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+  <div class="cn-shell">
+    <aside id="cn-sidebar" class="cn-sidebar cn-show-visited" aria-label="Site navigation">
+  <div class="cn-sidebar-head">
+    <a class="cn-brand" href="/en/" aria-label="chestnut&#39;s blog">
+  <span class="cn-brand-mark" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+      <rect width="64" height="64" rx="16" fill="var(--cn-accent-soft)"/>
+      <path d="M32 10C30 14 22 18 16 25C10.5 31.5 11 43 17 49.5C21.5 54.2 26.8 55 32 55C37.2 55 42.5 54.2 47 49.5C53 43 53.5 31.5 48 25C42 18 34 14 32 10Z" fill="var(--cn-accent)"/>
+      <path d="M18 46.5C22.2 52 27 54 32 54C37 54 41.8 52 46 46.5C41.8 49 37 50 32 50C27 50 22.2 49 18 46.5Z" fill="#f5e6d3" fill-opacity="0.9"/>
+      <path d="M23.5 28.5C21.5 32.5 21 37 22.5 41" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+  </span>
+  <span class="cn-brand-text">
+    <span class="cn-brand-name">chestnut&#39;s blog</span>
+    <span class="cn-brand-host">ch35tnut.com</span>
+  </span>
+</a>
 
-        gtag('config', 'G-F5TRJPEVXY');
-      </script>
-    <style>
-      :root #header + #content > #left > #rlblock_left{
-          display:none !important;
-      }
-      
-    </style>
-    
-  </head>
-  <body class="" data-url="/en/others/add-timeline-shortcode/">
-    <nav id="sidebar" class="showVisitedLinks">
+    <button type="button" class="cn-icon-btn cn-drawer-close" data-drawer-close aria-label="Close navigation menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cn-sidebar-search">
+    <button type="button" class="cn-search-bar-btn" data-search-open>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search...</span>
+      <kbd class="cn-kbd">⌘K</kbd>
+    </button>
+  </div>
 
+  <div class="cn-sidebar-scroll">
+      <a class="cn-sidebar-home" href="/en/">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Home</span>
+      </a>
 
+    <nav class="cn-tree-nav" aria-label="Sections">
+      <ul class="cn-tree">
+            <li class="cn-tree-item is-section" data-nav-url="/en/research/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/en/research/" title="安全研究">
+        <span class="cn-tree-text"><b>X. </b>安全研究</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+            <li class="cn-tree-item is-section" data-nav-url="/en/vulnerability/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="false" aria-label="vulneribility analysis">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/en/vulnerability/" title="vulneribility analysis">
+        <span class="cn-tree-text"><b>X. </b>vulneribility analysis</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page" data-nav-url="/en/vulnerability/cve-2021-40449-win32k-eop/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/en/vulnerability/cve-2021-40449-win32k-eop/" title="CVE-2021-40449 win32k 权限提升漏洞分析">
+        <span class="cn-tree-text">CVE-2021-40449 win32k 权限提升漏洞分析</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+            <li class="cn-tree-item is-section" data-nav-url="/en/life/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/en/life/" title="我的生活">
+        <span class="cn-tree-text"><b>X. </b>我的生活</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+            <li class="cn-tree-item is-section" data-nav-url="/en/misc/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/en/misc/" title="杂项">
+        <span class="cn-tree-text"><b>X. </b>杂项</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+            <li class="cn-tree-item is-section is-open is-ancestor" data-nav-url="/en/others/">
+    <div class="cn-tree-row">
+      <button type="button" class="cn-tree-toggle" aria-expanded="true" aria-label="其他">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a class="cn-tree-link" href="/en/others/" title="其他">
+        <span class="cn-tree-text"><b>X. </b>其他</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+    <ul class="cn-tree-children">
+        <li class="cn-tree-item is-page is-active" data-nav-url="/en/others/add-timeline-shortcode/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link is-active" href="/en/others/add-timeline-shortcode/" title="给hugo-theme-learn增加timeline功能" aria-current="page">
+        <span class="cn-tree-text">给hugo-theme-learn增加timeline功能</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+        <li class="cn-tree-item is-page" data-nav-url="/en/others/how-to-reset-password-administrator-on-windows-server-2019/">
+    <div class="cn-tree-row">
+      <span class="cn-tree-spacer" aria-hidden="true"></span>
+      <a class="cn-tree-link" href="/en/others/how-to-reset-password-administrator-on-windows-server-2019/" title="在Windows server 2019上重置密码">
+        <span class="cn-tree-text">在Windows server 2019上重置密码</span><span class="cn-visited-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </li>
+    </ul>
+  </li>
+      </ul>
+    </nav>
+    <div class="cn-sidebar-shortcuts">
+      <h2 class="cn-sidebar-label">Shortcuts</h2>
+      <ul><li>
+            <a class="cn-shortcut-link" href="/en/about">
+              <span class="cn-shortcut-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>
+              <span>about</span>
+            </a>
+          </li><li>
+            <a class="cn-shortcut-link" href="https://github.com/Chestnut4/" target="_blank" rel="noopener noreferrer">
+              <span class="cn-shortcut-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.22.7-3.9-1.55-3.9-1.55-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.59.23 2.76.11 3.06.75.81 1.2 1.84 1.2 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+              <span>Github repo</span>
+              <svg class="cn-ext-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </li><li>
+            <a class="cn-shortcut-link" href="/en/tags">
+              <span class="cn-shortcut-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+              <span>Tags</span>
+            </a>
+          </li><li>
+            <a class="cn-shortcut-link" href="/en/index.xml">
+              <span class="cn-shortcut-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></span>
+              <span>RSS</span>
+            </a>
+          </li>
+      </ul>
+    </div>
+  </div>
+  <div class="cn-sidebar-foot">
+    <button type="button" class="cn-clear-history" data-clear-history>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+      <span>Clear history</span>
+    </button>
+  </div>
+</aside>
 
-  <div id="header-wrapper">
-    <div id="header">
-      <a id="logo" href='/'>
+    <div id="cn-backdrop" class="cn-backdrop" data-drawer-close aria-hidden="true"></div>
 
-<svg id="grav-logo" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-	width="100%" height="100%"  viewBox="0 0 285.1 69.9" xml:space="preserve">
-<g>
-	<path d="M35,0c9.6,0,17.9,3.4,24.7,10.3c6.8,6.8,10.3,15,10.3,24.7c0,9.7-3.4,17.9-10.3,24.7c-6.8,6.8-15,10.3-24.7,10.3
-		c-9.7,0-17.9-3.4-24.7-10.3C3.4,52.8,0,44.6,0,34.9c0-9.6,3.4-17.9,10.3-24.7C17.1,3.4,25.3,0,35,0z M22.3,63.7
-		c0.3-7.4,0.3-14.7,0-22.1c-2.1-0.4-4-0.4-5.9,0c-0.2,0.8-0.2,2.5-0.1,4.9c0.1,2.3,0,3.9-0.3,4.8c-1.7-0.6-2.7-2.1-3.1-4.6
-		c-0.1-0.7-0.1-3.3-0.1-8c0-14.5-0.1-23-0.3-25.6c-3.6,4.1-5.6,7-5.9,8.5v10.9c0,4.5,0.1,8.1,0.2,10.9c0,0.4,0,1.3-0.1,2.8
-		c-0.1,1.2,0,2.1,0.1,2.6c0.1,0.6,1.1,2.1,2.8,4.7C13.2,58.7,17.5,62.2,22.3,63.7z M44.6,65.4c0.3-5,0.2-12.9-0.1-23.6
-		c-2.1-0.3-4.1-0.3-5.9,0c-0.2,2-0.2,5.1-0.1,9.5c0.1,4.3,0,7.5-0.1,9.5c-2.9,0.4-5,0.3-6.2-0.1c-0.2-5.6-0.2-15.2-0.1-28.7
-		c0.1-12.4,0-21.8-0.3-28.3c-2.4,0.1-4.3,0.6-5.7,1.3c-0.1,7.7-0.2,17.7-0.1,30.1c0,16.5,0,26.6,0,30.3c2.3,1.1,5.4,1.7,9.4,1.7
-		C38.9,66.9,42.1,66.4,44.6,65.4z M48.1,64.1c9.7-4.6,15.7-12,18-22.2c-1.8-0.2-3.8-0.3-6.1-0.3c-1.6,3.9-2.6,6.3-3.2,7.2
-		c-1.1,1.7-2,2.5-2.7,2.5C54,46,54,39.1,54,30.5c0-11.5,0-18.4,0-20.9c-1.4-1.4-3.3-2.5-5.7-3.4C48.1,6.3,48,6.4,48,6.7
-		c0,3.5,0,13.1,0,28.8C47.9,47.2,48,56.8,48.1,64.1z"/>
-</g>
-<g>
-	<path d="M116.6,51.3h-29c-0.5,0-0.9-0.1-1.3-0.2c-0.4-0.2-0.7-0.4-1-0.7c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.2-0.8-0.2-1.3V16.3h6.3
-		V45h25.8V51.3z"/>
-	<path d="M154.8,51.3h-22.9c-0.9,0-1.8-0.2-2.9-0.5c-1-0.3-2-0.8-2.9-1.5c-0.9-0.7-1.6-1.6-2.2-2.8c-0.6-1.1-0.9-2.5-0.9-4.2V19.5
-		c0-0.4,0.1-0.9,0.2-1.2c0.2-0.4,0.4-0.7,0.7-1c0.3-0.3,0.6-0.5,1-0.7c0.4-0.2,0.8-0.2,1.3-0.2h28.6v6.3h-25.4v19.8
-		c0,0.8,0.2,1.5,0.7,1.9s1.1,0.7,1.9,0.7h22.9V51.3z M151.9,37h-20v-6.4h20V37z"/>
-	<path d="M197.3,51.3H191v-8.6h-22.3v8.6h-6.3V33.8c0-2.6,0.4-4.9,1.3-7.1s2.1-4,3.7-5.5c1.6-1.5,3.4-2.8,5.5-3.6
-		c2.1-0.9,4.5-1.3,7-1.3h14.3c0.4,0,0.9,0.1,1.2,0.2c0.4,0.2,0.7,0.4,1,0.7s0.5,0.6,0.7,1c0.2,0.4,0.2,0.8,0.2,1.2V51.3z
-		 M168.7,36.4H191V22.6h-11.2c-0.2,0-0.6,0-1.2,0.1c-0.6,0.1-1.4,0.2-2.2,0.4c-0.8,0.2-1.7,0.6-2.6,1c-0.9,0.5-1.8,1.1-2.5,2
-		c-0.8,0.8-1.4,1.9-1.9,3.1c-0.5,1.2-0.7,2.8-0.7,4.5V36.4z"/>
-	<path d="M241.7,28.1c0,1.4-0.2,2.7-0.5,3.9c-0.4,1.1-0.8,2.1-1.5,3c-0.6,0.9-1.3,1.6-2.1,2.2c-0.8,0.6-1.6,1.1-2.5,1.5
-		c-0.9,0.4-1.8,0.7-2.6,0.9c-0.9,0.2-1.7,0.3-2.5,0.3l13.3,11.5h-9.8l-13.2-11.5h-4.6v-6.3H230c0.8-0.1,1.5-0.2,2.2-0.5
-		c0.7-0.3,1.2-0.6,1.7-1.1c0.5-0.5,0.9-1,1.1-1.6c0.3-0.6,0.4-1.4,0.4-2.2v-4c0-0.4,0-0.6-0.1-0.8c-0.1-0.2-0.2-0.3-0.3-0.4
-		c-0.1-0.1-0.3-0.1-0.4-0.2c-0.2,0-0.3,0-0.4,0h-20.9v28.7h-6.3V19.5c0-0.4,0.1-0.9,0.2-1.2c0.2-0.4,0.4-0.7,0.7-1
-		c0.3-0.3,0.6-0.5,1-0.7c0.4-0.2,0.8-0.2,1.3-0.2H234c1.4,0,2.6,0.3,3.6,0.8s1.8,1.2,2.4,1.9c0.6,0.8,1,1.6,1.3,2.5
-		c0.3,0.9,0.4,1.7,0.4,2.5V28.1z"/>
-	<path d="M285.1,48.6c0,0.5-0.1,0.9-0.3,1.3c-0.2,0.4-0.4,0.7-0.7,1c-0.3,0.3-0.6,0.5-1,0.7c-0.4,0.2-0.8,0.2-1.2,0.2
-		c-0.4,0-0.8-0.1-1.2-0.2c-0.4-0.1-0.8-0.4-1.1-0.7l-23.2-24.2v24.7h-6.3V19c0-0.7,0.2-1.2,0.5-1.8c0.4-0.5,0.8-0.9,1.4-1.2
-		c0.6-0.2,1.2-0.3,1.9-0.2s1.2,0.4,1.6,0.9l23.2,24.2V16.3h6.3V48.6z"/>
-</g>
-</svg>
-
+    <div class="cn-workspace">
+      <header class="cn-topbar">
+  <div class="cn-topbar-left">
+    <button type="button" class="cn-icon-btn cn-mobile-menu-btn" data-drawer-open aria-controls="cn-sidebar" aria-expanded="false" aria-label="Open navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <button type="button" class="cn-icon-btn cn-desktop-sidebar-btn" data-sidebar-collapse aria-controls="cn-sidebar" aria-expanded="true" aria-label="Toggle sidebar" title="Toggle sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+    </button>
+    <div class="cn-topbar-brand">
+      <a class="cn-brand" href="/en/" aria-label="chestnut&#39;s blog">
+  <span class="cn-brand-mark" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+      <rect width="64" height="64" rx="16" fill="var(--cn-accent-soft)"/>
+      <path d="M32 10C30 14 22 18 16 25C10.5 31.5 11 43 17 49.5C21.5 54.2 26.8 55 32 55C37.2 55 42.5 54.2 47 49.5C53 43 53.5 31.5 48 25C42 18 34 14 32 10Z" fill="var(--cn-accent)"/>
+      <path d="M18 46.5C22.2 52 27 54 32 54C37 54 41.8 52 46 46.5C41.8 49 37 50 32 50C27 50 22.2 49 18 46.5Z" fill="#f5e6d3" fill-opacity="0.9"/>
+      <path d="M23.5 28.5C21.5 32.5 21 37 22.5 41" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+  </span>
+  <span class="cn-brand-text">
+    <span class="cn-brand-name">chestnut&#39;s blog</span>
+    <span class="cn-brand-host">ch35tnut.com</span>
+  </span>
 </a>
 
     </div>
-    
-        <div class="searchbox">
-    <label for="search-by"><i class="fas fa-search"></i></label>
-    <input data-search-input id="search-by" type="search" placeholder="Search...">
-    <span data-search-clear=""><i class="fas fa-times"></i></span>
-</div>
+      <nav class="cn-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li>
+      <a href="/en/" aria-label="Home">
+        <svg class="cn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      </a>
+    </li>
+      <li class="cn-crumb-sep" aria-hidden="true">/</li>
+      <li><a href="/en/others/">其他</a></li>
+    <li class="cn-crumb-sep" aria-hidden="true">/</li>
+    <li class="cn-crumb-current" aria-current="page">给hugo-theme-learn增加timeline功能</li>
+  </ol>
+</nav>
 
-<script type="text/javascript" src="/js/lunr.min.js?1766078943"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1766078943"></script>
-<script type="text/javascript">
-    
-        var baseurl = "https:\/\/www.ch35tnut.com\/\/en";
-    
-</script>
-<script type="text/javascript" src="/js/search.js?1766078943"></script>
-
-    
   </div>
-  
-    <section id="homelinks">
-      <ul>
-        <li>
-            <a class="padding" href='/'><i class='fas fa-home'></i> Home</a>
-        </li>
-      </ul>
-    </section>
-  
 
-    <div class="highlightable">
-    <ul class="topics">
-
-        
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/en/research/" title="安全研究" class="dd-item
-        
-        
-        
-        ">
-      <a href="/en/research/">
-          <b>X. </b>安全研究
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/en/vulnerability/" title="vulneribility analysis" class="dd-item
-        
-        
-        
-        ">
-      <a href="/en/vulnerability/">
-          <b>X. </b>vulneribility analysis
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/en/vulnerability/cve-2021-40449-win32k-eop/" title="CVE-2021-40449 win32k 权限提升漏洞分析" class="dd-item ">
-        <a href="/en/vulnerability/cve-2021-40449-win32k-eop/">
-        CVE-2021-40449 win32k 权限提升漏洞分析
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/en/life/" title="我的生活" class="dd-item
-        
-        
-        
-        ">
-      <a href="/en/life/">
-          <b>X. </b>我的生活
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/en/misc/" title="杂项" class="dd-item
-        
-        
-        
-        ">
-      <a href="/en/misc/">
-          <b>X. </b>杂项
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-          
-          
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/en/others/" title="其他" class="dd-item
-        parent
-        
-        
-        ">
-      <a href="/en/others/">
-          <b>X. </b>其他
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-        <ul>
-          
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/en/others/add-timeline-shortcode/" title="给hugo-theme-learn增加timeline功能" class="dd-item active">
-        <a href="/en/others/add-timeline-shortcode/">
-        给hugo-theme-learn增加timeline功能
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-      <li data-nav-id="/en/others/how-to-reset-password-administrator-on-windows-server-2019/" title="在Windows server 2019上重置密码" class="dd-item ">
-        <a href="/en/others/how-to-reset-password-administrator-on-windows-server-2019/">
-        在Windows server 2019上重置密码
-        <i class="fas fa-check read-icon"></i>
-        </a>
-    </li>
-     
-  
- 
-
-            
-          
-        
-        </ul>
-      
-    </li>
-  
- 
-
-          
-        
-    </ul>
-
-    
-    
-      <section id="shortcuts">
-        <h3>更多</h3>
-        <ul>
-          
-              <li>
-                  <a class="padding" href="https://www.ch35tnut.com/en/about"><i class='fas fa-person-booth'></i> about</a>
-              </li>
-          
-              <li>
-                  <a class="padding" href="https://github.com/Chestnut4/"><i class='fab fa-github'></i> Github repo</a>
-              </li>
-          
-              <li>
-                  <a class="padding" href="https://www.ch35tnut.com/en/tags"><i class='fas fa-tags'></i> Tags</a>
-              </li>
-          
-              <li>
-                  <a class="padding" href="https://www.ch35tnut.com/en/index.xml"><i class='fas fa-fw fa-link'></i> RSS</a>
-              </li>
-          
-        </ul>
-      </section>
-    
-
-    
-    <section id="prefooter">
-      <hr/>
-      <ul>
-      
-        <li>
-          <a class="padding">
-            <i class="fas fa-language fa-fw"></i>
-          <div class="select-style">
-            <select id="select-language" onchange="location = this.value;">
-          
-          
-          
-              
-              
-                  
-                    
-                    
-                      <option id="zh-cn" value="https://www.ch35tnut.com/zh-cn/others/add-timeline-shortcode/">简体中文</option>
-                    
-                  
-              
-                  
-              
-          
-              
-              
-                  
-              
-                  
-                    
-                    
-                      <option id="en" value="https://www.ch35tnut.com/en/others/add-timeline-shortcode/" selected>English</option>
-                    
-                  
-              
-          
+  <div class="cn-topbar-right">
+    <button type="button" class="cn-search-pill" data-search-open aria-label="Search...">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="cn-search-pill-text">Search...</span>
+      <kbd class="cn-kbd">⌘K</kbd>
+    </button><div class="cn-lang-switch">
+        <label for="cn-lang-select" class="cn-sr-only">Switch language</label>
+        <svg class="cn-lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <select id="cn-lang-select" aria-label="Switch language" onchange="if(this.value)location.href=this.value;">
+            <option value="/zh-cn/others/add-timeline-shortcode/">
+              简体中文
+            </option>
+            <option value="/en/others/add-timeline-shortcode/" selected>
+              English
+            </option>
         </select>
-        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
-          <g>
-            <g id="arrow-drop-down">
-              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
-            </g>
-          </g>
-        </svg>
-        </div>
-        </a>
-        </li>
-      
+      </div>
 
-      
-        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
-      
-      </ul>
-    </section>
-    
-    <section id="footer">
-      <center>
-    
-    
-
-    
-    
-
-    
-    
-
-    
-</center>
-
-<script async defer src="https://buttons.github.io/buttons.js"></script>
-
-    </section>
+    <button type="button" class="cn-icon-btn cn-theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme" aria-pressed="false">
+      <svg class="cn-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="cn-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
-</nav>
+</header>
 
-
-
-
-        <section id="body">
-        <div id="overlay"></div>
-        <div class="padding highlightable">
-              
-              <div>
-                <div id="top-bar">
-                
-                
-                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
-                    <span id="sidebar-toggle-span">
-                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
-                          <i class="fas fa-bars"></i>
-                        </a>
-                    </span>
-                  
-                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
-                  
-                  <span class="links">
-                 
-                 
-                    
-          
-          
-            
-            
-          
-          
-            
-            
-          
-          
-            <a href='/en/'>index</a> > <a href='/en/others/'>其他</a> > 给hugo-theme-learn增加timeline功能
-          
-        
-          
-        
-          
-        
-                 
-                  </span>
-                </div>
-                
-                    <div class="progress">
-    <div class="wrapper">
-<nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#前言">前言</a></li>
-        <li><a href="#代码实现">代码实现</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-    </div>
-</div>
-
-                
-              </div>
-            </div>
-            
-        <div id="head-tags">
-        
+      <main id="cn-main" class="cn-main">
+        <div class="cn-article-grid has-toc">
+  <div class="cn-article-col">
+    <article class="cn-article">
+      <header class="cn-article-header">
+          <a class="cn-eyebrow" href="/en/others/">其他</a>
+        <h1 class="cn-article-title">给hugo-theme-learn增加timeline功能</h1>
+        <div class="cn-article-meta">
+          <span class="cn-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <time datetime="2022-09-05">2022-09-05</time>
+          </span>
+          <span class="cn-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            <span>4 min read</span>
+          </span>
+          <span class="cn-meta-item">
+            <span>798 words</span>
+          </span>
         </div>
-        
-        <div id="body-inner">
-          
-            <h1>
-              
-              给hugo-theme-learn增加timeline功能
-            </h1>
-          
-
-        
-
-<div class="progress">
-    <div class="wrapper">
-
-    </div>
-</div>
-
-<nav id="TableOfContents">
+      </header>
+        <details class="cn-toc-mobile">
+    <summary>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>On this page</span>
+    </summary>
+    <div class="cn-toc-content">
+      <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
@@ -542,513 +300,396 @@
     </li>
   </ul>
 </nav>
-<h3 id="前言">前言</h3>
+    </div>
+  </details>
+
+      <div class="cn-prose">
+        <h3 id="前言">前言</h3>
 <p>现在使用hugo-theme-learn主题，但这个主题没有提供时间线功能，为了给首页增加时间线功能，花了两天研究了一下怎么添加时间线功能。</p>
 <p>为了方便增加时间线的事件，采用自定义shortcode的方式增加时间线，代码大部分参考引用链接里面的，魔改了一下以适应自己的主题，增加了过去多少天的显示。</p>
 <h3 id="代码实现">代码实现</h3>
 <p>在<code>layout/shortcodes</code>新增文件：<code>event.html</code>和<code>timeline.html</code>，内容分别如下</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>event.html
-</span></span><span style="display:flex;"><span>{{$duration := &#34;&#34;}}
-</span></span><span style="display:flex;"><span>{{$to := now }}
-</span></span><span style="display:flex;"><span>{{ if ne (.Get &#34;to&#34;) &#34;&#34;}}
-</span></span><span style="display:flex;"><span>{{$to = time (.Get &#34;to&#34;) }}
-</span></span><span style="display:flex;"><span>{{end}}
-</span></span><span style="display:flex;"><span>{{$enabledTime := ne (.Get &#34;from&#34;) &#34;&#34;}}
-</span></span><span style="display:flex;"><span>{{if $enabledTime }}
-</span></span><span style="display:flex;"><span>{{$from := time (.Get &#34;from&#34;) }}
-</span></span><span style="display:flex;"><span>{{ $diff := $to.Sub $from }}
-</span></span><span style="display:flex;"><span>{{ $days := div $diff.Hours 24 | math.Round }}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>{{$tmonths:=mul ($to.Sub $from).Hours 0.00136986301 }}
-</span></span><span style="display:flex;"><span>{{$months := mod $tmonths 12 }}
-</span></span><span style="display:flex;"><span>{{$years := math.Floor (div $tmonths 12)}}
-</span></span><span style="display:flex;"><span>{{$yearStr := &#34;years&#34;}}
-</span></span><span style="display:flex;"><span>{{if lt $years 2 }}
-</span></span><span style="display:flex;"><span>{{$yearStr = &#34;year&#34;}}
-</span></span><span style="display:flex;"><span>{{end}}
-</span></span><span style="display:flex;"><span>{{$monthStr := &#34;months&#34;}}
-</span></span><span style="display:flex;"><span>{{if lt $months 2 }}
-</span></span><span style="display:flex;"><span>{{$monthStr = &#34;month&#34;}}
-</span></span><span style="display:flex;"><span>{{end}}
-</span></span><span style="display:flex;"><span>{{$daysStr := &#34;days&#34;}}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>{{ $idays :=int $days }}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>{{$duration = &#34;&#34;}}
-</span></span><span style="display:flex;"><span>{{if gt $years 0 }}
-</span></span><span style="display:flex;"><span>{{$duration = printf &#34;%s %.0f %s&#34; $duration $years $yearStr}}
-</span></span><span style="display:flex;"><span>{{$idays = sub $idays (mul 365 $years)}}
-</span></span><span style="display:flex;"><span>{{end}}
-</span></span><span style="display:flex;"><span>{{if gt $months 0 }}
-</span></span><span style="display:flex;"><span>{{$duration = printf &#34;%s %d %s&#34; $duration $months $monthStr}}
-</span></span><span style="display:flex;"><span>{{$idays = sub $idays (mul 30 $months)}}
-</span></span><span style="display:flex;"><span>{{end}}
-</span></span><span style="display:flex;"><span>{{$idays = int $idays}}
-</span></span><span style="display:flex;"><span>{{if gt $idays 0}}
-</span></span><span style="display:flex;"><span>{{if lt $idays 2}}
-</span></span><span style="display:flex;"><span>{{$daysStr = &#34;day&#34;}}
-</span></span><span style="display:flex;"><span>{{end}}
-</span></span><span style="display:flex;"><span>{{$duration = printf &#34;%s %d %s&#34; $duration $idays $daysStr}}
-</span></span><span style="display:flex;"><span>{{end}}
-</span></span><span style="display:flex;"><span>{{end}}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>{{ $from := .Get &#34;from&#34; | time }}
-</span></span><span style="display:flex;"><span>{{ $to := now }}
-</span></span><span style="display:flex;"><span>{{ $diff := $to.Sub $from }}
-</span></span><span style="display:flex;"><span>{{ $ago := div $diff.Hours 24 | math.Round }}
-</span></span><span style="display:flex;"><span>{{ $measure := cond (eq 1 $ago) &#34;day&#34; &#34;days&#34; }}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>{{ $seed := &#34;foo&#34; }}
-</span></span><span style="display:flex;"><span>{{ $random := delimit (shuffle (split (md5 $seed) &#34;&#34; )) &#34;&#34; }}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;container&#34;</span>&gt;
-</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;content&#34;</span>&gt;
-</span></span><span style="display:flex;"><span>        &lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;title&#34;</span>&gt;{{.Get &#34;title&#34;}}&lt;/<span style="color:#f92672">div</span>&gt;
-</span></span><span style="display:flex;"><span>        {{if $enabledTime }}
-</span></span><span style="display:flex;"><span>        &lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;moment&#34;</span> <span style="color:#960050;background-color:#1e0010">{{</span> <span style="color:#a6e22e">if</span> <span style="color:#a6e22e">eq</span> <span style="color:#960050;background-color:#1e0010">.</span><span style="color:#a6e22e">Ordinal</span> <span style="color:#a6e22e">0</span> <span style="color:#960050;background-color:#1e0010">}}</span> <span style="color:#a6e22e">id</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;moment&#34;</span> <span style="color:#960050;background-color:#1e0010">{{</span> <span style="color:#a6e22e">end</span> <span style="color:#960050;background-color:#1e0010">}}</span> <span style="color:#960050;background-color:#1e0010">{{</span> <span style="color:#a6e22e">if</span> <span style="color:#a6e22e">ne</span> <span style="color:#960050;background-color:#1e0010">.</span><span style="color:#a6e22e">Ordinal</span> <span style="color:#a6e22e">0</span> <span style="color:#960050;background-color:#1e0010">}}</span><span style="color:#a6e22e">id</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;moment-{{ substr $random 0 16}}&#34;</span><span style="color:#960050;background-color:#1e0010">{{</span><span style="color:#a6e22e">end</span><span style="color:#960050;background-color:#1e0010">}}</span>&gt;
-</span></span><span style="display:flex;"><span>            {{ if ne .Ordinal 0 }} {{$duration}} {{ end }} | {{ $ago }} {{ $measure}} ago
-</span></span><span style="display:flex;"><span>        &lt;/<span style="color:#f92672">div</span>&gt;
-</span></span><span style="display:flex;"><span>        {{ end }}
-</span></span><span style="display:flex;"><span>        &lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;body&#34;</span>&gt;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>            {{.Inner}}
-</span></span><span style="display:flex;"><span>        &lt;/<span style="color:#f92672">div</span>&gt;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    &lt;/<span style="color:#f92672">div</span>&gt;
-</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;date&#34;</span>&gt;{{$to.Year}}&lt;/<span style="color:#f92672">div</span>&gt;
-</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">div</span>&gt;
-</span></span><span style="display:flex;"><span>{{ if and (eq (.Ordinal) 0) $enabledTime }}
-</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">script</span>&gt;
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">non0plural</span>(<span style="color:#a6e22e">number</span>, <span style="color:#a6e22e">name</span>) {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">number</span> <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">number</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">1</span>) {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">number</span> <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34; &#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">name</span> <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34;s&#34;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">number</span> <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34; &#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">name</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">refresh</span>() {
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">start</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">dayjs</span>({{.<span style="color:#a6e22e">Get</span> <span style="color:#e6db74">&#34;from&#34;</span>}})
-</span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">now</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">dayjs</span>()
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">total_days</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">now</span>.<span style="color:#a6e22e">diff</span>(<span style="color:#a6e22e">start</span>,<span style="color:#e6db74">&#34;d&#34;</span>,<span style="color:#66d9ef">true</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">total_months</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">now</span>.<span style="color:#a6e22e">diff</span>(<span style="color:#a6e22e">start</span>, <span style="color:#e6db74">&#34;M&#34;</span>, <span style="color:#66d9ef">true</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">months</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">total_months</span> <span style="color:#f92672">%</span> <span style="color:#ae81ff">12</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">years</span> <span style="color:#f92672">=</span> Math.<span style="color:#a6e22e">floor</span>((<span style="color:#a6e22e">total_months</span>) <span style="color:#f92672">/</span> <span style="color:#ae81ff">12</span>)
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// for (var i = 0, els = document.querySelectorAll(`[id^=&#34;moment&#34;]`); i &lt; els.length; i++) {
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#75715e">//     els[i].innerHTML = non0plural(years, &#34;year&#34;) + &#34; &#34; + non0plural(months.toFixed(8), &#34;month&#34;)
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#75715e">// }
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">// 如果月份大于1则
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#66d9ef">if</span>(<span style="color:#a6e22e">years</span><span style="color:#f92672">&gt;=</span><span style="color:#ae81ff">1</span>){
-</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">total_days</span><span style="color:#f92672">-=</span><span style="color:#ae81ff">365</span><span style="color:#f92672">*</span><span style="color:#a6e22e">years</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span>(<span style="color:#a6e22e">months</span><span style="color:#f92672">&gt;=</span><span style="color:#ae81ff">1</span>){
-</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">total_days</span><span style="color:#f92672">-=</span><span style="color:#ae81ff">30</span><span style="color:#f92672">*</span><span style="color:#a6e22e">months</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">el</span> <span style="color:#f92672">=</span> document.<span style="color:#a6e22e">querySelector</span>(<span style="color:#e6db74">&#34;#moment&#34;</span>);
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">el</span>.<span style="color:#a6e22e">innerHTML</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">years</span><span style="color:#f92672">&gt;</span><span style="color:#ae81ff">1</span><span style="color:#f92672">?</span> <span style="color:#a6e22e">non0plural</span>(<span style="color:#a6e22e">years</span>, <span style="color:#e6db74">&#34;year&#34;</span>)<span style="color:#f92672">:</span><span style="color:#e6db74">&#34;&#34;</span> <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34; &#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">months</span><span style="color:#f92672">&gt;</span><span style="color:#ae81ff">1</span><span style="color:#f92672">?</span> <span style="color:#a6e22e">non0plural</span>(<span style="color:#a6e22e">months</span>.<span style="color:#a6e22e">toFixed</span>(<span style="color:#ae81ff">4</span>), <span style="color:#e6db74">&#34;month&#34;</span>)<span style="color:#f92672">:</span><span style="color:#e6db74">&#34;&#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">total_days</span><span style="color:#f92672">&gt;=</span><span style="color:#ae81ff">1</span><span style="color:#f92672">?</span><span style="color:#a6e22e">non0plural</span>(<span style="color:#a6e22e">total_days</span>.<span style="color:#a6e22e">toFixed</span>(<span style="color:#ae81ff">2</span>),<span style="color:#e6db74">&#34;day&#34;</span>)<span style="color:#f92672">:</span><span style="color:#e6db74">&#34;&#34;</span> 
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">el</span>.<span style="color:#a6e22e">innerHTML</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">el</span>.<span style="color:#a6e22e">innerHTML</span> <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34; ago&#34;</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>    window.<span style="color:#a6e22e">setInterval</span>(<span style="color:#a6e22e">refresh</span>, <span style="color:#ae81ff">100</span>);
-</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">script</span>&gt;
-</span></span><span style="display:flex;"><span>{{ end }}
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>timeline.html
-</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">style</span> <span style="color:#a6e22e">type</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;text/css&#34;</span>&gt;
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">relative</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">margin</span>: <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">auto</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* The actual timeline (the vertical ruler) */</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span>::<span style="color:#a6e22e">after</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">content</span>: <span style="color:#e6db74">&#34;&#34;</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">absolute</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">width</span>: <span style="color:#ae81ff">6</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">background-color</span>: <span style="color:#ae81ff">#444</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">top</span>: <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">bottom</span>: <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">left</span>: <span style="color:#ae81ff">10</span><span style="color:#66d9ef">%</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">margin-left</span>: <span style="color:#ae81ff">-3</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* Container around content */</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">container</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">padding</span>: <span style="color:#ae81ff">10</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">10</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">10</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">40</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">margin-top</span>: <span style="color:#ae81ff">10</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">relative</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e">/* background-color: gray; */</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">width</span>: <span style="color:#ae81ff">90</span><span style="color:#66d9ef">%</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">left</span>: <span style="color:#ae81ff">10</span><span style="color:#66d9ef">%</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* The circles on the timeline */</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">container</span>::<span style="color:#a6e22e">after</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">content</span>: <span style="color:#e6db74">&#34;&#34;</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">absolute</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">width</span>: <span style="color:#ae81ff">25</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">height</span>: <span style="color:#ae81ff">25</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">left</span>: <span style="color:#ae81ff">-12</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">background-color</span>: rgb(<span style="color:#ae81ff">106</span>, <span style="color:#ae81ff">215</span>, <span style="color:#ae81ff">229</span>);
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">border</span>: <span style="color:#ae81ff">4</span><span style="color:#66d9ef">px</span> <span style="color:#66d9ef">solid</span> <span style="color:#ae81ff">#444</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">top</span>: <span style="color:#ae81ff">0</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">border-radius</span>: <span style="color:#ae81ff">50</span><span style="color:#66d9ef">%</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">z-index</span>: <span style="color:#ae81ff">1</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* date display */</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">container</span> .<span style="color:#a6e22e">date</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">absolute</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">top</span>: <span style="color:#ae81ff">0</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">z-index</span>: <span style="color:#ae81ff">1</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">left</span>: <span style="color:#ae81ff">-15</span><span style="color:#66d9ef">%</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">font-size</span>: <span style="color:#66d9ef">large</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* Add arrows to the right container (pointing left) */</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">container</span>::<span style="color:#a6e22e">before</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">content</span>: <span style="color:#e6db74">&#34; &#34;</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">height</span>: <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">absolute</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">top</span>: <span style="color:#ae81ff">30</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">width</span>: <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">z-index</span>: <span style="color:#ae81ff">1</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">left</span>: <span style="color:#ae81ff">26</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">border</span>: <span style="color:#66d9ef">medium</span> <span style="color:#66d9ef">solid</span> <span style="color:#ae81ff">#6ad7e5</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">border-width</span>: <span style="color:#ae81ff">13</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">13</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">13</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">0</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">border-color</span>: <span style="color:#ae81ff">#6ad7e5</span> <span style="color:#ae81ff">#6ad7e5</span> <span style="color:#66d9ef">transparent</span> <span style="color:#66d9ef">transparent</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* The actual content */</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">content</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">box-shadow</span>: <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">3</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">3</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">#6ad7e5</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">background-color</span>: <span style="color:#66d9ef">white</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">relative</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">border-radius</span>: <span style="color:#ae81ff">6</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">transition</span>: <span style="color:#66d9ef">box-shadow</span> <span style="color:#ae81ff">0.3</span><span style="color:#66d9ef">s</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* small shadow change on hover*/</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">content</span>:<span style="color:#a6e22e">hover</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">box-shadow</span>: <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">3</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">4</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">#6ad7e5</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* card title format */</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">content</span> .<span style="color:#a6e22e">title</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">padding</span>: <span style="color:#ae81ff">5</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">30</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">font-weight</span>: <span style="color:#66d9ef">bold</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">display</span>: <span style="color:#66d9ef">inline-block</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* time moment format*/</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">content</span> .<span style="color:#a6e22e">moment</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">color</span>: <span style="color:#ae81ff">#c41a16</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">text-align</span>: <span style="color:#66d9ef">right</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">absolute</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">top</span>: <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">right</span>: <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">padding</span>: <span style="color:#ae81ff">5</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* body size */</span>
-</span></span><span style="display:flex;"><span>    .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">content</span> .<span style="color:#a6e22e">body</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">padding</span>: <span style="color:#ae81ff">5</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">30</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">word-wrap</span>: <span style="color:#66d9ef">break-word</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e">/* height: 73px; */</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e">/* max-height: 120px; */</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">text-overflow</span>: <span style="color:#66d9ef">ellipsis</span>;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">overflow</span>: <span style="color:#66d9ef">hidden</span>;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* responsive for small devices*/</span>
-</span></span><span style="display:flex;"><span>    @<span style="color:#66d9ef">media</span> <span style="color:#f92672">screen</span> <span style="color:#f92672">and</span> <span style="color:#f92672">(</span><span style="color:#f92672">max-width</span><span style="color:#f92672">:</span> <span style="color:#f92672">600px</span><span style="color:#f92672">)</span> {
-</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">container</span> {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">padding</span>: <span style="color:#ae81ff">10</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">10</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">0</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">40</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">left</span>: <span style="color:#ae81ff">5</span><span style="color:#66d9ef">%</span>;
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">width</span>: <span style="color:#ae81ff">95</span><span style="color:#66d9ef">%</span>;
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">container</span> .<span style="color:#a6e22e">date</span> {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">font-size</span>: <span style="color:#66d9ef">small</span>;
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">transform</span>: rotate(<span style="color:#ae81ff">-90</span><span style="color:#66d9ef">deg</span>);
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">left</span>: <span style="color:#ae81ff">-5</span><span style="color:#66d9ef">%</span>;
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">top</span>: <span style="color:#ae81ff">30</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">container</span>::<span style="color:#a6e22e">after</span> {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">left</span>: <span style="color:#ae81ff">3</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">content</span> .<span style="color:#a6e22e">body</span> {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">padding</span>: <span style="color:#ae81ff">5</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">5</span><span style="color:#66d9ef">px</span>;
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">timeline</span> .<span style="color:#a6e22e">content</span> .<span style="color:#a6e22e">moment</span> {
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">position</span>: <span style="color:#66d9ef">relative</span>;
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">style</span>&gt;
-</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">class</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;timeline&#34;</span>&gt;
-</span></span><span style="display:flex;"><span>    {{ .Inner }}
-</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">div</span>&gt;
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl">event.html
+</span></span><span class="line"><span class="cl">{{$duration := &#34;&#34;}}
+</span></span><span class="line"><span class="cl">{{$to := now }}
+</span></span><span class="line"><span class="cl">{{ if ne (.Get &#34;to&#34;) &#34;&#34;}}
+</span></span><span class="line"><span class="cl">{{$to = time (.Get &#34;to&#34;) }}
+</span></span><span class="line"><span class="cl">{{end}}
+</span></span><span class="line"><span class="cl">{{$enabledTime := ne (.Get &#34;from&#34;) &#34;&#34;}}
+</span></span><span class="line"><span class="cl">{{if $enabledTime }}
+</span></span><span class="line"><span class="cl">{{$from := time (.Get &#34;from&#34;) }}
+</span></span><span class="line"><span class="cl">{{ $diff := $to.Sub $from }}
+</span></span><span class="line"><span class="cl">{{ $days := div $diff.Hours 24 | math.Round }}
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">{{$tmonths:=mul ($to.Sub $from).Hours 0.00136986301 }}
+</span></span><span class="line"><span class="cl">{{$months := mod $tmonths 12 }}
+</span></span><span class="line"><span class="cl">{{$years := math.Floor (div $tmonths 12)}}
+</span></span><span class="line"><span class="cl">{{$yearStr := &#34;years&#34;}}
+</span></span><span class="line"><span class="cl">{{if lt $years 2 }}
+</span></span><span class="line"><span class="cl">{{$yearStr = &#34;year&#34;}}
+</span></span><span class="line"><span class="cl">{{end}}
+</span></span><span class="line"><span class="cl">{{$monthStr := &#34;months&#34;}}
+</span></span><span class="line"><span class="cl">{{if lt $months 2 }}
+</span></span><span class="line"><span class="cl">{{$monthStr = &#34;month&#34;}}
+</span></span><span class="line"><span class="cl">{{end}}
+</span></span><span class="line"><span class="cl">{{$daysStr := &#34;days&#34;}}
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">{{ $idays :=int $days }}
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">{{$duration = &#34;&#34;}}
+</span></span><span class="line"><span class="cl">{{if gt $years 0 }}
+</span></span><span class="line"><span class="cl">{{$duration = printf &#34;%s %.0f %s&#34; $duration $years $yearStr}}
+</span></span><span class="line"><span class="cl">{{$idays = sub $idays (mul 365 $years)}}
+</span></span><span class="line"><span class="cl">{{end}}
+</span></span><span class="line"><span class="cl">{{if gt $months 0 }}
+</span></span><span class="line"><span class="cl">{{$duration = printf &#34;%s %d %s&#34; $duration $months $monthStr}}
+</span></span><span class="line"><span class="cl">{{$idays = sub $idays (mul 30 $months)}}
+</span></span><span class="line"><span class="cl">{{end}}
+</span></span><span class="line"><span class="cl">{{$idays = int $idays}}
+</span></span><span class="line"><span class="cl">{{if gt $idays 0}}
+</span></span><span class="line"><span class="cl">{{if lt $idays 2}}
+</span></span><span class="line"><span class="cl">{{$daysStr = &#34;day&#34;}}
+</span></span><span class="line"><span class="cl">{{end}}
+</span></span><span class="line"><span class="cl">{{$duration = printf &#34;%s %d %s&#34; $duration $idays $daysStr}}
+</span></span><span class="line"><span class="cl">{{end}}
+</span></span><span class="line"><span class="cl">{{end}}
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">{{ $from := .Get &#34;from&#34; | time }}
+</span></span><span class="line"><span class="cl">{{ $to := now }}
+</span></span><span class="line"><span class="cl">{{ $diff := $to.Sub $from }}
+</span></span><span class="line"><span class="cl">{{ $ago := div $diff.Hours 24 | math.Round }}
+</span></span><span class="line"><span class="cl">{{ $measure := cond (eq 1 $ago) &#34;day&#34; &#34;days&#34; }}
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">{{ $seed := &#34;foo&#34; }}
+</span></span><span class="line"><span class="cl">{{ $random := delimit (shuffle (split (md5 $seed) &#34;&#34; )) &#34;&#34; }}
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;container&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;content&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;title&#34;</span><span class="p">&gt;</span>{{.Get &#34;title&#34;}}<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">        {{if $enabledTime }}
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;moment&#34;</span> <span class="err">{{</span> <span class="na">if</span> <span class="na">eq</span> <span class="err">.</span><span class="na">Ordinal</span> <span class="na">0</span> <span class="err">}}</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;moment&#34;</span> <span class="err">{{</span> <span class="na">end</span> <span class="err">}}</span> <span class="err">{{</span> <span class="na">if</span> <span class="na">ne</span> <span class="err">.</span><span class="na">Ordinal</span> <span class="na">0</span> <span class="err">}}</span><span class="na">id</span><span class="o">=</span><span class="s">&#34;moment-{{ substr $random 0 16}}&#34;</span><span class="err">{{</span><span class="na">end</span><span class="err">}}</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">            {{ if ne .Ordinal 0 }} {{$duration}} {{ end }} | {{ $ago }} {{ $measure}} ago
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">        {{ end }}
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;body&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            {{.Inner}}
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;date&#34;</span><span class="p">&gt;</span>{{$to.Year}}<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">{{ if and (eq (.Ordinal) 0) $enabledTime }}
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nx">non0plural</span><span class="p">(</span><span class="nx">number</span><span class="p">,</span> <span class="nx">name</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="nx">number</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="s2">&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="nx">number</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="nx">number</span> <span class="o">+</span> <span class="s2">&#34; &#34;</span> <span class="o">+</span> <span class="nx">name</span> <span class="o">+</span> <span class="s2">&#34;s&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="nx">number</span> <span class="o">+</span> <span class="s2">&#34; &#34;</span> <span class="o">+</span> <span class="nx">name</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nx">refresh</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">start</span> <span class="o">=</span> <span class="nx">dayjs</span><span class="p">({{.</span><span class="nx">Get</span> <span class="s2">&#34;from&#34;</span><span class="p">}})</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">        <span class="nx">now</span> <span class="o">=</span> <span class="nx">dayjs</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">total_days</span> <span class="o">=</span> <span class="nx">now</span><span class="p">.</span><span class="nx">diff</span><span class="p">(</span><span class="nx">start</span><span class="p">,</span><span class="s2">&#34;d&#34;</span><span class="p">,</span><span class="kc">true</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">total_months</span> <span class="o">=</span> <span class="nx">now</span><span class="p">.</span><span class="nx">diff</span><span class="p">(</span><span class="nx">start</span><span class="p">,</span> <span class="s2">&#34;M&#34;</span><span class="p">,</span> <span class="kc">true</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">months</span> <span class="o">=</span> <span class="nx">total_months</span> <span class="o">%</span> <span class="mi">12</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">years</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">((</span><span class="nx">total_months</span><span class="p">)</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// for (var i = 0, els = document.querySelectorAll(`[id^=&#34;moment&#34;]`); i &lt; els.length; i++) {
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     els[i].innerHTML = non0plural(years, &#34;year&#34;) + &#34; &#34; + non0plural(months.toFixed(8), &#34;month&#34;)
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// }
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// 如果月份大于1则
+</span></span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="nx">years</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">total_days</span><span class="o">-=</span><span class="mi">365</span><span class="o">*</span><span class="nx">years</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="nx">months</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">total_days</span><span class="o">-=</span><span class="mi">30</span><span class="o">*</span><span class="nx">months</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">el</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&#34;#moment&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">el</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">years</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">?</span> <span class="nx">non0plural</span><span class="p">(</span><span class="nx">years</span><span class="p">,</span> <span class="s2">&#34;year&#34;</span><span class="p">)</span><span class="o">:</span><span class="s2">&#34;&#34;</span> <span class="o">+</span> <span class="s2">&#34; &#34;</span> <span class="o">+</span> <span class="nx">months</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">?</span> <span class="nx">non0plural</span><span class="p">(</span><span class="nx">months</span><span class="p">.</span><span class="nx">toFixed</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s2">&#34;month&#34;</span><span class="p">)</span><span class="o">:</span><span class="s2">&#34;&#34;</span> <span class="o">+</span> <span class="nx">total_days</span><span class="o">&gt;=</span><span class="mi">1</span><span class="o">?</span><span class="nx">non0plural</span><span class="p">(</span><span class="nx">total_days</span><span class="p">.</span><span class="nx">toFixed</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="s2">&#34;day&#34;</span><span class="p">)</span><span class="o">:</span><span class="s2">&#34;&#34;</span> 
+</span></span><span class="line"><span class="cl">        <span class="nx">el</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">=</span> <span class="nx">el</span><span class="p">.</span><span class="nx">innerHTML</span> <span class="o">+</span> <span class="s2">&#34; ago&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">window</span><span class="p">.</span><span class="nx">setInterval</span><span class="p">(</span><span class="nx">refresh</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">{{ end }}
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl">timeline.html
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">style</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;text/css&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">position</span><span class="p">:</span> <span class="kc">relative</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">margin</span><span class="p">:</span> <span class="mi">0</span> <span class="kc">auto</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* The actual timeline (the vertical ruler) */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span><span class="p">::</span><span class="nd">after</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">content</span><span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">position</span><span class="p">:</span> <span class="kc">absolute</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">width</span><span class="p">:</span> <span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">background-color</span><span class="p">:</span> <span class="mh">#444</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">top</span><span class="p">:</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">bottom</span><span class="p">:</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">left</span><span class="p">:</span> <span class="mi">10</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">margin-left</span><span class="p">:</span> <span class="mi">-3</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* Container around content */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">container</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">padding</span><span class="p">:</span> <span class="mi">10</span><span class="kt">px</span> <span class="mi">10</span><span class="kt">px</span> <span class="mi">10</span><span class="kt">px</span> <span class="mi">40</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">margin-top</span><span class="p">:</span> <span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">position</span><span class="p">:</span> <span class="kc">relative</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="c">/* background-color: gray; */</span>
+</span></span><span class="line"><span class="cl">        <span class="k">width</span><span class="p">:</span> <span class="mi">90</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">left</span><span class="p">:</span> <span class="mi">10</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* The circles on the timeline */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">container</span><span class="p">::</span><span class="nd">after</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">content</span><span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">position</span><span class="p">:</span> <span class="kc">absolute</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">width</span><span class="p">:</span> <span class="mi">25</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">height</span><span class="p">:</span> <span class="mi">25</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">left</span><span class="p">:</span> <span class="mi">-12</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">background-color</span><span class="p">:</span> <span class="nb">rgb</span><span class="p">(</span><span class="mi">106</span><span class="p">,</span> <span class="mi">215</span><span class="p">,</span> <span class="mi">229</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">border</span><span class="p">:</span> <span class="mi">4</span><span class="kt">px</span> <span class="kc">solid</span> <span class="mh">#444</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">top</span><span class="p">:</span> <span class="mi">0</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">border-radius</span><span class="p">:</span> <span class="mi">50</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">z-index</span><span class="p">:</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* date display */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">container</span> <span class="p">.</span><span class="nc">date</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">position</span><span class="p">:</span> <span class="kc">absolute</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">top</span><span class="p">:</span> <span class="mi">0</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">z-index</span><span class="p">:</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">left</span><span class="p">:</span> <span class="mi">-15</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">font-size</span><span class="p">:</span> <span class="kc">large</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* Add arrows to the right container (pointing left) */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">container</span><span class="p">::</span><span class="nd">before</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">content</span><span class="p">:</span> <span class="s2">&#34; &#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">height</span><span class="p">:</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">position</span><span class="p">:</span> <span class="kc">absolute</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">top</span><span class="p">:</span> <span class="mi">30</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">width</span><span class="p">:</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">z-index</span><span class="p">:</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">left</span><span class="p">:</span> <span class="mi">26</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">border</span><span class="p">:</span> <span class="kc">medium</span> <span class="kc">solid</span> <span class="mh">#6ad7e5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">border-width</span><span class="p">:</span> <span class="mi">13</span><span class="kt">px</span> <span class="mi">13</span><span class="kt">px</span> <span class="mi">13</span><span class="kt">px</span> <span class="mi">0</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">border-color</span><span class="p">:</span> <span class="mh">#6ad7e5</span> <span class="mh">#6ad7e5</span> <span class="kc">transparent</span> <span class="kc">transparent</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* The actual content */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">content</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">box-shadow</span><span class="p">:</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">3</span><span class="kt">px</span> <span class="mi">3</span><span class="kt">px</span> <span class="mh">#6ad7e5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">background-color</span><span class="p">:</span> <span class="kc">white</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">position</span><span class="p">:</span> <span class="kc">relative</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">border-radius</span><span class="p">:</span> <span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">transition</span><span class="p">:</span> <span class="k">box-shadow</span> <span class="mf">0.3</span><span class="kt">s</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* small shadow change on hover*/</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">content</span><span class="p">:</span><span class="nd">hover</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">box-shadow</span><span class="p">:</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">3</span><span class="kt">px</span> <span class="mi">4</span><span class="kt">px</span> <span class="mh">#6ad7e5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* card title format */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">content</span> <span class="p">.</span><span class="nc">title</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">padding</span><span class="p">:</span> <span class="mi">5</span><span class="kt">px</span> <span class="mi">30</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">font-weight</span><span class="p">:</span> <span class="kc">bold</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">display</span><span class="p">:</span> <span class="kc">inline-block</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* time moment format*/</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">content</span> <span class="p">.</span><span class="nc">moment</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">color</span><span class="p">:</span> <span class="mh">#c41a16</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">text-align</span><span class="p">:</span> <span class="kc">right</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">position</span><span class="p">:</span> <span class="kc">absolute</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">top</span><span class="p">:</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">right</span><span class="p">:</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">padding</span><span class="p">:</span> <span class="mi">5</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* body size */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">content</span> <span class="p">.</span><span class="nc">body</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">padding</span><span class="p">:</span> <span class="mi">5</span><span class="kt">px</span> <span class="mi">30</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">word-wrap</span><span class="p">:</span> <span class="kc">break-word</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="c">/* height: 73px; */</span>
+</span></span><span class="line"><span class="cl">        <span class="c">/* max-height: 120px; */</span>
+</span></span><span class="line"><span class="cl">        <span class="k">text-overflow</span><span class="p">:</span> <span class="kc">ellipsis</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="k">overflow</span><span class="p">:</span> <span class="kc">hidden</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">/* responsive for small devices*/</span>
+</span></span><span class="line"><span class="cl">    <span class="p">@</span><span class="k">media</span> <span class="nt">screen</span> <span class="nt">and</span> <span class="o">(</span><span class="nt">max-width</span><span class="o">:</span> <span class="nt">600px</span><span class="o">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">container</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">padding</span><span class="p">:</span> <span class="mi">10</span><span class="kt">px</span> <span class="mi">10</span><span class="kt">px</span> <span class="mi">0</span><span class="kt">px</span> <span class="mi">40</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="k">left</span><span class="p">:</span> <span class="mi">5</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="k">width</span><span class="p">:</span> <span class="mi">95</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">container</span> <span class="p">.</span><span class="nc">date</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">font-size</span><span class="p">:</span> <span class="kc">small</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">-90</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">            <span class="k">left</span><span class="p">:</span> <span class="mi">-5</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="k">top</span><span class="p">:</span> <span class="mi">30</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">container</span><span class="p">::</span><span class="nd">after</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">left</span><span class="p">:</span> <span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">content</span> <span class="p">.</span><span class="nc">body</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">padding</span><span class="p">:</span> <span class="mi">5</span><span class="kt">px</span> <span class="mi">5</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">.</span><span class="nc">timeline</span> <span class="p">.</span><span class="nc">content</span> <span class="p">.</span><span class="nc">moment</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">position</span><span class="p">:</span> <span class="kc">relative</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;timeline&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    {{ .Inner }}
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span></code></pre></div><p>由于event.html里面引用了<code>dayjs</code>，这个js不在当前主题内，可以在config.toml新增<code>custom_js = [&quot;js/dayjs.min.js&quot;]</code>，然后把dayjs.min.js放在<code>theme\hugo-theme-learn\static\js</code>目录内，即可解决导入<code>dayjs</code>的问题。</p>
 <p>此时可以在需要添加时间线的地方使用<code>timeline</code>的shortcode添加，以下是我博客首页的时间线代码：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>{{&lt; timeline &gt;}}
-</span></span><span style="display:flex;"><span>    {{% event title=&#34;09-03至09-04&#34; from=&#34;2022-09-03&#34; to=&#34;2022-09-04&#34; %}}
-</span></span><span style="display:flex;"><span>这两天，给hugo主题增加了timeline的shortcode，见[增加timeline功能](others/add-timeline-shortcode)
-</span></span><span style="display:flex;"><span>    {{% /event %}}
-</span></span><span style="display:flex;"><span>    {{% event title=&#34;08-29至09-02&#34; from=&#34;2022-08-29&#34; to=&#34;2022-09-02&#34; %}}
-</span></span><span style="display:flex;"><span>周内审计了代码
-</span></span><span style="display:flex;"><span>    {{% /event %}}
-</span></span><span style="display:flex;"><span>{{&lt; /timeline &gt;}}
-</span></span></code></pre></div><p>除了这个还顺便给博客新增了基于Github issue的评论功能，参考
-<a href="https://utteranc.es/" target="_blank">utteranc</a>。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">{{&lt; timeline &gt;}}
+</span></span><span class="line"><span class="cl">    {{% event title=&#34;09-03至09-04&#34; from=&#34;2022-09-03&#34; to=&#34;2022-09-04&#34; %}}
+</span></span><span class="line"><span class="cl">这两天，给hugo主题增加了timeline的shortcode，见[增加timeline功能](others/add-timeline-shortcode)
+</span></span><span class="line"><span class="cl">    {{% /event %}}
+</span></span><span class="line"><span class="cl">    {{% event title=&#34;08-29至09-02&#34; from=&#34;2022-08-29&#34; to=&#34;2022-09-02&#34; %}}
+</span></span><span class="line"><span class="cl">周内审计了代码
+</span></span><span class="line"><span class="cl">    {{% /event %}}
+</span></span><span class="line"><span class="cl">{{&lt; /timeline &gt;}}
+</span></span></code></pre></div><p>除了这个还顺便给博客新增了基于Github issue的评论功能，参考<a href="https://utteranc.es/" target="_blank" rel="noopener noreferrer">utteranc</a>
+。</p>
 <p><strong>参考</strong></p>
 <blockquote>
-<p>
-<a href="https://metalblueberry.github.io/post/howto/2021-02-28_hugo_timeline_shortcode/" target="_blank">https://metalblueberry.github.io/post/howto/2021-02-28_hugo_timeline_shortcode/</a></p></blockquote>
-
-
-
-<div class="last_mod">
-	Created at:Monday, September 5,2022
-</div>
-
-<div class="last_mod">
-	Last modified on: Thursday, May 4,2023
-</div>
-<div class="article-container"></div>
-<script src="https://utteranc.es/client.js"
-        repo="CppXL/blog_comment"
-        issue-term="pathname"
-        theme="github-light"
-        crossorigin="anonymous"
-        async>
-</script>
-</div>
-
-<div id="comments">
-
-</div>
-<footer class="footline">
-	
-</footer>
-        
-        </div>
-        
+<p><a href="https://metalblueberry.github.io/post/howto/2021-02-28_hugo_timeline_shortcode/" target="_blank" rel="noopener noreferrer">https://metalblueberry.github.io/post/howto/2021-02-28_hugo_timeline_shortcode/</a>
+</p>
+</blockquote>
 
       </div>
+      <footer class="cn-article-footer">
+        <div class="cn-article-dates">
+          <span>Published on: <time datetime="2022-09-05">2022-09-05</time></span>
+          <span aria-hidden="true">·</span>
+          <span>Last updated on: <time datetime="2023-05-04">2023-05-04</time></span>
+        </div>
+      </footer>
+    </article>
 
-    <div id="navigation">
-        
-        
+    <nav class="cn-prev-next" aria-label="Page navigation">
+    <a class="cn-pn-card is-prev" href="/en/others/">
+      <span class="cn-pn-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Previous
+      </span>
+      <span class="cn-pn-title">其他</span>
+    </a>
+    <a class="cn-pn-card is-next" href="/en/others/how-to-reset-password-administrator-on-windows-server-2019/">
+      <span class="cn-pn-label">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
+      <span class="cn-pn-title">在Windows server 2019上重置密码</span>
+    </a>
+  </nav>
+    <section class="cn-comments" aria-label="Comments">
+  <h2 class="cn-comments-heading">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Comments</span>
+  </h2>
+  <div id="cn-utterances" data-repo="CppXL/blog_comment" data-issue-term="pathname"></div>
+</section>
+  </div>
+    <aside class="cn-toc-aside" aria-label="On this page">
+    <div class="cn-toc-sticky">
+      <div class="cn-toc-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>On this page</span>
+      </div>
+      <div class="cn-toc-content" data-toc-spy>
+        <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#前言">前言</a></li>
+        <li><a href="#代码实现">代码实现</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+      </div>
+    </div>
+  </aside>
+</div>
 
-        
-            
-            
-                
-                    
-                    
-                
-                
+      </main>
+      <footer class="cn-footer">
+  <div class="cn-footer-inner">
+    <p class="cn-footer-meta">
+      <span>© 2026 darkmoon</span>
+      <span aria-hidden="true">·</span>
+      <span>Built with Hugo</span>
+    </p>
+    <div class="cn-footer-links">
+      <a href="/en/index.xml" aria-label="RSS">RSS</a>
+      <a href="https://github.com/Chestnut4/" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
 
-                    
-                    
-                        
-                    
-                    
+    </div>
+  </div>
 
-                    
-                        
-            
-            
-                
-                    
-                        
-                        
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                        
-                        
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-            
-        
-
-        
-
-
-	 
-	 
-		
-			<a class="nav nav-prev" href="/en/others/" title="其他"> <i class="fa fa-chevron-left"></i></a>
-		
-		
-			<a class="nav nav-next" href="/en/others/how-to-reset-password-administrator-on-windows-server-2019/" title="在Windows server 2019上重置密码" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
-		
-	
+  <div id="cn-search-modal" class="cn-modal" role="dialog" aria-modal="true" aria-label="Search..." data-search-index="/en/index.json" data-msg-empty="Type keywords to search posts, CVEs, or tags" data-msg-none="No matching entries found. Try a different keyword." hidden>
+  <div class="cn-modal-backdrop" data-search-close></div>
+  <div class="cn-modal-panel">
+    <div class="cn-search-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="cn-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search posts, tags, CVEs..." aria-controls="cn-search-results">
+      <button type="button" class="cn-search-clear-btn" data-search-clear aria-label="Clear search" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <button type="button" class="cn-search-esc-btn" data-search-close>ESC</button>
     </div>
 
-    </section>
-
-    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
-      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    <div id="cn-search-quick-tags" class="cn-search-tags">
+      <span class="cn-search-tags-label">Popular tags</span>
+      <div class="cn-search-tags-list">
+        <button type="button" class="cn-chip" data-search-tag="漏洞分析">#漏洞分析</button>
+      </div>
     </div>
-    <script src="/js/clipboard.min.js?1766078943"></script>
-    <script src="/js/perfect-scrollbar.min.js?1766078943"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1766078943"></script>
-    <script src="/js/jquery.sticky.js?1766078943"></script>
-    <script src="/js/featherlight.min.js?1766078943"></script>
-    <script src="/js/highlight.pack.js?1766078943"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1766078943"></script>
-    <script src="/js/learn.js?1766078943"></script>
-    <script src="/js/hugo-learn.js?1766078943"></script>
-    
-        
-            <script src="/mermaid/mermaid.js?1766078943"></script>
-        
-        <script>
-            mermaid.initialize({ startOnLoad: true });
-        </script>
-    
-    <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
 
-  ga('create', 'UA-105947713-1', 'auto');
-  ga('send', 'pageview');
+    <div id="cn-search-results" class="cn-search-results" role="listbox"></div>
 
-</script>
-  </body>
+    <div class="cn-search-footer">
+      <span>↑↓ Navigate · ↵ Open · ESC Close</span>
+    </div>
+  </div>
+</div>
+
+  <div id="cn-lightbox" class="cn-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button type="button" class="cn-lightbox-close" data-lightbox-close aria-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <figure class="cn-lightbox-figure">
+      <img id="cn-lightbox-img" alt="">
+      <figcaption id="cn-lightbox-caption" hidden></figcaption>
+    </figure>
+  </div>
+
+  <button type="button" id="cn-back-to-top" class="cn-back-to-top" aria-label="Back to top" title="Back to top" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <div id="cn-toast" class="cn-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/chestnut.js?v=1798221877" defer></script>
+</body>
 </html>
-
-
-

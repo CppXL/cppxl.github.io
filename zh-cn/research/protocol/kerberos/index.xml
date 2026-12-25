@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<rss version="2.0"
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
     xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Kerberos 协议 on chestnut&#39;s blog</title>
@@ -198,14 +197,15 @@
 &lt;/ol&gt;
 &lt;p&gt;参考链接&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;
-&lt;a href=&#34;https://www.vanimpe.eu/2017/05/26/kerberos-made-easy/&#34; target=&#34;_blank&#34;&gt;https://www.vanimpe.eu/2017/05/26/kerberos-made-easy/&lt;/a&gt;
+&lt;p&gt;&lt;a href=&#34;https://www.vanimpe.eu/2017/05/26/kerberos-made-easy/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://www.vanimpe.eu/2017/05/26/kerberos-made-easy/&lt;/a&gt;
 
-&lt;a href=&#34;https://zh.wikipedia.org/wiki/Kerberos&#34; target=&#34;_blank&#34;&gt;https://zh.wikipedia.org/wiki/Kerberos&lt;/a&gt;
+&lt;a href=&#34;https://zh.wikipedia.org/wiki/Kerberos&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://zh.wikipedia.org/wiki/Kerberos&lt;/a&gt;
 
-&lt;a href=&#34;http://www.nosqlnotes.com/technotes/kerberos-protocol/&#34; target=&#34;_blank&#34;&gt;http://www.nosqlnotes.com/technotes/kerberos-protocol/&lt;/a&gt;
+&lt;a href=&#34;http://www.nosqlnotes.com/technotes/kerberos-protocol/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;http://www.nosqlnotes.com/technotes/kerberos-protocol/&lt;/a&gt;
 
-&lt;a href=&#34;https://juejin.im/post/6844903955416219661&#34; target=&#34;_blank&#34;&gt;https://juejin.im/post/6844903955416219661&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
+&lt;a href=&#34;https://juejin.im/post/6844903955416219661&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://juejin.im/post/6844903955416219661&lt;/a&gt;
+&lt;/p&gt;
+&lt;/blockquote&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;简化模型&#34;&gt;简化模型&lt;/h3&gt;
 &lt;ol&gt;

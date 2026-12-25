@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<rss version="2.0"
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
     xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Web3 on chestnut&#39;s blog</title>
@@ -19,8 +18,8 @@
       
       <guid>https://www.ch35tnut.com/zh-cn/web3/btc/</guid>
 <description>&lt;h3 id=&#34;btc&#34;&gt;BTC&lt;/h3&gt;
-&lt;p&gt;
-&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/web3/btc/utxo/&#34;&gt;BTC转账和UTXO模型&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/web3/btc/utxo/&#34;&gt;BTC转账和UTXO模型&lt;/a&gt;
+&lt;/p&gt;
 </description>
 
 </item>

@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<rss version="2.0"
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
     xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>协议 on chestnut&#39;s blog</title>
@@ -44,14 +43,14 @@
       <guid>https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/</guid>
 <description>&lt;h3 id=&#34;kerberos协议研究&#34;&gt;kerberos协议研究&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;
-&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/kerberos-in-windows/&#34;&gt;Windows中的kerberos&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;
-&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/&#34;&gt;认证原理&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;
-&lt;a href=&#34;./gold-and-silver.zh-cn.md&#34;&gt;金票和银票&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;
-&lt;a href=&#34;./spn.zh-cn.md&#34;&gt;SPN&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/kerberos-in-windows/&#34;&gt;Windows中的kerberos&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/&#34;&gt;认证原理&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;./gold-and-silver.zh-cn.md&#34;&gt;金票和银票&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;./spn.zh-cn.md&#34;&gt;SPN&lt;/a&gt;
+&lt;/li&gt;
 &lt;/ul&gt;
 </description>
 
@@ -75,14 +74,12 @@
 &lt;li&gt;服务器端使用会话密钥和ServerCallenge计算ServerCredential，发给客户端&lt;/li&gt;
 &lt;li&gt;客户端使用会话密钥加密ServerCallenge计算ServerCredential并和服务端发送的ServerCredential作比较，相同则服务端和客户端都完成了身份校验&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;
-&lt;img loading=&#34;lazy&#34; alt=&#34;&#34;src=&#34;https://www.ch35tnut.com/images/research/protocol/netlogon.zh-cn.assets/1.png&#34; width=&#34;605&#34; height=&#34;643&#34;
-
-
-/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/research/protocol/netlogon.zh-cn.assets/1.png&#34; width=&#34;605&#34; height=&#34;643&#34; /&gt;
+&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;
-&lt;a href=&#34;https://winprotocoldoc.blob.core.windows.net/productionwindowsarchives/MS-NRPC/%5bMS-NRPC%5d-210625.pdf&#34; target=&#34;_blank&#34;&gt;MS-NRPC&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href=&#34;https://winprotocoldoc.blob.core.windows.net/productionwindowsarchives/MS-NRPC/%5bMS-NRPC%5d-210625.pdf&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;MS-NRPC&lt;/a&gt;
+&lt;/p&gt;
+&lt;/blockquote&gt;
 &lt;p&gt;&lt;strong&gt;Created at 2023-08-10T03:30:09+08:00&lt;/strong&gt;&lt;/p&gt;
 </description>
 

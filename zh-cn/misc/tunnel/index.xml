@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<rss version="2.0"
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
     xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>隧道 on chestnut&#39;s blog</title>
@@ -31,8 +30,8 @@
       <guid>https://www.ch35tnut.com/zh-cn/misc/tunnel/transport-layer/</guid>
 <description>&lt;h3 id=&#34;传输层隧道&#34;&gt;传输层隧道&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;
-&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/misc/tunnel/transport-layer/socks/&#34;&gt;Socks 隧道&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/misc/tunnel/transport-layer/socks/&#34;&gt;Socks 隧道&lt;/a&gt;
+&lt;/li&gt;
 &lt;/ul&gt;
 </description>
 

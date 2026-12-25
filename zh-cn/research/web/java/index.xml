@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<rss version="2.0"
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
     xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Java on chestnut&#39;s blog</title>
@@ -21,10 +20,10 @@
 <description>&lt;h3 id=&#34;java反序列化&#34;&gt;java反序列化&lt;/h3&gt;
 &lt;p&gt;java 反序列化研究&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;
-&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/&#34;&gt;JAVA URL DNS 研究&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;
-&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/&#34;&gt;CommonsBeanutils1 链研究&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/&#34;&gt;JAVA URL DNS 研究&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/&#34;&gt;CommonsBeanutils1 链研究&lt;/a&gt;
+&lt;/li&gt;
 &lt;/ul&gt;
 </description>
 
