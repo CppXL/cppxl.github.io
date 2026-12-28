@@ -1,37 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Encoding on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/misc/encoding/</link>
-        <description>Recent content in Encoding on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Sat, 30 Dec 2023 16:16:39 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/misc/encoding/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>Utf 7</title>
-<link>https://www.ch35tnut.com/zh-cn/misc/encoding/utf-7/</link>
-<pubDate>Sat, 30 Dec 2023 16:17:18 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/misc/encoding/utf-7/</guid>
-<description>&lt;p&gt;&lt;strong&gt;Created at 2023-12-30T16:17:18+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Unicode</title>
-<link>https://www.ch35tnut.com/zh-cn/misc/encoding/unicode/</link>
-<pubDate>Sat, 30 Dec 2023 16:17:02 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/misc/encoding/unicode/</guid>
-<description>&lt;p&gt;&lt;strong&gt;Created at 2023-12-30T16:17:02+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Encoding - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/misc/encoding/</link>
+    <description>Encoding - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Sat, 30 Dec 2023 16:16:39 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/misc/encoding/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

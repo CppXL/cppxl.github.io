@@ -1,23 +1,22 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Web on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/tags/web/</link>
-        <description>Recent content in Web on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Mon, 06 May 2024 19:38:48 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/tags/web/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>Mitmproxy解密自签名证书加密流量</title>
-<link>https://www.ch35tnut.com/zh-cn/research/web/mitmproxy-with-self-signed-certificate/</link>
-<pubDate>Mon, 06 May 2024 19:38:48 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/web/mitmproxy-with-self-signed-certificate/</guid>
-<description>&lt;p&gt;在挖掘某些基于CS架构软件漏洞时，其服务端可能开启了HTTP服务，所以其看似是CS架构，但实际上还是BS架构，客户端只是一个另类的浏览器。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Web - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/tags/web/</link>
+    <description>Web - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Mon, 06 May 2024 19:38:48 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/tags/web/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>Mitmproxy解密自签名证书加密流量</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/web/mitmproxy-with-self-signed-certificate/</link>
+      <pubDate>Mon, 06 May 2024 19:38:48 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>安全研究</category>
+      <category>web</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/web/mitmproxy-with-self-signed-certificate/</guid>
+      <description>在挖掘某些基于CS架构软件漏洞时，其服务端可能开启了HTTP服务，所以其看似是CS架构，但实际上还是BS架构，客户端只是一个另类的浏览器。 但我们可能会想要抓取client和server的通信流量，而此时会有两点问题。 client可能不会读取HTTP_PROXY和HTTPS_PROXY等系统变量，不会尝试走系统代理。 client和server之间可能会有证书验证，使用自签名的证书，而不是系统内的证书。 本文基于以上问题提出一个解决方案。</description>
+      <content:encoded>&lt;p&gt;在挖掘某些基于CS架构软件漏洞时，其服务端可能开启了HTTP服务，所以其看似是CS架构，但实际上还是BS架构，客户端只是一个另类的浏览器。&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/research/web/mitmproxy-with-self-signed-certificate.zh-cn.assets/1.png&#34; width=&#34;482&#34; height=&#34;90&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;但我们可能会想要抓取client和server的通信流量，而此时会有两点问题。&lt;/p&gt;
@@ -49,9 +48,7 @@
 &lt;/ol&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/research/web/mitmproxy-with-self-signed-certificate.zh-cn.assets/2.png&#34; width=&#34;664&#34; height=&#34;92&#34; /&gt;
 &lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

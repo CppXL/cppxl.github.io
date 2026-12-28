@@ -1,23 +1,22 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>电影 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/tags/%E7%94%B5%E5%BD%B1/</link>
-        <description>Recent content in 电影 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Mon, 08 Jan 2024 21:11:26 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/tags/%E7%94%B5%E5%BD%B1/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>2024 潜行</title>
-<link>https://www.ch35tnut.com/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/</link>
-<pubDate>Mon, 08 Jan 2024 21:11:26 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/</guid>
-<description>&lt;p&gt;在微博看到《潜行》和去年看的《孤注一掷》一样是有关于网络安全的电影，周末抽空买票就去看了。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>电影 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/tags/%E7%94%B5%E5%BD%B1/</link>
+    <description>电影 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Mon, 08 Jan 2024 21:11:26 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/tags/%E7%94%B5%E5%BD%B1/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>2024 潜行</title>
+      <link>https://www.ch35tnut.com/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/</link>
+      <pubDate>Mon, 08 Jan 2024 21:11:26 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>电影</category>
+      <category>2024 年度计划</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/</guid>
+      <description>在微博看到《潜行》和去年看的《孤注一掷》一样是有关于网络安全的电影，周末抽空买票就去看了。 和其他有关于网络安全的电视剧或者电影一样，出现这个词必定和黑灰产有关，最早看过相关的电视剧是《亲爱的、热爱的》讲的大约是CTF相关，但其剧情及其别扭，比如主人公ID叫枪神，后来听说原先题材是FPS游戏没过审，才紧急改成了CTF题材的电视剧。</description>
+      <content:encoded>&lt;p&gt;在微博看到《潜行》和去年看的《孤注一掷》一样是有关于网络安全的电影，周末抽空买票就去看了。&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/dailylife/movies/2024-%E6%BD%9C%E8%A1%8C.zh-cn.assets/1.png&#34; width=&#34;611&#34; height=&#34;826&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;和其他有关于网络安全的电视剧或者电影一样，出现这个词必定和黑灰产有关，最早看过相关的电视剧是《亲爱的、热爱的》讲的大约是CTF相关，但其剧情及其别扭，比如主人公ID叫枪神，后来听说原先题材是FPS游戏没过审，才紧急改成了CTF题材的电视剧。&lt;/p&gt;
@@ -40,9 +39,7 @@
 &lt;/p&gt;
 &lt;p&gt;2024.01.08
 &lt;strong&gt;Created at 2024-01-08T21:11:26+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

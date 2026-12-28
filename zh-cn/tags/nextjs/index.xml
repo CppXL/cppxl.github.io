@@ -1,31 +1,28 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Nextjs on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/tags/nextjs/</link>
-        <description>Recent content in Nextjs on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Sun, 23 Mar 2025 04:01:27 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/tags/nextjs/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>CVE 2025 29927 Nextjs Auth Bypass</title>
-<link>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2025-29927-nextjs-auth-bypass/</link>
-<pubDate>Sun, 23 Mar 2025 04:01:27 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2025-29927-nextjs-auth-bypass/</guid>
-<description>&lt;p&gt;review以下PR，主要是添加了&lt;code&gt;x-middleware-subrequest-id&lt;/code&gt;请求头，并且服务器收到请求会验证存储在全局的globalThis 变量是否和请求头的值一样。可以看出只要请求内包含&lt;code&gt;x-middleware-subrequest&lt;/code&gt;nextjs就会认为中间件已经验证过身份了。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Nextjs - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/tags/nextjs/</link>
+    <description>Nextjs - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Sun, 23 Mar 2025 04:01:27 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/tags/nextjs/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>CVE 2025 29927 Nextjs Auth Bypass</title>
+      <link>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2025-29927-nextjs-auth-bypass/</link>
+      <pubDate>Sun, 23 Mar 2025 04:01:27 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>漏洞分析</category>
+      <category>Nextjs</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/vulnerability/cve-2025-29927-nextjs-auth-bypass/</guid>
+      <description>review以下PR，主要是添加了x-middleware-subrequest-id请求头，并且服务器收到请求会验证存储在全局的globalThis 变量是否和请求头的值一样。可以看出只要请求内包含x-middleware-subrequestnextjs就会认为中间件已经验证过身份了。</description>
+      <content:encoded>&lt;p&gt;review以下PR，主要是添加了&lt;code&gt;x-middleware-subrequest-id&lt;/code&gt;请求头，并且服务器收到请求会验证存储在全局的globalThis 变量是否和请求头的值一样。可以看出只要请求内包含&lt;code&gt;x-middleware-subrequest&lt;/code&gt;nextjs就会认为中间件已经验证过身份了。&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;alt text&#34; src=&#34;https://www.ch35tnut.com/images/vulnerability/CVE-2025-29927-nextjs-auth-bypass.zh-cn.assets/image.png&#34; width=&#34;2677&#34; height=&#34;1838&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;所以很简单发送一个请求即可&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;alt text&#34; src=&#34;https://www.ch35tnut.com/images/vulnerability/CVE-2025-29927-nextjs-auth-bypass.zh-cn.assets/image-1.png&#34; width=&#34;2117&#34; height=&#34;637&#34; /&gt;
 &lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

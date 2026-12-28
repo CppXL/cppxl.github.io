@@ -1,15 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Codeql on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/research/code-audit/codeql/</link>
-        <description>Recent content in Codeql on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Sun, 10 Dec 2023 00:17:23 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/research/code-audit/codeql/index.xml" rel="self" type="application/rss+xml" />
-    
-    
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Codeql - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/research/code-audit/codeql/</link>
+    <description>Codeql - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Sun, 10 Dec 2023 00:17:23 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/research/code-audit/codeql/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

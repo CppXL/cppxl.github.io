@@ -1,23 +1,22 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>2024 年度计划 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/tags/2024-%E5%B9%B4%E5%BA%A6%E8%AE%A1%E5%88%92/</link>
-        <description>Recent content in 2024 年度计划 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Mon, 08 Jan 2024 21:11:26 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/tags/2024-%E5%B9%B4%E5%BA%A6%E8%AE%A1%E5%88%92/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>2024 潜行</title>
-<link>https://www.ch35tnut.com/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/</link>
-<pubDate>Mon, 08 Jan 2024 21:11:26 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/</guid>
-<description>&lt;p&gt;在微博看到《潜行》和去年看的《孤注一掷》一样是有关于网络安全的电影，周末抽空买票就去看了。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>2024 年度计划 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/tags/2024-%E5%B9%B4%E5%BA%A6%E8%AE%A1%E5%88%92/</link>
+    <description>2024 年度计划 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Mon, 08 Jan 2024 21:11:26 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/tags/2024-%E5%B9%B4%E5%BA%A6%E8%AE%A1%E5%88%92/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>2024 潜行</title>
+      <link>https://www.ch35tnut.com/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/</link>
+      <pubDate>Mon, 08 Jan 2024 21:11:26 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>电影</category>
+      <category>2024 年度计划</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/life/movies/2024-%E6%BD%9C%E8%A1%8C/</guid>
+      <description>在微博看到《潜行》和去年看的《孤注一掷》一样是有关于网络安全的电影，周末抽空买票就去看了。 和其他有关于网络安全的电视剧或者电影一样，出现这个词必定和黑灰产有关，最早看过相关的电视剧是《亲爱的、热爱的》讲的大约是CTF相关，但其剧情及其别扭，比如主人公ID叫枪神，后来听说原先题材是FPS游戏没过审，才紧急改成了CTF题材的电视剧。</description>
+      <content:encoded>&lt;p&gt;在微博看到《潜行》和去年看的《孤注一掷》一样是有关于网络安全的电影，周末抽空买票就去看了。&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/dailylife/movies/2024-%E6%BD%9C%E8%A1%8C.zh-cn.assets/1.png&#34; width=&#34;611&#34; height=&#34;826&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;和其他有关于网络安全的电视剧或者电影一样，出现这个词必定和黑灰产有关，最早看过相关的电视剧是《亲爱的、热爱的》讲的大约是CTF相关，但其剧情及其别扭，比如主人公ID叫枪神，后来听说原先题材是FPS游戏没过审，才紧急改成了CTF题材的电视剧。&lt;/p&gt;
@@ -40,17 +39,17 @@
 &lt;/p&gt;
 &lt;p&gt;2024.01.08
 &lt;strong&gt;Created at 2024-01-08T21:11:26+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>2023年总结和2024年展望</title>
-<link>https://www.ch35tnut.com/zh-cn/life/2023-review-and-2024-outlook/</link>
-<pubDate>Sun, 31 Dec 2023 18:54:35 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/life/2023-review-and-2024-outlook/</guid>
-<description>&lt;h3 id=&#34;前言&#34;&gt;前言&lt;/h3&gt;
+</content:encoded>
+    </item><item>
+      <title>2023年总结和2024年展望</title>
+      <link>https://www.ch35tnut.com/zh-cn/life/2023-review-and-2024-outlook/</link>
+      <pubDate>Sun, 31 Dec 2023 18:54:35 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>年度总结</category>
+      <category>2024 年度计划</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/life/2023-review-and-2024-outlook/</guid>
+      <description>前言 众所周知，时间在计算机内的表现形式只是一个时间戳，现实世界从2023-12-31 23:59到2024-01-01 00:00也只是在时间戳上增加了60000个毫秒。 从生理角度讲，跨年身体上也并不会出现太大的变化，所以即使新年定下了目标，更有可能的是2023年是怎么样2024年还是怎么样。</description>
+      <content:encoded>&lt;h3 id=&#34;前言&#34;&gt;前言&lt;/h3&gt;
 &lt;p&gt;众所周知，时间在计算机内的表现形式只是一个时间戳，现实世界从2023-12-31 23:59到2024-01-01 00:00也只是在时间戳上增加了60000个毫秒。
 从生理角度讲，跨年身体上也并不会出现太大的变化，所以即使新年定下了目标，更有可能的是2023年是怎么样2024年还是怎么样。&lt;/p&gt;
 &lt;blockquote&gt;
@@ -106,9 +105,7 @@
 写到后面发现确实不太擅长写这类文章，脑子里很多想写的，但到键盘上就是打不出来，完全没有写分析文章的那种感觉，可能是书读少了，每天只看一些零零散散的内容，脑子里面没货，文笔生硬，希望将来可以改善。&lt;/p&gt;
 &lt;p&gt;有一个黑客心，也希望可以一直保持一个好奇心，多做一些有挑战的，别人做不到的事情。&lt;/p&gt;
 &lt;p&gt;2024年1月5日。&lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

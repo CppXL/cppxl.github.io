@@ -1,23 +1,20 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>其他 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/en/others/</link>
-        <description>Recent content in 其他 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>en</language>
-        <lastBuildDate>Tue, 09 Nov 2021 22:18:45 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/en/others/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>给hugo-theme-learn增加timeline功能</title>
-<link>https://www.ch35tnut.com/en/others/add-timeline-shortcode/</link>
-<pubDate>Mon, 05 Sep 2022 18:12:58 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/en/others/add-timeline-shortcode/</guid>
-<description>&lt;h3 id=&#34;前言&#34;&gt;前言&lt;/h3&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>其他 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/en/others/</link>
+    <description>其他 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 05 Sep 2022 18:12:58 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/en/others/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>给hugo-theme-learn增加timeline功能</title>
+      <link>https://www.ch35tnut.com/en/others/add-timeline-shortcode/</link>
+      <pubDate>Mon, 05 Sep 2022 18:12:58 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/en/others/add-timeline-shortcode/</guid>
+      <description>前言 现在使用hugo-theme-learn主题，但这个主题没有提供时间线功能，为了给首页增加时间线功能，花了两天研究了一下怎么添加时间线功能。 为了方便增加时间线的事件，采用自定义shortcode的方式增加时间线，代码大部分参考引用链接里面的，魔改了一下以适应自己的主题，增加了过去多少天的显示。</description>
+      <content:encoded>&lt;h3 id=&#34;前言&#34;&gt;前言&lt;/h3&gt;
 &lt;p&gt;现在使用hugo-theme-learn主题，但这个主题没有提供时间线功能，为了给首页增加时间线功能，花了两天研究了一下怎么添加时间线功能。&lt;/p&gt;
 &lt;p&gt;为了方便增加时间线的事件，采用自定义shortcode的方式增加时间线，代码大部分参考引用链接里面的，魔改了一下以适应自己的主题，增加了过去多少天的显示。&lt;/p&gt;
 &lt;h3 id=&#34;代码实现&#34;&gt;代码实现&lt;/h3&gt;
@@ -285,17 +282,15 @@
 &lt;p&gt;&lt;a href=&#34;https://metalblueberry.github.io/post/howto/2021-02-28_hugo_timeline_shortcode/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://metalblueberry.github.io/post/howto/2021-02-28_hugo_timeline_shortcode/&lt;/a&gt;
 &lt;/p&gt;
 &lt;/blockquote&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>在Windows server 2019上重置密码</title>
-<link>https://www.ch35tnut.com/en/others/how-to-reset-password-administrator-on-windows-server-2019/</link>
-<pubDate>Wed, 17 Nov 2021 14:40:40 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/en/others/how-to-reset-password-administrator-on-windows-server-2019/</guid>
-<description>&lt;h2 id=&#34;重置windows-server-2019的administrator密码&#34;&gt;重置windows server 2019的administrator密码&lt;/h2&gt;
+</content:encoded>
+    </item><item>
+      <title>在Windows server 2019上重置密码</title>
+      <link>https://www.ch35tnut.com/en/others/how-to-reset-password-administrator-on-windows-server-2019/</link>
+      <pubDate>Wed, 17 Nov 2021 14:40:40 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/en/others/how-to-reset-password-administrator-on-windows-server-2019/</guid>
+      <description>重置windows server 2019的administrator密码 之前在Vmware上的Windows server 2019的Administrator密码忘记了，使用网上的方法时找不到用PE启动系统的办法，无奈只能使用其他办法。写此文记录一下。 设置CD/DVD 首先在虚拟机-设置的硬件选项卡下面的CD/DVD设置为使用ISO映像文件并找到windows server 2019镜像位置，如下图</description>
+      <content:encoded>&lt;h2 id=&#34;重置windows-server-2019的administrator密码&#34;&gt;重置windows server 2019的administrator密码&lt;/h2&gt;
 &lt;p&gt;之前在Vmware上的Windows server 2019的Administrator密码忘记了，使用网上的方法时找不到用PE启动系统的办法，无奈只能使用其他办法。写此文记录一下。&lt;/p&gt;
 &lt;h3 id=&#34;设置cddvd&#34;&gt;设置CD/DVD&lt;/h3&gt;
 &lt;p&gt;首先在虚拟机-设置的硬件选项卡下面的CD/DVD设置为使用ISO映像文件并找到windows server 2019镜像位置，如下图&lt;/p&gt;
@@ -309,9 +304,7 @@
 &lt;p&gt;&lt;a href=&#34;https://www.osradar.com/how-to-reset-password-administrator-on-windows-server-2019/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://www.osradar.com/how-to-reset-password-administrator-on-windows-server-2019/&lt;/a&gt;
 &lt;/p&gt;
 &lt;/blockquote&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

@@ -1,23 +1,22 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Java Deserialization on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/</link>
-        <description>Recent content in Java Deserialization on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Mon, 08 Jan 2024 16:54:25 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>CommonsBeanutils1 Chain</title>
-<link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/</link>
-<pubDate>Fri, 12 Jan 2024 14:32:08 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/</guid>
-<description>&lt;h3 id=&#34;概述&#34;&gt;概述&lt;/h3&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Java Deserialization - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/</link>
+    <description>Java Deserialization - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Fri, 12 Jan 2024 14:32:08 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>CommonsBeanutils1 Chain</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/</link>
+      <pubDate>Fri, 12 Jan 2024 14:32:08 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>安全研究</category>
+      <category>反序列化</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/</guid>
+      <description>概述 在ysoserial中实现了CommonsBeanutils1反序列化链，可以利用这个链执行代码。 细节 在ysoserial中实现CommonsBeanutils1代码如下，首先new BeanComparator/PriorityQueue对象，在PriorityQueue对象内添加两个int对象，而后通过反射修改property字段存储的值</description>
+      <content:encoded>&lt;h3 id=&#34;概述&#34;&gt;概述&lt;/h3&gt;
 &lt;p&gt;在ysoserial中实现了&lt;code&gt;CommonsBeanutils1&lt;/code&gt;反序列化链，可以利用这个链执行代码。&lt;/p&gt;
 &lt;h3 id=&#34;细节&#34;&gt;细节&lt;/h3&gt;
 &lt;p&gt;在ysoserial中实现&lt;code&gt;CommonsBeanutils1&lt;/code&gt;代码如下，首先&lt;code&gt;new BeanComparator/PriorityQueue&lt;/code&gt;对象，在&lt;code&gt;PriorityQueue&lt;/code&gt;对象内添加两个int对象，而后通过反射修改property字段存储的值&lt;/p&gt;
@@ -343,17 +342,17 @@
 &lt;/blockquote&gt;
 &lt;p&gt;创建于2024-01-11&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Created at 2024-01-12T14:32:08+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>JAVA URL DNS 研究</title>
-<link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/</link>
-<pubDate>Mon, 08 Jan 2024 16:57:37 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/</guid>
-<description>&lt;p&gt;&lt;strong&gt;前言&lt;/strong&gt;&lt;/p&gt;
+</content:encoded>
+    </item><item>
+      <title>JAVA URL DNS 研究</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/</link>
+      <pubDate>Mon, 08 Jan 2024 16:57:37 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>安全研究</category>
+      <category>反序列化</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/</guid>
+      <description>前言 初步入门java反序列化学习，做一个学习记录，水一篇文章。如果有问题可以邮件：got_whipper.0p@icloud.com URL类DNS请求 使用URL.equals会发起DNS请求 public class urltest { public static void main(String[] args) throws MalformedURLException { System.out.println(&#34;hello &#34;); URL u = new …</description>
+      <content:encoded>&lt;p&gt;&lt;strong&gt;前言&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;初步入门java反序列化学习，做一个学习记录，水一篇文章。如果有问题可以邮件：got_&lt;a href=&#34;mailto:whipper.0p@icloud.com&#34;&gt;whipper.0p@icloud.com&lt;/a&gt;
 &lt;/p&gt;
 &lt;h4 id=&#34;url类dns请求&#34;&gt;URL类DNS请求&lt;/h4&gt;
@@ -695,9 +694,7 @@
 &lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;strong&gt;Created at 2024-01-08T16:57:37+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

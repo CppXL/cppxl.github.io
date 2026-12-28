@@ -1,23 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Mcp on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/research/protocol/mcp/</link>
-        <description>Recent content in Mcp on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Thu, 10 Apr 2025 21:00:48 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/research/protocol/mcp/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>透视MCP交互</title>
-<link>https://www.ch35tnut.com/zh-cn/research/protocol/mcp/mcp/</link>
-<pubDate>Thu, 10 Apr 2025 21:00:58 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/protocol/mcp/mcp/</guid>
-<description>&lt;h3 id=&#34;交互&#34;&gt;交互&lt;/h3&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Mcp - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/research/protocol/mcp/</link>
+    <description>Mcp - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Thu, 10 Apr 2025 21:00:58 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/research/protocol/mcp/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>透视MCP交互</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/protocol/mcp/mcp/</link>
+      <pubDate>Thu, 10 Apr 2025 21:00:58 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>研究</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/protocol/mcp/mcp/</guid>
+      <description>交互 按照https://mp.weixin.qq.com/s/DsKQ0vp4ywRlJRAdORKvqQ 获取OpenRouter apikey。而后在cloudflare中配置ai gateway，并在右上角获取到api gateway地址 而后在cline中配置，如下图，选择openai compatible 配置好MCP server后，在聊天框中触发mcp，即可在cloudflare面板中看到具体的请求。</description>
+      <content:encoded>&lt;h3 id=&#34;交互&#34;&gt;交互&lt;/h3&gt;
 &lt;p&gt;按照&lt;a href=&#34;https://mp.weixin.qq.com/s/DsKQ0vp4ywRlJRAdORKvqQ&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://mp.weixin.qq.com/s/DsKQ0vp4ywRlJRAdORKvqQ&lt;/a&gt;
 获取OpenRouter apikey。而后在cloudflare中配置ai gateway，并在右上角获取到api gateway地址&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;1.png&#34; src=&#34;https://www.ch35tnut.com/images/research/protocol/mcp/mcp.zh-cn.assets/1.png&#34; width=&#34;2537&#34; height=&#34;1222&#34; style=&#34;width: 100%; max-width: 570px;&#34; /&gt;
@@ -85,9 +83,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;p&#34;&gt;],&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;那么从上面的交互过程你能想到什么攻击方式吗？&lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

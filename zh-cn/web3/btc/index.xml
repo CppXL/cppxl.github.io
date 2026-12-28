@@ -1,23 +1,20 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Btc on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/web3/btc/</link>
-        <description>Recent content in Btc on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Wed, 15 Oct 2025 23:56:40 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/web3/btc/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>Utxo</title>
-<link>https://www.ch35tnut.com/zh-cn/web3/btc/utxo/</link>
-<pubDate>Wed, 15 Oct 2025 23:56:15 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/web3/btc/utxo/</guid>
-<description>&lt;p&gt;花一个晚上看完了btc白皮书，借助AI理解了一下btc转账。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Btc - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/web3/btc/</link>
+    <description>Btc - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Wed, 15 Oct 2025 23:56:15 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/web3/btc/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>Utxo</title>
+      <link>https://www.ch35tnut.com/zh-cn/web3/btc/utxo/</link>
+      <pubDate>Wed, 15 Oct 2025 23:56:15 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/web3/btc/utxo/</guid>
+      <description>花一个晚上看完了btc白皮书，借助AI理解了一下btc转账。 第一个框的交易指定了Owner0 将一笔UTXO(Unspent Transaction Output)指定给了Owner 1的公钥，这个时候如果Owner1想要使用这笔UTXO，则需要使用自己的私钥生成一段签名，整个网络可以验证这个签名是否正确。 结合代码看，首先将UTXO作为输入，验证UTXO签名是否正确（即Owner 0 的签名），将接收BTC的地址作为输出，使用Owner的私钥对其进行签名，再将其放到最后一 …</description>
+      <content:encoded>&lt;p&gt;花一个晚上看完了btc白皮书，借助AI理解了一下btc转账。&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;1.png&#34; src=&#34;https://www.ch35tnut.com/images/web3/btc/utxo.zh-cn.assets/1.png&#34; width=&#34;998&#34; height=&#34;506&#34; style=&#34;width: 100%; max-width: 570px;&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;第一个框的交易指定了Owner0 将一笔UTXO(Unspent Transaction Output)指定给了Owner 1的公钥，这个时候如果Owner1想要使用这笔UTXO，则需要使用自己的私钥生成一段签名，整个网络可以验证这个签名是否正确。
@@ -181,9 +178,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;代码：
 &lt;a href=&#34;https://github.com/Chestnuts4/web3learning&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://github.com/Chestnuts4/web3learning&lt;/a&gt;
 &lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

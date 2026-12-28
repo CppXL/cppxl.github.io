@@ -1,89 +1,20 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>杂项 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/misc/</link>
-        <description>Recent content in 杂项 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Mon, 19 Sep 2022 00:39:53 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/misc/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>Malware</title>
-<link>https://www.ch35tnut.com/zh-cn/misc/malware/</link>
-<pubDate>Sat, 20 Jul 2024 03:24:47 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/misc/malware/</guid>
-<description>&lt;h3 id=&#34;chapter-x&#34;&gt;Chapter X&lt;/h3&gt;
-&lt;h1 id=&#34;some-chapter-title&#34;&gt;Some Chapter title&lt;/h1&gt;
-&lt;p&gt;Lorem Ipsum.&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Tools</title>
-<link>https://www.ch35tnut.com/zh-cn/misc/tools/</link>
-<pubDate>Fri, 19 Jan 2024 11:02:05 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/misc/tools/</guid>
-<description>&lt;h3 id=&#34;工具&#34;&gt;工具&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/misc/tools/citrix-update-monitor/&#34;&gt;【工具】Citrix NetScaler 更新监控&lt;/a&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Encoding</title>
-<link>https://www.ch35tnut.com/zh-cn/misc/encoding/</link>
-<pubDate>Sat, 30 Dec 2023 16:16:39 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/misc/encoding/</guid>
-<description>&lt;h3 id=&#34;编码&#34;&gt;编码&lt;/h3&gt;
-&lt;p&gt;编码相关的文章&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/misc/encoding/unicode/&#34;&gt;Unicode&lt;/a&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/misc/encoding/utf-7/&#34;&gt;utf-7&lt;/a&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>隧道</title>
-<link>https://www.ch35tnut.com/zh-cn/misc/tunnel/</link>
-<pubDate>Mon, 13 Sep 2021 11:09:17 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/misc/tunnel/</guid>
-<description>&lt;h3 id=&#34;隧道&#34;&gt;隧道&lt;/h3&gt;
-&lt;p&gt;隧道相关文章&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/misc/tunnel/application-layer/&#34;&gt;应用层隧道&lt;/a&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/misc/tunnel/network-layer/&#34;&gt;网络层隧道&lt;/a&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.ch35tnut.com/zh-cn/misc/tunnel/transport-layer/&#34;&gt;传输层隧道&lt;/a&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Debug Uefi</title>
-<link>https://www.ch35tnut.com/zh-cn/misc/debug-uefi/</link>
-<pubDate>Mon, 13 Oct 2025 20:46:39 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/misc/debug-uefi/</guid>
-<description>&lt;p&gt;偶然的机会需要在UEFI boot阶段进行调试，但之前没接触过，不知道怎么搭建调试环境，网上搜了一些文章讲的一知半解的，遂写一下怎么设置相关环境。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>杂项 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/misc/</link>
+    <description>杂项 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Mon, 13 Oct 2025 20:46:39 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/misc/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>Debug Uefi</title>
+      <link>https://www.ch35tnut.com/zh-cn/misc/debug-uefi/</link>
+      <pubDate>Mon, 13 Oct 2025 20:46:39 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/misc/debug-uefi/</guid>
+      <description>偶然的机会需要在UEFI boot阶段进行调试，但之前没接触过，不知道怎么搭建调试环境，网上搜了一些文章讲的一知半解的，遂写一下怎么设置相关环境。 现在一般使用Intel开源的UEFI编写相关代码并调试 https://github.com/tianocore/edk2 下载好后进入vs2022开发人员提示终端执行，需要注意的是该项目依赖于NASM，需要设置环境变量NASM_PREFIX指向nasm所在目录，此外还需要下载iasl，安装并添加到PATH环境变量。执行</description>
+      <content:encoded>&lt;p&gt;偶然的机会需要在UEFI boot阶段进行调试，但之前没接触过，不知道怎么搭建调试环境，网上搜了一些文章讲的一知半解的，遂写一下怎么设置相关环境。&lt;/p&gt;
 &lt;p&gt;现在一般使用Intel开源的UEFI编写相关代码并调试&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;a href=&#34;https://github.com/tianocore/edk2&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://github.com/tianocore/edk2&lt;/a&gt;
@@ -102,9 +33,105 @@
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;4.png&#34; src=&#34;https://www.ch35tnut.com/images/misc/debug-uefi.zh-cn.assets/4.png&#34; width=&#34;965&#34; height=&#34;697&#34; style=&#34;width: 100%; max-width: 570px;&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;即可使用windbg进行调试。&lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item><item>
+      <title>【工具】Citrix NetScaler 更新监控</title>
+      <link>https://www.ch35tnut.com/zh-cn/misc/tools/citrix-update-monitor/</link>
+      <pubDate>Fri, 19 Jan 2024 11:02:29 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>工具</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/misc/tools/citrix-update-monitor/</guid>
+      <description>Citrix Netscaler 有的时候会使用更大的版本覆盖小一点的版本，导致一些小版本没办法在网站下载更新。 https://www.citrix.com/downloads/citrix-adc/ 由于小版本被覆盖，导致补丁对比的时候，能下载的相邻的两个版本的Citrix NetScaler之间修改更多，对分析漏洞造成干扰。 花了一天时间，用go写了个监控bot，支持tg bot和蓝信webhook。</description>
+      <content:encoded>&lt;p&gt;Citrix Netscaler 有的时候会使用更大的版本覆盖小一点的版本，导致一些小版本没办法在网站下载更新。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://www.citrix.com/downloads/citrix-adc/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://www.citrix.com/downloads/citrix-adc/&lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;由于小版本被覆盖，导致补丁对比的时候，能下载的相邻的两个版本的Citrix NetScaler之间修改更多，对分析漏洞造成干扰。&lt;/p&gt;
+&lt;p&gt;花了一天时间，用go写了个监控bot，支持tg bot和蓝信webhook。&lt;/p&gt;
+&lt;p&gt;在写这个工具的时候，Github copilot chat给了很多帮助，无脑tab。&lt;/p&gt;
+&lt;p&gt;Telegram 示例：&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/misc/tools/citrix-update-monitor.zh-cn.assets/1.png&#34; width=&#34;517&#34; height=&#34;174&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;蓝信示例：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-gdscript3&#34; data-lang=&#34;gdscript3&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;title&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;New&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Citrix&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;ADC&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;VPX&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Release&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;13.1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;Desc&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;New&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;downloads&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;are&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;available&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;for&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;NetScaler&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;Link&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;https&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;//&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;www&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;citrix&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;com&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;downloads&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;citrix&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;adc&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;virtual&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;appliances&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;vpx&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;release&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;13&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mf&#34;&gt;1.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;html&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;Guid&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;https&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;//&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;www&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;citrix&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;com&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;downloads&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;citrix&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;adc&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;virtual&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;appliances&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;vpx&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;release&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;13&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mf&#34;&gt;1.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;html&lt;/span&gt;&lt;span class=&#34;c1&#34;&gt;#id581928535&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;Date&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Tue&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;16&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Jan&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;2024&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;17&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;00&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;00&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;0500&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;地址&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/Chestnuts4/citrix-update-monitor&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://github.com/Chestnuts4/citrix-update-monitor&lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Created at 2024-01-19T11:02:29+08:00&lt;/strong&gt;&lt;/p&gt;
+</content:encoded>
+    </item><item>
+      <title>SSH隧道</title>
+      <link>https://www.ch35tnut.com/zh-cn/misc/tunnel/application-layer/ssh-tunnel/</link>
+      <pubDate>Mon, 13 Sep 2021 10:58:23 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/misc/tunnel/application-layer/ssh-tunnel/</guid>
+      <description>SSH隧道 SSH提供了三种转发模式：本地端口转发、远程端口转发以及动态端口转发，本文将介绍这三种转发模式的用法。 一些基本概念 本地主机：SSH客户端所在的主机。 远程主机：相对于本地主机的概念，在本地主机之外的主机叫远程主机。 SSH命令行参数解释 -C:压缩传输，提高传输速度 -f:将ssh转入后台执行 -N:建立静默连接（连接后看不到具体会话） -g:允许远程主机连接本地用于转发的端口 -L:本地端口转发 -R:远程端口转发 本地端口转发 本地端口转发，即将本地端口转 …</description>
+      <content:encoded>&lt;h2 id=&#34;ssh隧道&#34;&gt;SSH隧道&lt;/h2&gt;
+&lt;p&gt;SSH提供了三种转发模式：本地端口转发、远程端口转发以及动态端口转发，本文将介绍这三种转发模式的用法。&lt;/p&gt;
+&lt;h4 id=&#34;一些基本概念&#34;&gt;一些基本概念&lt;/h4&gt;
+&lt;p&gt;本地主机：SSH客户端所在的主机。&lt;/p&gt;
+&lt;p&gt;远程主机：相对于本地主机的概念，在本地主机之外的主机叫远程主机。&lt;/p&gt;
+&lt;p&gt;SSH命令行参数解释&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt; -C:压缩传输，提高传输速度
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt; -f:将ssh转入后台执行
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt; -N:建立静默连接（连接后看不到具体会话）
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt; -g:允许远程主机连接本地用于转发的端口
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt; -L:本地端口转发
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt; -R:远程端口转发
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;本地端口转发&#34;&gt;本地端口转发&lt;/h3&gt;
+&lt;p&gt;本地端口转发，即将本地端口转发到远程主机上，命令格式：&lt;code&gt;ssh -L &amp;lt;local port&amp;gt;:&amp;lt;remote host&amp;gt;:&amp;lt;remote port&amp;gt; &amp;lt;username&amp;gt;@&amp;lt;SSH hostname&amp;gt;&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;举例：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-tex&#34; data-lang=&#34;tex&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;SSH Client IP:x.x.x.x
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;SSH Server IP:a.b.c.d
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;在SSH Client运行命令&lt;code&gt;ssh -CfNg -L 127.0.0.1:1313:127.0.0.1:1313 root@a.b.c.d&lt;/code&gt; ，将127.0.0.1:1313端口转发到SSH Server的127.0.0.1:1313端口上。此时SSH Client访问127.0.0.1:1313的结果跟访问在SSH Server端的127.0.0.1:1313结果一样。&lt;/p&gt;
+&lt;p&gt;在SSH Client上&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119192913164&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119192913164.png&#34; width=&#34;576&#34; height=&#34;27&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;此时在SSH Client上的ssh会监听127.0.0.1:1313这个端口，该端口的TCP数据通过ssh隧道传输到SSH server上。&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119193054555&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119193054555.png&#34; width=&#34;707&#34; height=&#34;85&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;在SSH Server上，先监听127.0.0.1:1313端口，本文监听使用&lt;code&gt;hugo&lt;/code&gt; 启动一个server。&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119193325467&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119193325467.png&#34; width=&#34;719&#34; height=&#34;37&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;在SSH Client上使用curl 127.0.0.1:1313命令时返回的内容即为SSH Server上127.0.0.1:1313的内容&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119194300415&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119194300415.png&#34; width=&#34;1097&#34; height=&#34;453&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;同时本地端口转发命令中remote ip不止限制在127.0.0.1上，remote ip可以是任何一个SSH Server能够连接的host，实际上本地端口转发过程中，实际上是把SSH Server当作跳板机，连通SSH Client和SSH Server另外一端的主机，如下：&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;|SSH Client| &amp;lt;-------------&amp;gt;|SSH Server| &amp;lt;--------------&amp;gt;|SSH Client不能访问但是SSH Server能访问的主机|&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;本地端口转发一般应用场景为在渗透测试过程中控制了目标网络中带有SSH Server的一台机器，通过这台机器做为跳板机来访问内网其他主机上的服务。一定程度上规避防火墙的流量告警（因为ssh流量为加密流量）&lt;/p&gt;
+&lt;h3 id=&#34;远程端口转发&#34;&gt;远程端口转发。&lt;/h3&gt;
+&lt;p&gt;远程端口转发即和本地端口转发是相反的概念，本地端口转发是将本地端口转发到远程端口上，连接本地端口即跟连接远程端口一个效果。而远程端口转发即将远程端口转发到本地，使得连接远程端口即跟连接本地端口一样。命令格式：&lt;code&gt;ssh -R &amp;lt;remote port&amp;gt;:&amp;lt;local ip&amp;gt;:&amp;lt;local port&amp;gt; &amp;lt;username&amp;gt;@&amp;lt;SSH hostname&amp;gt;&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;举例：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;SSH Client IP:x.x.x.x
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;SSH Server IP:a.b.c.d
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;本次我们将SSH Client的3389端口转发到SSH Server（公网服务器）上，使得另外一台机器能够通过SSH Server的端口连接到位于局域网的SSH Client的远程桌面。&lt;/p&gt;
+&lt;p&gt;在ssh client上运行命令&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119201056241&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119201056241.png&#34; width=&#34;571&#34; height=&#34;21&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;此时任何连接SSH Server:9898的请求都会被转发到SSH Client的58989端口上，该端口监听的服务为远程桌面服务。在另外一台电脑（不同于SSH Server和SSH Client）使用远程桌面连接SSH Server:9898&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119201321046&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119201321046.png&#34; width=&#34;473&#34; height=&#34;289&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119201345710&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119201345710.png&#34; width=&#34;489&#34; height=&#34;179&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;同本地端口转发一样，远程端口转发命令中的local ip可以是任何一个SSH Client能够连接的host，此时SSH Client被当作跳板机，连通SSH Client另外一端和SSH Server端的主机。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;|SSH Serve能够连通的主机| &amp;lt;--------------&amp;gt; |SSH Client| &amp;lt;--------------&amp;gt; |SSH Client能访问但是SSH Server不能访问的主机|&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;远程端口转发应用场景一般是将局域网的某些服务通过SSH隧道暴露在公网上，或者在渗透测试过程中，控制了内网的某台主机，通过远程端口转发，将该主机作为跳板机来访问内网其他服务，因为此时SSH是从内网连接到外网，在流量上没有那么可疑。&lt;/p&gt;
+&lt;h3 id=&#34;动态端口转发&#34;&gt;动态端口转发&lt;/h3&gt;
+&lt;p&gt;在本地端口转发和远程端口转发过程中，一次性只能转发一个端口，在某些场景下效率太低了，而动态端口转发没有指定目的端口，相对于前两种来说更灵活。实际上动态端口转发即为SSH实现的SOCKS协议。命令格式:&lt;code&gt;ssh -D port &amp;lt;username&amp;gt;@&amp;lt;SSH host&amp;gt;&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;在SSH Client执行命令即可在SSH Client和SSH Server之间建立socks5隧道，SSH Client可以连接该隧道来传输数据。&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119205247779&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119205247779.png&#34; width=&#34;375&#34; height=&#34;23&#34; /&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;image-20211119205352295&#34; src=&#34;https://www.ch35tnut.com/images/misc/tunnel/application-layer/ssh-tunnel.assets/image-20211119205352295.png&#34; width=&#34;818&#34; height=&#34;154&#34; /&gt;
+&lt;/p&gt;
+&lt;h3 id=&#34;组合利用&#34;&gt;组合利用&lt;/h3&gt;
+&lt;p&gt;在一些情况下可以通过组合上面三种转发来达到意想不到的效果。&lt;/p&gt;
+&lt;p&gt;例如，有两台位于互不相通的局域网主机，如果一台想要访问另外一台能够访问的服务时，可以以下面的方式达到目的&lt;/p&gt;
+&lt;p&gt;在主机1上执行命令 &lt;code&gt;ssh -CfNg -R 9898:192.168.50.1:22 root&amp;lt;SSH Server&amp;gt; &lt;/code&gt; 将主机1的ssh端口转发到公网服务器的9898端口。&lt;/p&gt;
+&lt;p&gt;在主机2执行命令&lt;code&gt;ssh -D 12222 -p 9898 &amp;lt;username&amp;gt;@&amp;lt;SSH Server&amp;gt;&lt;/code&gt; 此时ssh连接的是主机1，且建立了socks隧道，通过该隧道主机2可以方便的使用主机1能访问而主机2不能直接访问的服务。&lt;/p&gt;
+</content:encoded>
+    </item>
   </channel>
 </rss>

@@ -1,23 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>杂谈 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/tags/%E6%9D%82%E8%B0%88/</link>
-        <description>Recent content in 杂谈 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Sat, 11 Jan 2025 17:53:49 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/tags/%E6%9D%82%E8%B0%88/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>时代的痕迹</title>
-<link>https://www.ch35tnut.com/zh-cn/others/shuffle/</link>
-<pubDate>Sat, 11 Jan 2025 17:53:49 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/shuffle/</guid>
-<description>&lt;p&gt;本来想取名时代的眼泪，一想似乎也够不着那么高大上的立意，于是改名为时代的痕迹，或者说青春的痕迹。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>杂谈 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/tags/%E6%9D%82%E8%B0%88/</link>
+    <description>杂谈 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Sat, 11 Jan 2025 17:53:49 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/tags/%E6%9D%82%E8%B0%88/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>时代的痕迹</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/shuffle/</link>
+      <pubDate>Sat, 11 Jan 2025 17:53:49 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>杂谈</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/shuffle/</guid>
+      <description>本来想取名时代的眼泪，一想似乎也够不着那么高大上的立意，于是改名为时代的痕迹，或者说青春的痕迹。 偶然刷到网络上某博主跳曳步舞（aka鬼步舞）的视频，激起了读书时候的回忆。 大约在高二，我们学校是三人一起做，当时我的同桌两个都会跳这个舞，当时我们还叫它鬼步舞。属于非常小众的一个舞蹈，分为AUS、MAS等等几个流派。</description>
+      <content:encoded>&lt;p&gt;本来想取名时代的眼泪，一想似乎也够不着那么高大上的立意，于是改名为时代的痕迹，或者说青春的痕迹。&lt;/p&gt;
 &lt;p&gt;偶然刷到网络上某博主跳曳步舞（aka鬼步舞）的视频，激起了读书时候的回忆。&lt;/p&gt;
 &lt;p&gt;大约在高二，我们学校是三人一起做，当时我的同桌两个都会跳这个舞，当时我们还叫它鬼步舞。属于非常小众的一个舞蹈，分为AUS、MAS等等几个流派。&lt;/p&gt;
 &lt;p&gt;当时练了一段时间，我同学让我去曳舞天下里面看视频，后面由于跳得不好遂放弃。&lt;/p&gt;
@@ -31,9 +29,7 @@
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/others/shuffle.zh-cn.assets/2.png&#34; width=&#34;1799&#34; height=&#34;1207&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;希望我十年后不会“死去”&lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

@@ -1,38 +1,33 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>其他 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/others/</link>
-        <description>Recent content in 其他 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Tue, 09 Nov 2021 22:18:45 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/others/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>烟火里的价格歧视</title>
-<link>https://www.ch35tnut.com/zh-cn/others/jiageqishi/</link>
-<pubDate>Fri, 19 Dec 2025 01:24:05 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/jiageqishi/</guid>
-<description>&lt;p&gt;第一次听到价格歧视可能是18/19年，那时候双十一、双十二购物节正在越来越深入人心，双十一仍然叫光棍节，但近几年来很少听到这个说法了。仍然记得某年在双十一最后一天的深夜，躲在被窝里面仔细计算购物车里的商品总价是否够得上下一个满减额度，哪种方式能够获得最大的优惠，选择结算又取消勾选，在指尖划过的屏幕中焦急的等待着零点的到来。
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>其他 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/others/</link>
+    <description>其他 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Fri, 19 Dec 2025 01:24:05 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/others/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>烟火里的价格歧视</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/jiageqishi/</link>
+      <pubDate>Fri, 19 Dec 2025 01:24:05 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/jiageqishi/</guid>
+      <description>第一次听到价格歧视可能是18/19年，那时候双十一、双十二购物节正在越来越深入人心，双十一仍然叫光棍节，但近几年来很少听到这个说法了。仍然记得某年在双十一最后一天的深夜，躲在被窝里面仔细计算购物车里的商品总价是否够得上下一个满减额度，哪种方式能够获得最大的优惠，选择结算又取消勾选，在指尖划过的屏幕中焦急的等待着零点的到来。 也正是网购越来越兴起，一个新名词——价格歧视被创造出来，其原意大概是高价卖给不愿意花精力找低价的客户，低价卖给愿意找低价的客户，又或者卖高价商品给高端机客 …</description>
+      <content:encoded>&lt;p&gt;第一次听到价格歧视可能是18/19年，那时候双十一、双十二购物节正在越来越深入人心，双十一仍然叫光棍节，但近几年来很少听到这个说法了。仍然记得某年在双十一最后一天的深夜，躲在被窝里面仔细计算购物车里的商品总价是否够得上下一个满减额度，哪种方式能够获得最大的优惠，选择结算又取消勾选，在指尖划过的屏幕中焦急的等待着零点的到来。
 也正是网购越来越兴起，一个新名词——价格歧视被创造出来，其原意大概是高价卖给不愿意花精力找低价的客户，低价卖给愿意找低价的客户，又或者卖高价商品给高端机客户，卖低价商品给低端机用户，等等。以此达到利润最大化的目的，一个个优惠方式被产品经理创造出来，都是被验证过的数学公式，经过8程序员的加工，在顾客的精力的加持下变成公司好看的财报数字。起初这个词还只在网购里面能出现。大家都以为线下是难得的“净土”。
 近几年随着抖音的渗透，全名直播悄然兴起，不知道啥时候开始，在城市的某些角落作者一个个男男女女，跟前摆放着一个支架，有的唱歌有的跳舞，还有的在整活。商家也被裹挟到这场流量的游戏里面，越来越多商家开启了电商直播，尝试从直播电商里面分一杯羹。
 为什么谈起这个话题呢，最近在某地出差，大约在一个月前，和同事去吃了海底捞，吃了大概400，在结账的时候为了能有更多的优惠，被迫在抖音、美团甚至是大众点评的品牌店里面找到最优惠的那一张优惠券，最后费大劲只找到一个-20的优惠券，得以以380结算。在一个月后，在海底捞的另外一家店同样 的人数，吃了又480左右，也是同样的场景，吃完饭在海底捞的座位上在几个app之间来回比对，尝试找到最优惠的，旁边的服务员看到了，于是神秘兮兮的过来指点我如何找到最优惠的方式，他拿过我的手机，打开美团，搜索海底捞直播间，在直播间购买了350代金券，面额400。原来如此，最优的方式需要在直播间内领取，而不是在最通常的美团里面的海底捞店面领取。后来我想，这也是一种价格歧视，虽然你在线下消费，但还是你进入直播间消费才能拿到最优价格，而大部分客人能够想到的最直接的方式拿到的不是最优价格，而且我想美团直播间应该没有多少人，所以也算是我给海底捞的直播部门贡献KPI，他们对我进行更大力度的奖赏罢了。&lt;/p&gt;
 &lt;p&gt;说实话有点厌倦这种模式，表面上看消费者得到了便宜，能够以更少的价钱进行消费，但羊毛出在羊身上，我们优惠的那部分从某些方面来说也是那些不愿意找或者不知道最优价格路径的消费者贡献的，总体来说商家总是更赚的。这种方式总是让人疲倦，本来开开心心吃顿饭，吃完饭还需要为结账操心，算计哪个平台的哪个券力度最大，希望将来有一天能够改变这种局面把，&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>奇怪的溢出</title>
-<link>https://www.ch35tnut.com/zh-cn/others/overflow/</link>
-<pubDate>Sun, 30 Mar 2025 23:19:54 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/overflow/</guid>
-<description>&lt;p&gt;考虑这样一段代码，是否存在溢出问题。&lt;/p&gt;
+</content:encoded>
+    </item><item>
+      <title>奇怪的溢出</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/overflow/</link>
+      <pubDate>Sun, 30 Mar 2025 23:19:54 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/overflow/</guid>
+      <description>考虑这样一段代码，是否存在溢出问题。 void func(char *input, char* input2, size_t inputlen) //初始化函数 { char buf[256] = {0}; for(int i=0;i&lt;256;i++) buf[i] = input[i%inputlen]; ...... j=(j+s[i]+buf[i])%256; input2[j] = tmp; } 如果不仔细看的话不会发现这里存在整数溢出，buf声明为有符号char数组 …</description>
+      <content:encoded>&lt;p&gt;考虑这样一段代码，是否存在溢出问题。&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kt&#34;&gt;void&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;func&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;kt&#34;&gt;char&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;input&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;kt&#34;&gt;char&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;*&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;input2&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;kt&#34;&gt;size_t&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;inputlen&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;c1&#34;&gt;//初始化函数
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;kt&#34;&gt;char&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;buf&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;256&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;};&lt;/span&gt;
@@ -46,17 +41,15 @@
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;j=(j+s[i]+k[i])%256;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;的时候，&lt;code&gt;buf[i]&lt;/code&gt;1会被拓展为int类型，当第一个字节的高位为1时，会被当作负数，有可能导致j被计算为负数，造成整数下溢问题，修改调用者的内存，在笔者环境中还有几率修改input2的指向，即使其被声明为&lt;code&gt;const char*&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;以上代码来自于某个实现了算法的库。&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Recover Weibo Deleted Img</title>
-<link>https://www.ch35tnut.com/zh-cn/others/recover-weibo-deleted-img/</link>
-<pubDate>Wed, 19 Feb 2025 01:40:18 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/recover-weibo-deleted-img/</guid>
-<description>&lt;p&gt;看到教主好几次发微博说恢复微博图片这件事了，以下是我自己的一点思考。&lt;/p&gt;
+</content:encoded>
+    </item><item>
+      <title>Recover Weibo Deleted Img</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/recover-weibo-deleted-img/</link>
+      <pubDate>Wed, 19 Feb 2025 01:40:18 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/recover-weibo-deleted-img/</guid>
+      <description>看到教主好几次发微博说恢复微博图片这件事了，以下是我自己的一点思考。 由于法律原因，本篇并不会涉及到具体实现代码。 已知微博图片由CDN缓存，也就是全国各地连接同一个域名wx4.sinaimg.cn时，由于使用的DNS服务器不同，导致解析的IP地址不同，连接的服务器IP不一样，这是CDN实现负载均衡的一个基本操作，也是作为外部人员和CDN最直接的接触方式。</description>
+      <content:encoded>&lt;p&gt;看到教主好几次发微博说恢复微博图片这件事了，以下是我自己的一点思考。&lt;/p&gt;
 &lt;p&gt;由于法律原因，本篇并不会涉及到具体实现代码。&lt;/p&gt;
 &lt;p&gt;已知微博图片由CDN缓存，也就是全国各地连接同一个域名wx4.sinaimg.cn时，由于使用的DNS服务器不同，导致解析的IP地址不同，连接的服务器IP不一样，这是CDN实现负载均衡的一个基本操作，也是作为外部人员和CDN最直接的接触方式。&lt;/p&gt;
 &lt;p&gt;而微博实现替换图片的方式就是302到和谐的图片地址上，从而达成和谐图片的效果。&lt;/p&gt;
@@ -79,29 +72,25 @@
 &lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://www.helious.xyz/2023/11/27/the-trick-about-access-deleted-photos-of-weibo/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;# 微博如何访问被夹的图片&lt;/a&gt;
 &lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Gohome</title>
-<link>https://www.ch35tnut.com/zh-cn/others/gohome/</link>
-<pubDate>Mon, 27 Jan 2025 02:52:01 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/gohome/</guid>
-<description>&lt;p&gt;小区门口的沙县歇业了，我知道我也应该回去了。&lt;/p&gt;
+</content:encoded>
+    </item><item>
+      <title>Gohome</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/gohome/</link>
+      <pubDate>Mon, 27 Jan 2025 02:52:01 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/gohome/</guid>
+      <description>小区门口的沙县歇业了，我知道我也应该回去了。 2025.1.27 杭州</description>
+      <content:encoded>&lt;p&gt;小区门口的沙县歇业了，我知道我也应该回去了。&lt;/p&gt;
 &lt;p&gt;2025.1.27 杭州&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Hundun</title>
-<link>https://www.ch35tnut.com/zh-cn/others/hundun/</link>
-<pubDate>Wed, 22 Jan 2025 19:06:15 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/hundun/</guid>
-<description>&lt;p&gt;世界是一个混沌。&lt;/p&gt;
+</content:encoded>
+    </item><item>
+      <title>Hundun</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/hundun/</link>
+      <pubDate>Wed, 22 Jan 2025 19:06:15 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/hundun/</guid>
+      <description>世界是一个混沌。 物理世界是一个混沌的世界，并没有计算机世界那样的有序，或者说可观测性。 计算机世界是如此的“死板”，以至于CPU内每个移动的电子都可以找到对应的指令，每一行代码对应着一系列可预测的操作，以至于可以从机器指令倒推伪代码。假如你并不相信计算机的执行结果，大可以挂上调试器对其DEBUG，这倒是铁证如山的证据。</description>
+      <content:encoded>&lt;p&gt;世界是一个混沌。&lt;/p&gt;
 &lt;p&gt;物理世界是一个混沌的世界，并没有计算机世界那样的有序，或者说可观测性。&lt;/p&gt;
 &lt;p&gt;计算机世界是如此的“死板”，以至于CPU内每个移动的电子都可以找到对应的指令，每一行代码对应着一系列可预测的操作，以至于可以从机器指令倒推伪代码。假如你并不相信计算机的执行结果，大可以挂上调试器对其DEBUG，这倒是铁证如山的证据。&lt;/p&gt;
 &lt;p&gt;除非从遥远的星系的某个年老或者不年老的星球在距离地球几光年之外射出的高能粒子刚好击中一个单元，使其位翻转，一变成零或者零变成一，否则一就是一零就是零，然而工程师已经通过制造ECC来规避这个问题。&lt;/p&gt;
@@ -114,17 +103,16 @@
 &lt;p&gt;人长大的过程也是对物理世界进行观测的过程，长大的过程逐渐理解物理世界的规律，通过外部的熵增，造成自身的熵减，于是物理世界更加混沌，而人脑对物理世界的理解也更加深入。&lt;/p&gt;
 &lt;p&gt;人生在世，要做的是在混沌的世界找到属于自己的精确的点。&lt;/p&gt;
 &lt;p&gt;2025.01.22 杭州&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>时代的痕迹</title>
-<link>https://www.ch35tnut.com/zh-cn/others/shuffle/</link>
-<pubDate>Sat, 11 Jan 2025 17:53:49 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/shuffle/</guid>
-<description>&lt;p&gt;本来想取名时代的眼泪，一想似乎也够不着那么高大上的立意，于是改名为时代的痕迹，或者说青春的痕迹。&lt;/p&gt;
+</content:encoded>
+    </item><item>
+      <title>时代的痕迹</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/shuffle/</link>
+      <pubDate>Sat, 11 Jan 2025 17:53:49 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>杂谈</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/shuffle/</guid>
+      <description>本来想取名时代的眼泪，一想似乎也够不着那么高大上的立意，于是改名为时代的痕迹，或者说青春的痕迹。 偶然刷到网络上某博主跳曳步舞（aka鬼步舞）的视频，激起了读书时候的回忆。 大约在高二，我们学校是三人一起做，当时我的同桌两个都会跳这个舞，当时我们还叫它鬼步舞。属于非常小众的一个舞蹈，分为AUS、MAS等等几个流派。</description>
+      <content:encoded>&lt;p&gt;本来想取名时代的眼泪，一想似乎也够不着那么高大上的立意，于是改名为时代的痕迹，或者说青春的痕迹。&lt;/p&gt;
 &lt;p&gt;偶然刷到网络上某博主跳曳步舞（aka鬼步舞）的视频，激起了读书时候的回忆。&lt;/p&gt;
 &lt;p&gt;大约在高二，我们学校是三人一起做，当时我的同桌两个都会跳这个舞，当时我们还叫它鬼步舞。属于非常小众的一个舞蹈，分为AUS、MAS等等几个流派。&lt;/p&gt;
 &lt;p&gt;当时练了一段时间，我同学让我去曳舞天下里面看视频，后面由于跳得不好遂放弃。&lt;/p&gt;
@@ -138,27 +126,15 @@
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/others/shuffle.zh-cn.assets/2.png&#34; width=&#34;1799&#34; height=&#34;1207&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;希望我十年后不会“死去”&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>漏洞漫谈</title>
-<link>https://www.ch35tnut.com/zh-cn/others/rambling-about-ulnerabilities/</link>
-<pubDate>Tue, 28 May 2024 23:48:34 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/rambling-about-ulnerabilities/</guid>
-<description></description>
-
-</item>
-    
-    <item>
-<title>给hugo-theme-learn增加timeline功能</title>
-<link>https://www.ch35tnut.com/zh-cn/others/add-timeline-shortcode/</link>
-<pubDate>Mon, 05 Sep 2022 18:12:58 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/add-timeline-shortcode/</guid>
-<description>&lt;h3 id=&#34;前言&#34;&gt;前言&lt;/h3&gt;
+</content:encoded>
+    </item><item>
+      <title>给hugo-theme-learn增加timeline功能</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/add-timeline-shortcode/</link>
+      <pubDate>Mon, 05 Sep 2022 18:12:58 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/add-timeline-shortcode/</guid>
+      <description>前言 现在使用hugo-theme-learn主题，但这个主题没有提供时间线功能，为了给首页增加时间线功能，花了两天研究了一下怎么添加时间线功能。 为了方便增加时间线的事件，采用自定义shortcode的方式增加时间线，代码大部分参考引用链接里面的，魔改了一下以适应自己的主题，增加了过去多少天的显示。</description>
+      <content:encoded>&lt;h3 id=&#34;前言&#34;&gt;前言&lt;/h3&gt;
 &lt;p&gt;现在使用hugo-theme-learn主题，但这个主题没有提供时间线功能，为了给首页增加时间线功能，花了两天研究了一下怎么添加时间线功能。&lt;/p&gt;
 &lt;p&gt;为了方便增加时间线的事件，采用自定义shortcode的方式增加时间线，代码大部分参考引用链接里面的，魔改了一下以适应自己的主题，增加了过去多少天的显示。&lt;/p&gt;
 &lt;h3 id=&#34;代码实现&#34;&gt;代码实现&lt;/h3&gt;
@@ -426,17 +402,15 @@
 &lt;p&gt;&lt;a href=&#34;https://metalblueberry.github.io/post/howto/2021-02-28_hugo_timeline_shortcode/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://metalblueberry.github.io/post/howto/2021-02-28_hugo_timeline_shortcode/&lt;/a&gt;
 &lt;/p&gt;
 &lt;/blockquote&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>在Windows server 2019上重置密码</title>
-<link>https://www.ch35tnut.com/zh-cn/others/how-to-reset-password-administrator-on-windows-server-2019/</link>
-<pubDate>Wed, 17 Nov 2021 14:40:40 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/how-to-reset-password-administrator-on-windows-server-2019/</guid>
-<description>&lt;h2 id=&#34;重置windows-server-2019的administrator密码&#34;&gt;重置windows server 2019的administrator密码&lt;/h2&gt;
+</content:encoded>
+    </item><item>
+      <title>在Windows server 2019上重置密码</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/how-to-reset-password-administrator-on-windows-server-2019/</link>
+      <pubDate>Wed, 17 Nov 2021 14:40:40 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/how-to-reset-password-administrator-on-windows-server-2019/</guid>
+      <description>重置windows server 2019的administrator密码 之前在Vmware上的Windows server 2019的Administrator密码忘记了，使用网上的方法时找不到用PE启动系统的办法，无奈只能使用其他办法。写此文记录一下。 设置CD/DVD 首先在虚拟机-设置的硬件选项卡下面的CD/DVD设置为使用ISO映像文件并找到windows server 2019镜像位置，如下图</description>
+      <content:encoded>&lt;h2 id=&#34;重置windows-server-2019的administrator密码&#34;&gt;重置windows server 2019的administrator密码&lt;/h2&gt;
 &lt;p&gt;之前在Vmware上的Windows server 2019的Administrator密码忘记了，使用网上的方法时找不到用PE启动系统的办法，无奈只能使用其他办法。写此文记录一下。&lt;/p&gt;
 &lt;h3 id=&#34;设置cddvd&#34;&gt;设置CD/DVD&lt;/h3&gt;
 &lt;p&gt;首先在虚拟机-设置的硬件选项卡下面的CD/DVD设置为使用ISO映像文件并找到windows server 2019镜像位置，如下图&lt;/p&gt;
@@ -450,17 +424,15 @@
 &lt;p&gt;&lt;a href=&#34;https://www.osradar.com/how-to-reset-password-administrator-on-windows-server-2019/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://www.osradar.com/how-to-reset-password-administrator-on-windows-server-2019/&lt;/a&gt;
 &lt;/p&gt;
 &lt;/blockquote&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>基于Vmware的小型域网络搭建</title>
-<link>https://www.ch35tnut.com/zh-cn/others/vmware-based-implementation-of-small-domain-network-construction/</link>
-<pubDate>Wed, 08 Sep 2021 21:14:32 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/others/vmware-based-implementation-of-small-domain-network-construction/</guid>
-<description>&lt;h2 id=&#34;基于vmware的小型域网络搭建&#34;&gt;基于Vmware的小型域网络搭建&lt;/h2&gt;
+</content:encoded>
+    </item><item>
+      <title>基于Vmware的小型域网络搭建</title>
+      <link>https://www.ch35tnut.com/zh-cn/others/vmware-based-implementation-of-small-domain-network-construction/</link>
+      <pubDate>Wed, 08 Sep 2021 21:14:32 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/others/vmware-based-implementation-of-small-domain-network-construction/</guid>
+      <description>基于Vmware的小型域网络搭建 摘要 在渗透的日常学习过程中经常需要一个内网环境，本篇文章介绍如何使用Vmware和MikroTik搭建简易的二层内网环境。 网络结构 整个网络分为结构分为三层，第一层模拟外网环境，第二层为DMZ区域，该区域通过边界路由器的端口映射，将第二层网络主机的一些端口映射到边界路由器上对外提供服务，第三层模拟办公网，该层网络为域网络，同时可以控制第二层网络的主机。</description>
+      <content:encoded>&lt;h2 id=&#34;基于vmware的小型域网络搭建&#34;&gt;基于Vmware的小型域网络搭建&lt;/h2&gt;
 &lt;h3 id=&#34;摘要&#34;&gt;摘要&lt;/h3&gt;
 &lt;p&gt;在渗透的日常学习过程中经常需要一个内网环境，本篇文章介绍如何使用Vmware和MikroTik搭建简易的二层内网环境。&lt;/p&gt;
 &lt;h3 id=&#34;网络结构&#34;&gt;网络结构&lt;/h3&gt;
@@ -524,9 +496,7 @@
 &lt;a href=&#34;http://www.irouteros.com/?p=583&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;http://www.irouteros.com/?p=583&lt;/a&gt;
 &lt;/p&gt;
 &lt;/blockquote&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

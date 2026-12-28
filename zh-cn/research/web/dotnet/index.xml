@@ -1,25 +1,20 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Dotnet on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/research/web/dotnet/</link>
-        <description>Recent content in Dotnet on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Sat, 18 May 2024 00:39:53 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/research/web/dotnet/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>dotNet反序列化</title>
-<link>https://www.ch35tnut.com/zh-cn/research/web/dotnet/deserialization/</link>
-<pubDate>Tue, 28 May 2024 23:44:21 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/web/dotnet/deserialization/</guid>
-<description></description>
-
-</item>
-    
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Dotnet - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/research/web/dotnet/</link>
+    <description>Dotnet - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Tue, 28 May 2024 23:44:21 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/research/web/dotnet/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>dotNet反序列化</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/web/dotnet/deserialization/</link>
+      <pubDate>Tue, 28 May 2024 23:44:21 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/web/dotnet/deserialization/</guid>
+      <description>dotNet反序列化</description>
+      <content:encoded></content:encoded>
+    </item>
   </channel>
 </rss>

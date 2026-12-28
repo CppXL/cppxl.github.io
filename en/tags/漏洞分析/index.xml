@@ -1,23 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>漏洞分析 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/en/tags/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/</link>
-        <description>Recent content in 漏洞分析 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>en</language>
-        <lastBuildDate>Tue, 09 Nov 2021 15:16:28 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/en/tags/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>CVE-2021-40449 win32k 权限提升漏洞分析</title>
-<link>https://www.ch35tnut.com/en/vulnerability/cve-2021-40449-win32k-eop/</link>
-<pubDate>Tue, 09 Nov 2021 15:16:28 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/en/vulnerability/cve-2021-40449-win32k-eop/</guid>
-<description>&lt;h2 id=&#34;cve-2021-40449-win32k提权漏洞及poc分析&#34;&gt;CVE-2021-40449 Win32k提权漏洞及POC分析&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>漏洞分析 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/en/tags/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/</link>
+    <description>漏洞分析 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 09 Nov 2021 15:16:28 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/en/tags/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>CVE-2021-40449 win32k 权限提升漏洞分析</title>
+      <link>https://www.ch35tnut.com/en/vulnerability/cve-2021-40449-win32k-eop/</link>
+      <pubDate>Tue, 09 Nov 2021 15:16:28 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>漏洞分析</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/en/vulnerability/cve-2021-40449-win32k-eop/</guid>
+      <description>CVE-2021-40449 Win32k提权漏洞及POC分析 背景 CVE-2021-40449是卡巴斯基实验室在2021年8月下旬到9月上旬在Windows服务器上捕获的恶意样本利用的提权漏洞，该漏洞存在于win32kfull.sys驱动内，利用该漏洞可以在windows中完成从users到system的权限提升。</description>
+      <content:encoded>&lt;h2 id=&#34;cve-2021-40449-win32k提权漏洞及poc分析&#34;&gt;CVE-2021-40449 Win32k提权漏洞及POC分析&lt;/h2&gt;
 &lt;h3 id=&#34;背景&#34;&gt;背景&lt;/h3&gt;
 &lt;p&gt;CVE-2021-40449是卡巴斯基实验室在2021年8月下旬到9月上旬在Windows服务器上捕获的恶意样本利用的提权漏洞，该漏洞存在于win32kfull.sys驱动内，利用该漏洞可以在windows中完成从users到system的权限提升。&lt;/p&gt;
 &lt;h4 id=&#34;基本概念&#34;&gt;基本概念&lt;/h4&gt;
@@ -560,9 +558,7 @@
 &lt;p&gt;&lt;a href=&#34;https://bbs.pediy.com/thread-269930.htm&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://bbs.pediy.com/thread-269930.htm&lt;/a&gt;
 &lt;/p&gt;
 &lt;/blockquote&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

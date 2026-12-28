@@ -1,33 +1,30 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>旅游 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/tags/%E6%97%85%E6%B8%B8/</link>
-        <description>Recent content in 旅游 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Thu, 09 Jan 2025 19:38:42 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/tags/%E6%97%85%E6%B8%B8/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>香港澳门自由行</title>
-<link>https://www.ch35tnut.com/zh-cn/life/travel/hk/</link>
-<pubDate>Thu, 09 Jan 2025 19:38:42 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/life/travel/hk/</guid>
-<description></description>
-
-</item>
-    
-    <item>
-<title>日本自由行</title>
-<link>https://www.ch35tnut.com/zh-cn/life/travel/jp/</link>
-<pubDate>Thu, 09 Jan 2025 19:38:21 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/life/travel/jp/</guid>
-<description>&lt;p&gt;&lt;strong&gt;人生不该被计划&lt;/strong&gt;&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>旅游 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/tags/%E6%97%85%E6%B8%B8/</link>
+    <description>旅游 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Thu, 09 Jan 2025 19:38:42 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/tags/%E6%97%85%E6%B8%B8/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>香港澳门自由行</title>
+      <link>https://www.ch35tnut.com/zh-cn/life/travel/hk/</link>
+      <pubDate>Thu, 09 Jan 2025 19:38:42 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>旅游</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/life/travel/hk/</guid>
+      <description>香港澳门自由行</description>
+      <content:encoded></content:encoded>
+    </item><item>
+      <title>日本自由行</title>
+      <link>https://www.ch35tnut.com/zh-cn/life/travel/jp/</link>
+      <pubDate>Thu, 09 Jan 2025 19:38:21 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>旅游</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/life/travel/jp/</guid>
+      <description>人生不该被计划 序言 自从有离职想法后，想着出国旅游，因为是第一次出国旅游，首先排除了东南亚，在新加坡和日本之间果断选择了日本（主要是新加坡没有汇率优势）。签证这一块我问了我朋友之前沟通过的代理花了220轻松搞定。 旅游签证在去年10月30就下来了，并且11月份就已经离职，但由于各方面原因（主要还是拖延症，懒癌晚期选手）12月底才临时决定买机票去日本。</description>
+      <content:encoded>&lt;p&gt;&lt;strong&gt;人生不该被计划&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 id=&#34;序言&#34;&gt;序言&lt;/h2&gt;
 &lt;p&gt;自从有离职想法后，想着出国旅游，因为是第一次出国旅游，首先排除了东南亚，在新加坡和日本之间果断选择了日本（主要是新加坡没有汇率优势）。签证这一块我问了我朋友之前沟通过的代理花了220轻松搞定。&lt;/p&gt;
 &lt;p&gt;旅游签证在去年10月30就下来了，并且11月份就已经离职，但由于各方面原因（主要还是拖延症，懒癌晚期选手）12月底才临时决定买机票去日本。&lt;/p&gt;
@@ -222,9 +219,7 @@
 &lt;h2 id=&#34;返程&#34;&gt;返程&lt;/h2&gt;
 &lt;p&gt;说到返程，
 感觉他们特别佛系，在携程上面看18.20起飞，&lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

@@ -1,23 +1,22 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>安全研究 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/tags/%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/</link>
-        <description>Recent content in 安全研究 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Mon, 06 May 2024 19:38:48 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/tags/%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>Mitmproxy解密自签名证书加密流量</title>
-<link>https://www.ch35tnut.com/zh-cn/research/web/mitmproxy-with-self-signed-certificate/</link>
-<pubDate>Mon, 06 May 2024 19:38:48 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/web/mitmproxy-with-self-signed-certificate/</guid>
-<description>&lt;p&gt;在挖掘某些基于CS架构软件漏洞时，其服务端可能开启了HTTP服务，所以其看似是CS架构，但实际上还是BS架构，客户端只是一个另类的浏览器。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>安全研究 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/tags/%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/</link>
+    <description>安全研究 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Mon, 06 May 2024 19:38:48 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/tags/%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>Mitmproxy解密自签名证书加密流量</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/web/mitmproxy-with-self-signed-certificate/</link>
+      <pubDate>Mon, 06 May 2024 19:38:48 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>安全研究</category>
+      <category>web</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/web/mitmproxy-with-self-signed-certificate/</guid>
+      <description>在挖掘某些基于CS架构软件漏洞时，其服务端可能开启了HTTP服务，所以其看似是CS架构，但实际上还是BS架构，客户端只是一个另类的浏览器。 但我们可能会想要抓取client和server的通信流量，而此时会有两点问题。 client可能不会读取HTTP_PROXY和HTTPS_PROXY等系统变量，不会尝试走系统代理。 client和server之间可能会有证书验证，使用自签名的证书，而不是系统内的证书。 本文基于以上问题提出一个解决方案。</description>
+      <content:encoded>&lt;p&gt;在挖掘某些基于CS架构软件漏洞时，其服务端可能开启了HTTP服务，所以其看似是CS架构，但实际上还是BS架构，客户端只是一个另类的浏览器。&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/research/web/mitmproxy-with-self-signed-certificate.zh-cn.assets/1.png&#34; width=&#34;482&#34; height=&#34;90&#34; /&gt;
 &lt;/p&gt;
 &lt;p&gt;但我们可能会想要抓取client和server的通信流量，而此时会有两点问题。&lt;/p&gt;
@@ -49,27 +48,27 @@
 &lt;/ol&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/research/web/mitmproxy-with-self-signed-certificate.zh-cn.assets/2.png&#34; width=&#34;664&#34; height=&#34;92&#34; /&gt;
 &lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Part 2 Backdoor</title>
-<link>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-2-backdoor/</link>
-<pubDate>Thu, 18 Apr 2024 23:30:41 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-2-backdoor/</guid>
-<description></description>
-
-</item>
-    
-    <item>
-<title>Part 1 Script</title>
-<link>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script/</link>
-<pubDate>Thu, 18 Apr 2024 01:25:46 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script/</guid>
-<description>&lt;h3 id=&#34;分析&#34;&gt;分析&lt;/h3&gt;
+</content:encoded>
+    </item><item>
+      <title>Part 2 Backdoor</title>
+      <link>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-2-backdoor/</link>
+      <pubDate>Thu, 18 Apr 2024 23:30:41 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>漏洞分析</category>
+      <category>安全研究</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-2-backdoor/</guid>
+      <description>Part 2 Backdoor</description>
+      <content:encoded></content:encoded>
+    </item><item>
+      <title>Part 1 Script</title>
+      <link>https://www.ch35tnut.com/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script/</link>
+      <pubDate>Thu, 18 Apr 2024 01:25:46 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>漏洞分析</category>
+      <category>安全研究</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/vulnerability/cve-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script/</guid>
+      <description>分析 什么是IFUNC 根据解释，通过IFUNC，使得应用程序可以在运行时对函数进行重定向，通过编写解析器函数，在运行时通过解析器函数动态选择函数并执行、 攻击流程 图源:https://twitter.com/fr0gger_/status/1774342248437813525 环境准备 下载rpm源码 https://kojipkgs.fedoraproject.org/packages/xz/ 解压rpm源码包，获取源码</description>
+      <content:encoded>&lt;h3 id=&#34;分析&#34;&gt;分析&lt;/h3&gt;
 &lt;h4 id=&#34;什么是ifunc&#34;&gt;什么是IFUNC&lt;/h4&gt;
 &lt;p&gt;根据解释，通过IFUNC，使得应用程序可以在运行时对函数进行重定向，通过编写解析器函数，在运行时通过解析器函数动态选择函数并执行、&lt;/p&gt;
 &lt;p&gt;&lt;img class=&#34;cn-zoomable&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34; alt=&#34;&#34; src=&#34;https://www.ch35tnut.com/images/vulnerability/CVE-2024-3094-what-can-we-learn-from-xz-backdoor/part-1-script.zh-cn.assets/4.png&#34; width=&#34;1228&#34; height=&#34;1000&#34; /&gt;
@@ -683,17 +682,17 @@
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;/div&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>CommonsBeanutils1 Chain</title>
-<link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/</link>
-<pubDate>Fri, 12 Jan 2024 14:32:08 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/</guid>
-<description>&lt;h3 id=&#34;概述&#34;&gt;概述&lt;/h3&gt;
+</content:encoded>
+    </item><item>
+      <title>CommonsBeanutils1 Chain</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/</link>
+      <pubDate>Fri, 12 Jan 2024 14:32:08 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>安全研究</category>
+      <category>反序列化</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/commonsbeanutils1-chain/</guid>
+      <description>概述 在ysoserial中实现了CommonsBeanutils1反序列化链，可以利用这个链执行代码。 细节 在ysoserial中实现CommonsBeanutils1代码如下，首先new BeanComparator/PriorityQueue对象，在PriorityQueue对象内添加两个int对象，而后通过反射修改property字段存储的值</description>
+      <content:encoded>&lt;h3 id=&#34;概述&#34;&gt;概述&lt;/h3&gt;
 &lt;p&gt;在ysoserial中实现了&lt;code&gt;CommonsBeanutils1&lt;/code&gt;反序列化链，可以利用这个链执行代码。&lt;/p&gt;
 &lt;h3 id=&#34;细节&#34;&gt;细节&lt;/h3&gt;
 &lt;p&gt;在ysoserial中实现&lt;code&gt;CommonsBeanutils1&lt;/code&gt;代码如下，首先&lt;code&gt;new BeanComparator/PriorityQueue&lt;/code&gt;对象，在&lt;code&gt;PriorityQueue&lt;/code&gt;对象内添加两个int对象，而后通过反射修改property字段存储的值&lt;/p&gt;
@@ -1019,17 +1018,17 @@
 &lt;/blockquote&gt;
 &lt;p&gt;创建于2024-01-11&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Created at 2024-01-12T14:32:08+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>JAVA URL DNS 研究</title>
-<link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/</link>
-<pubDate>Mon, 08 Jan 2024 16:57:37 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/</guid>
-<description>&lt;p&gt;&lt;strong&gt;前言&lt;/strong&gt;&lt;/p&gt;
+</content:encoded>
+    </item><item>
+      <title>JAVA URL DNS 研究</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/</link>
+      <pubDate>Mon, 08 Jan 2024 16:57:37 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>安全研究</category>
+      <category>反序列化</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/web/java/java-deserialization/urldns/</guid>
+      <description>前言 初步入门java反序列化学习，做一个学习记录，水一篇文章。如果有问题可以邮件：got_whipper.0p@icloud.com URL类DNS请求 使用URL.equals会发起DNS请求 public class urltest { public static void main(String[] args) throws MalformedURLException { System.out.println(&#34;hello &#34;); URL u = new …</description>
+      <content:encoded>&lt;p&gt;&lt;strong&gt;前言&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;初步入门java反序列化学习，做一个学习记录，水一篇文章。如果有问题可以邮件：got_&lt;a href=&#34;mailto:whipper.0p@icloud.com&#34;&gt;whipper.0p@icloud.com&lt;/a&gt;
 &lt;/p&gt;
 &lt;h4 id=&#34;url类dns请求&#34;&gt;URL类DNS请求&lt;/h4&gt;
@@ -1371,17 +1370,17 @@
 &lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;strong&gt;Created at 2024-01-08T16:57:37+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>PHP Filter RCE 分析</title>
-<link>https://www.ch35tnut.com/zh-cn/research/web/php-filter-rce/</link>
-<pubDate>Fri, 29 Dec 2023 18:32:43 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/web/php-filter-rce/</guid>
-<description>&lt;h3 id=&#34;php-filter是什么&#34;&gt;PHP filter是什么&lt;/h3&gt;
+</content:encoded>
+    </item><item>
+      <title>PHP Filter RCE 分析</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/web/php-filter-rce/</link>
+      <pubDate>Fri, 29 Dec 2023 18:32:43 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>安全研究</category>
+      <category>PHP</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/web/php-filter-rce/</guid>
+      <description>PHP filter是什么 PHP filter是PHP定义的一个伪协议，用于在数据流打开时进行筛选过滤，在数据读取或者写入的时候通过过滤器对数据进行处理。PHP filter 可以使用多个过滤器进行处理。 php://filter/过滤器|过滤器/resource=待过滤的数据流 require_once和require的参数是一个文件路径，指明要包含的文件，而PHP filter 提供了接口，使得可以通过这个接口访问到指定的文件内容，require在包含文件时，只关心文件 …</description>
+      <content:encoded>&lt;h3 id=&#34;php-filter是什么&#34;&gt;PHP filter是什么&lt;/h3&gt;
 &lt;p&gt;PHP filter是PHP定义的一个伪协议，用于在数据流打开时进行筛选过滤，在数据读取或者写入的时候通过过滤器对数据进行处理。PHP filter 可以使用多个过滤器进行处理。&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-php&#34; data-lang=&#34;php&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nx&#34;&gt;php&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;://&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;filter&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;过滤器&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;|&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;过滤器&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;/&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;resource&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;nx&#34;&gt;待过滤的数据流&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;require_once和require的参数是一个文件路径，指明要包含的文件，而PHP filter 提供了接口，使得可以通过这个接口访问到指定的文件内容，require在包含文件时，只关心文件内容，而不关心文件内容来自于何处，所以可以给require 传PHP filter参数，&lt;/p&gt;
@@ -1778,17 +1777,17 @@ usefulness of 0xFEFF as a byte-order mark.&lt;/p&gt;
 &lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;strong&gt;Created at 2023-12-29T18:32:43+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>Suid</title>
-<link>https://www.ch35tnut.com/zh-cn/research/linux/suid/</link>
-<pubDate>Fri, 08 Dec 2023 10:30:07 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/linux/suid/</guid>
-<description>&lt;h3 id=&#34;简介&#34;&gt;简介&lt;/h3&gt;
+</content:encoded>
+    </item><item>
+      <title>Suid</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/linux/suid/</link>
+      <pubDate>Fri, 08 Dec 2023 10:30:07 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <category>安全研究</category>
+      <category>linux</category>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/linux/suid/</guid>
+      <description>简介 SUID全称Set owner User ID up on execution，是Linux给可执行文件的一个属性，设置了s位的程序在运行时其Effective UID将会设置为这个程序的所有者。比如，/bin/ping这个程序的所有者是0（root），它设置了s位，那么普通用户在运行ping时其Effective UID就是0，等同于拥有了root权限。</description>
+      <content:encoded>&lt;h3 id=&#34;简介&#34;&gt;简介&lt;/h3&gt;
 &lt;p&gt;SUID全称&lt;strong&gt;S&lt;/strong&gt;et owner &lt;strong&gt;U&lt;/strong&gt;ser &lt;strong&gt;ID&lt;/strong&gt; up on execution，是Linux给可执行文件的一个属性，设置了s位的程序在运行时其&lt;strong&gt;Effective UID&lt;/strong&gt;将会设置为这个程序的所有者。比如，&lt;code&gt;/bin/ping&lt;/code&gt;这个程序的所有者是0（root），它设置了s位，那么普通用户在运行ping时其&lt;strong&gt;Effective UID&lt;/strong&gt;就是0，等同于拥有了root权限。&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;➜  c ls -ldb &lt;span class=&#34;k&#34;&gt;$(&lt;/span&gt;which pkexec&lt;span class=&#34;k&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;-rwsr-xr-x &lt;span class=&#34;m&#34;&gt;1&lt;/span&gt; root root &lt;span class=&#34;m&#34;&gt;30872&lt;/span&gt; 2023年 2月13日 /usr/bin/pkexec
@@ -1939,9 +1938,7 @@ usefulness of 0xFEFF as a byte-order mark.&lt;/p&gt;
 &lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;strong&gt;Created at 2023-12-08T10:30:07+08:00&lt;/strong&gt;&lt;/p&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>

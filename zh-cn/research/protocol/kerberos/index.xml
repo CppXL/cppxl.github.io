@@ -1,34 +1,20 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?><rss version="2.0"
-    xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-        <title>Kerberos 协议 on chestnut&#39;s blog</title>
-        <link>https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/</link>
-        <description>Recent content in Kerberos 协议 on chestnut&#39;s blog</description>
-        <generator>Hugo -- gohugo.io</generator>
-        <language>zh-cn</language>
-        <lastBuildDate>Wed, 05 Jan 2022 16:28:43 +0800</lastBuildDate>
-    
-        <atom:link href="https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-<title>Windows中的kerberos协议</title>
-<link>https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/kerberos-in-windows/</link>
-<pubDate>Wed, 05 Jan 2022 16:32:54 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/kerberos-in-windows/</guid>
-<description>&lt;h3 id=&#34;windows中的kerberos协议&#34;&gt;Windows中的Kerberos协议&lt;/h3&gt;
-</description>
-
-</item>
-    
-    <item>
-<title>认证原理</title>
-<link>https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/</link>
-<pubDate>Wed, 05 Jan 2022 16:29:37 +0800</pubDate>
-      
-      <guid>https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/</guid>
-<description>&lt;h1 id=&#34;认证原理&#34;&gt;认证原理&lt;/h1&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Kerberos 协议 - chestnut&#39;s blog</title>
+    <link>https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/</link>
+    <description>Kerberos 协议 - 记录一些学习和生活日常</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Wed, 05 Jan 2022 16:29:37 +0800</lastBuildDate>
+    <atom:link href="https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/index.xml" rel="self" type="application/rss+xml" /><item>
+      <title>认证原理</title>
+      <link>https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/</link>
+      <pubDate>Wed, 05 Jan 2022 16:29:37 +0800</pubDate>
+      <dc:creator>darkmoon</dc:creator>
+      <guid isPermaLink="true">https://www.ch35tnut.com/zh-cn/research/protocol/kerberos/authentication-principle.zh.cn/</guid>
+      <description>认证原理 一、Kerberos概念 Kerberos是计算机网络授权协议，用于在非安全网络中，对个人通信过程中用安全的手段进行身份认证。其中客户端和服务端能够相互认证，识别对方身份。Kerberos是第三方认证，依赖于第三方服务器对彼此进行身份验证，Kerberos服务器本身成为KDC。 由三部分组成： Kerberos知道用户和集群内服务以及各自的密码数据库 AS验证用户身份，验证通过就会返回给Client端一个TGT Client通过TGT向TGS获取ST 服务验证ST有 …</description>
+      <content:encoded>&lt;h1 id=&#34;认证原理&#34;&gt;认证原理&lt;/h1&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;一kerberos概念&#34;&gt;一、Kerberos概念&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Kerberos&lt;/strong&gt;是计算机网络授权协议，用于在非安全网络中，对个人通信过程中用安全的手段进行身份认证。其中客户端和服务端能够相互认证，识别对方身份。Kerberos是第三方认证，依赖于第三方服务器对彼此进行身份验证，Kerberos服务器本身成为KDC。
@@ -245,9 +231,7 @@
 &lt;li&gt;Client收到消息之后用SS会话密钥解密得到时间戳，并验证，通过则可以向SS发送请求。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;hr&gt;
-</description>
-
-</item>
-    
+</content:encoded>
+    </item>
   </channel>
 </rss>
